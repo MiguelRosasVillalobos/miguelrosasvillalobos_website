@@ -26,9 +26,10 @@
 {% elif item %}<link rel="preload" as="image" href="{{ item.media }}poster.webp" fetchpriority="high">
 {% endif %}
 <link rel="preload" href="/fonts/texgyreheros-bold.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="/{{ assets['site.css'] }}">
 <script type="application/ld+json">{{ schema|tojson }}</script>
-<script defer src="/{{ assets['site.js'] }}"></script>
+<script defer onerror="document.documentElement.classList.remove('js')" src="/{{ assets['site.js'] }}"></script>
 </head>
 <body class="{{ page }}">
 {% macro arrow(direction='') -%}

@@ -70,6 +70,8 @@ for lang, urls in routes.items():
             assert '\r\n' in body and body.splitlines()==body.split('\r\n'), path
             assert soup.select_one('.email-options .address')['href']=='mailto:'+email
             assert soup.select_one('#copy-email') and soup.select_one('.email-options [role=status]')
+        for img in soup.select('img'):
+            assert int(img['width'])>0 and int(img['height'])>0, path
         for tag in soup.find_all(['img','video']):
             assert tag.get('alt') or tag.get('aria-label') or (tag.get('alt')=='' and (tag.get('aria-hidden')=='true' or tag.parent.get('aria-label')))
         if soup.select_one('figure video'):

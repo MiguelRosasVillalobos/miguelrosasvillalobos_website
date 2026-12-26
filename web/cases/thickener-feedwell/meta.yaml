@@ -9,3 +9,4 @@ charts:
   - [overflow, ' mg/L', 60, 0]
   - [velocity, '×', 40, 0]
 upload_date: '2026-12-26'
+cover_size: [864, 598]

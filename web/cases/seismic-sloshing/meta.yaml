@@ -9,3 +9,4 @@ charts:
   - [peak, ' [m]', 0.8, 2]
 date: '2026-12-23'
 upload_date: '2026-12-26'
+cover_size: [900, 810]

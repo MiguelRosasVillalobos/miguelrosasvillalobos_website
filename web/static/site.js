@@ -1,4 +1,3 @@
-document.documentElement.classList.add('js')
 const $ = selector => document.querySelector(selector)
 const menu = $('#menu')
 function setMenu(open) {

@@ -468,3 +468,5 @@ footer{border-top:0}
  .cases .filters{gap:1em}
  .intro{grid-template-columns:minmax(0,1fr)}
 }
+
+.narrative img{height:auto}
