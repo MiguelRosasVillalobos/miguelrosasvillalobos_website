@@ -104,7 +104,13 @@ footer{padding:2.2em 0;border-top:var(--rule);gap:24px;font-size:var(--small);fl
 .cases .grid{align-items:start;row-gap:var(--space);padding-bottom:var(--space)}
 .researchlinks{border-bottom:var(--rule);padding-bottom:2em;gap:1.6em;flex-wrap:wrap}
 .about .social,.contactbox .social{margin-top:2em}
-.contactbox .address{margin:1em 0;font-size:clamp(18px,1.55vw,26px)}
+.email-options{display:flex;align-items:center;flex-wrap:wrap;gap:.5em 1em;margin-top:1em;font-size:var(--small)}
+.email-options button{border:1px solid currentColor;border-radius:2em;padding:.5em 1em}
+.email-options button:hover{color:inherit;background:#80978024}
+.email-options button:focus-visible{outline-color:currentColor}
+.email-options [role=status]:not(:empty){flex-basis:100%}
+.contactbox .email-options{margin-bottom:1em}
+.contactbox .address{font-size:clamp(18px,1.55vw,26px)}
 .contactbox,.cv .section:last-child{border-bottom:0}
 .cvhead h1{font-size:clamp(36px,4.5vw,72px);margin:.25em 0 .5em}
 .breadcrumb{padding-block:1.5em;font-size:var(--small)}

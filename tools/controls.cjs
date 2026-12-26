@@ -45,3 +45,21 @@ $('#menu').onclick()
 assert($('#nav a').focused)
 assert(groups['.language a'].every(x=>x.hash==='#results'))
 console.log('OK · reduced motion, play/pause, wrap both ways, language anchors, chart switching, filtering, menu focus')
+
+async function testEmailCopy() {
+  const button=$('#copy-email'), address=$('.email-options .address')
+  address.textContent='test@example.org'
+  Object.assign(button.dataset,{success:'Copied',failure:'Select manually'})
+  let copied,selected
+  ctx.navigator.clipboard={writeText:async value=>{copied=value}}
+  await button.onclick()
+  assert.equal(copied,address.textContent)
+  assert.equal($('.email-options [role=status]').textContent,'Copied')
+  ctx.navigator.clipboard.writeText=async()=>{throw Error('Permission denied')}
+  ctx.window.getSelection=()=>({selectAllChildren:el=>{selected=el}})
+  await button.onclick()
+  assert.equal(selected,address)
+  assert.equal($('.email-options [role=status]').textContent,'Select manually')
+  console.log('OK · copy address and manual selection fallback')
+}
+testEmailCopy().catch(error=>{console.error(error);process.exitCode=1})

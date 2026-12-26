@@ -105,3 +105,19 @@ if (videos.length) {
     update()
   }).observe($('.stage'))
 }
+
+const copyEmail = $('#copy-email')
+if (copyEmail) {
+  const address = $('.email-options .address')
+  const status = $('.email-options [role=status]')
+  copyEmail.hidden = false
+  copyEmail.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(address.textContent.trim())
+      status.textContent = copyEmail.dataset.success
+    } catch {
+      window.getSelection()?.selectAllChildren(address)
+      status.textContent = copyEmail.dataset.failure
+    }
+  }
+}

@@ -57,9 +57,14 @@ for lang, urls in routes.items():
         if key=='contact':
             drafts=soup.select('a[href^="mailto:"][href*="subject="]')
             assert len(drafts)==5
-            for a in drafts:
-                u=urlsplit(a['href'])
-                assert u.path==email and len(parse_qs(u.query)['body'][0])>70
+        for a in soup.select('a[href^="mailto:"][href*="subject="]'):
+            href=a['href']
+            fields=parse_qs(urlsplit(href).query)
+            assert len(href)<=250 and fields['subject'][0], (path,len(href))
+            body=fields['body'][0]
+            assert '\r\n' in body and body.splitlines()==body.split('\r\n'), path
+            assert soup.select_one('.email-options .address')['href']=='mailto:'+email
+            assert soup.select_one('#copy-email') and soup.select_one('.email-options [role=status]')
         for tag in soup.find_all(['img','video']):
             assert tag.get('alt') or tag.get('aria-label') or (tag.get('alt')=='' and (tag.get('aria-hidden')=='true' or tag.parent.get('aria-label')))
         if soup.select_one('figure video'):

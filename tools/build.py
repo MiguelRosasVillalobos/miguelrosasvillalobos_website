@@ -125,7 +125,7 @@ def render(lang, preview):
     def tr(en, es):
         return en if lang=='en' else es
     def mail(topic):
-        return 'mailto:'+email+'?subject='+quote(topic, safe='')+'&body='+quote(t['body'], safe='')
+        return 'mailto:'+email+'?subject='+quote(topic, safe='')+'&body='+quote(t['body'].replace('\n', '\r\n'), safe='')
     for key, path in urls.items():
         item = next((c for c in cases if c['slug']==key),None)
         topic = guides.get(key)

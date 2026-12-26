@@ -48,14 +48,21 @@
 <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="{{ tr('Menu','Menú') }}"><i></i><i></i></button>
 </div>
 </header>
+{% macro email_options() %}
+<div class="email-options">
+<a class="address under" href="mailto:{{ email }}">{{ email }}</a>
+<button type="button" id="copy-email" hidden data-success="{{ tr('Address copied','Dirección copiada') }}" data-failure="{{ tr('Select the address and copy it manually.','Selecciona la dirección y cópiala manualmente.') }}">{{ tr('Copy email address','Copiar correo') }}</button>
+<span role="status"></span>
+</div>
+{% endmacro %}
 <main id="main" class="wrap">
 {% block content %}{% endblock %}
 {% if page not in ['contact','cv'] %}
 <section class="invite">
 {% if item or topic or page in ['services','cases'] %}
 <div><h2>{{ tr('Planning a similar study?', '¿Necesitas un estudio similar?') if item or page == 'note' else t.pages.contact[0] }}</h2>
-<p>{{ tr('Email me a short description of the equipment, the decision and your timeline. Please leave out confidential files.', 'Envíame por correo una breve descripción del equipo, la decisión y el plazo. Omite los archivos confidenciales.') }}</p></div>
-<div class="quote" id="quote"><a class="button" href="{{ mail(t.topics[0] ~ ' · ' ~ title) }}">{{ t.discuss }} {{ arrow('up') }}</a>
+<p>{{ tr('Email me a short description of the equipment, the decision and your timeline. Please leave out confidential files.', 'Envíame por correo una breve descripción del equipo, la decisión y el plazo. Omite los archivos confidenciales.') }}</p>{{ email_options() }}</div>
+<div class="quote" id="quote"><a class="button" href="{{ mail(tr('Quote', 'Cotización') ~ ' - ' ~ title) }}">{{ t.discuss }} {{ arrow('up') }}</a>
 <a class="under" href="{{ urls.contact }}">{{ tr('Other contact options','Otras formas de contacto') }}</a></div>
 {% else %}
 <h2>{{ tr('Let’s discuss your project.', 'Hablemos de tu proyecto.') }}</h2>
