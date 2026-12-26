@@ -1,7 +1,8 @@
 {% extends 'base.html' %}
 {% block content %}
-{% from 'parts.html' import intro,process with context %}
+{% from 'parts.html' import intro,process,directory with context %}
 {{ intro() }}
+{{ directory() }}
 {% for name,question,inputs,outputs in t.services %}
 <section class="section split service" id="service-{{ loop.index }}">
 <div><span class="meta">0{{ loop.index }}</span><h2>{{ name }}</h2></div>

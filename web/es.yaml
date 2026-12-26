@@ -1,16 +1,16 @@
 nav: {home: Inicio, services: Servicios, cases: Casos de estudio, research: Investigación, about: Sobre mí, contact: Contacto}
 pages:
-  home: ["Consultor CFD en Chile · SPH y DEM", "Ayudo a fabricantes de equipos industriales a entender, comparar y mejorar sus diseños mediante simulación numérica basada en la física."]
-  services: ["Servicios de simulación numérica", "Como consultor independiente, trabajo directamente con fabricantes y equipos de ingeniería para comparar diseños, investigar problemas operacionales y planificar el próximo ensayo."]
-  cases: ["Casos de estudio", "Simulaciones independientes de equipos industriales. En cada estudio explico el modelo físico, las magnitudes que medí y el alcance de las conclusiones."]
+  home: ["Consultor CFD en Chile · Simulación DEM y SPH", "Soy Miguel Rosas, consultor independiente en Chile. Uso simulación CFD, DEM y SPH para comparar diseños y diagnosticar problemas en equipos industriales."]
+  services: ["Servicios de simulación CFD, DEM y SPH", "Trabajo por proyecto con fabricantes y equipos de ingeniería. Puedo evaluar una variante de diseño, investigar una falla o apoyar a tu equipo durante un periodo de alta carga."]
+  cases: ["Casos de simulación industrial con DEM y SPH", "Explora simulaciones independientes de chutes, piques de mineral y estanques. Cada caso incluye video, resultados cuantitativos y límites del modelo."]
   research: ["Investigación", "Estudio los hadrones en campos magnéticos intensos y la propagación de ondas en el agua. En ambas líneas me interesa cómo se conecta un modelo físico con una magnitud observable."]
   about: ["Sobre mí", "Soy Miguel Rosas, ingeniero civil mecánico y estudiante del Magíster en Ciencias Físicas de la Universidad del Bío-Bío en Chile."]
-  contact: ["Hablemos de tu proyecto.", "Cuéntame cómo funciona el equipo, qué has observado y qué decisión necesitas tomar. Trabajarás directamente conmigo desde la primera conversación hasta la revisión de resultados."]
+  contact: ["Cotiza un estudio de simulación", "Cuéntame qué equipo necesitas evaluar, qué observaste y qué decisión debes tomar. Trabajo a distancia desde Chile y puedes contratarme para un estudio puntual."]
   cv: ["Currículum", "Miguel Rosas Villalobos. Ingeniería mecánica, simulación numérica e investigación en física teórica de partículas."]
 brand: Consultoría en simulación numérica
 headline: [Visualiza la física, antes de construir.]
 explore: Ver casos de estudio
-discuss: Hablemos de tu proyecto
+discuss: Solicitar cotización
 process: Cómo trabajo
 collab: Trabajo a distancia desde Chile en proyectos de alcance definido y colaboraciones recurrentes. Antes de comenzar, acordamos las comparaciones, las verificaciones y los entregables.
 steps:

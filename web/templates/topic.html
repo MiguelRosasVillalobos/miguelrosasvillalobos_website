@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+{% from 'parts.html' import links with context %}
+{% set note = page == 'note' %}
+<div class="breadcrumb">
+{% if note %}<a href="{{ urls.cases }}#notes">{{ arrow('back') }} {{ tr('Technical notes','Notas técnicas') }}</a><span>Miguel Rosas</span>
+{% else %}<a href="{{ urls.services }}">{{ arrow('back') }} {{ t.nav.services }}</a>
+<a href="#quote">{{ t.discuss }} {{ arrow('up') }}</a>{% endif %}
+</div>
+<article>
+<div class="intro"><h1>{{ title }}</h1><p class="lead">{{ description }}</p></div>
+{% if note %}
+{% for heading,body in topic.sections %}
+<section class="section split"><h2>{{ heading }}</h2><p>{{ body }}</p></section>
+{% endfor %}
+{% else %}
+<section class="section split"><h2>{{ topic.question }}</h2><p class="lead">{{ topic.example }}</p></section>
+<section class="section split">
+<div><h2>{{ tr('What I need to get started','Qué necesito para comenzar') }}</h2><p>{{ topic.inputs }}</p></div>
+<div><h2>{{ tr('What you receive','Qué recibes') }}</h2><p>{{ topic.delivery }}</p></div>
+</section>
+<section class="section split"><h2>{{ tr('Checks and limitations','Verificación y alcance') }}</h2><p>{{ topic.check }}</p></section>
+{% endif %}
+</article>
+<section class="section split"><h2>{{ tr('Related work','Contenido relacionado') }}</h2>{{ links(topic.related) }}</section>
+{% endblock %}

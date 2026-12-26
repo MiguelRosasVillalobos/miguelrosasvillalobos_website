@@ -22,4 +22,8 @@
 {% endfor %}</div>
 </div></section>
 <section class="section split"><h2>{{ tr('Design implications','Implicaciones de diseño') }}</h2><div><p>{{ item.decision }}</p><h3>{{ tr('Assumptions and limitations','Supuestos y limitaciones') }}</h3><p>{{ item.limits }}</p></div></section>
+{% from 'parts.html' import links with context %}
+<section class="section split"><h2>{{ item.field[0] }}</h2><p>{{ item.field[1] }}</p></section>
+<section class="section split"><h2>{{ tr('Related services','Servicios relacionados') }}</h2>
+{{ links(['dem','mining'] if item.method == 'DEM' else ['sph','cfd']) }}</section>
 {% endblock %}

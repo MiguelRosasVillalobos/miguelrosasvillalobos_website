@@ -10,3 +10,6 @@ decision: I would measure the longest fragments that actually pass the grizzly, 
 limits: I excluded moisture and fine material and used assumed friction. The offset case was sensitive to time step, with 10 of 20 hang-ups at the fine step and 5 of 20 at twice that step. The mine and rail cars provide visual context.
 plots:
   - ['Hang-ups by grizzly / outlet [m]', ['0.35 / 2.00','0.45 / 2.00','0.56 / 2.00','0.56 / 2.50','0.56 / 2.00 · offset']]
+seo: DEM simulation of ore pass hang-ups
+summary: In 110 dry ore discharges I compare how grizzly spacing and outlet geometry affect arch formation in a conceptual ore pass.
+field: [What to measure before changing the grizzly, "I would record the length and width of fragments passing through the grizzly along with its effective opening. Grouping blockages by feed size and moisture would help determine whether the dry rock model represents observed events or whether cohesion needs further study."]

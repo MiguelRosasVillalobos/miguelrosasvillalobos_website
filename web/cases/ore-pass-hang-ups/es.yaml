@@ -10,3 +10,6 @@ decision: Mediría el largo máximo de las rocas que realmente pasan por la parr
 limits: Excluí humedad y finos y supuse valores de fricción. La boca descentrada fue sensible al paso temporal, con 10 atascos de 20 al usar el paso fino y 5 de 20 al duplicarlo. La mina y los carros aportan contexto visual.
 plots:
   - ['Atascos según parrilla / boca [m]', ['0,35 / 2,00','0,45 / 2,00','0,56 / 2,00','0,56 / 2,50','0,56 / 2,00 · descentrada']]
+seo: Simulación DEM de atascos en piques de mineral
+summary: Estudio de 110 descargas de mineral seco. Comparo cómo la abertura de la parrilla y la geometría de la boca afectan la formación de arcos en un pique.
+field: [Qué medir antes de cambiar la parrilla, "Registraría el largo y el ancho de las rocas que pasan, junto con la abertura efectiva de la parrilla. Separaría los eventos de bloqueo por tamaño y humedad de la carga. Así se puede comprobar si el modelo de roca seca representa los eventos observados o si hace falta estudiar cohesión."]

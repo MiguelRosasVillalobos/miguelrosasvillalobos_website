@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 {% block content %}
-{% from 'parts.html' import process,grid,publications with context %}
+{% from 'parts.html' import process,grid,publications,directory with context %}
 <section class="hero">
 <div class="copy">
 <h1>{{ t.headline[0] }}<br>{{ t.headline[1] }}</h1>
@@ -26,6 +26,7 @@
 <div>{% for service in t.services %}<a class="row" href="{{ urls.services }}#service-{{ loop.index }}" id="service-{{ loop.index }}"><span>0{{ loop.index }}</span>{{ service[0] }} {{ arrow('up') }}</a>{% endfor %}</div>
 </section>
 <section class="section"><div class="heading"><h2>{{ t.nav.cases }}</h2><a class="textlink" href="{{ urls.cases }}">{{ tr('View all','Ver todos') }} {{ arrow() }}</a></div>{{ grid(featured[:2]) }}</section>
+{{ directory() }}
 {{ process() }}
 <section class="section personal"><img loading="lazy" width="320" height="320" src="/miguel.webp" alt="Miguel Rosas"><div><h2>{{ t.nav.about }}</h2><p class="lead">{{ t.pages.about[1] }}</p><a class="textlink" href="{{ urls.about }}">{{ tr('My background','Mi trayectoria') }} {{ arrow() }}</a></div></section>
 {{ publications() }}

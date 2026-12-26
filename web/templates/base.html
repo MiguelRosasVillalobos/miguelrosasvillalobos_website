@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{{ title }} | Miguel Rosas</title>
+<title>{{ seo_title }} | Miguel Rosas</title>
 <meta name="description" content="{{ description }}">
 <meta name="theme-color" content="#eceee6">
 <link rel="canonical" href="{{ canonical }}">
@@ -11,8 +11,8 @@
 <link rel="alternate" hreflang="{{ code }}" href="{{ base }}{{ path }}">
 {% endfor %}
 <link rel="alternate" hreflang="x-default" href="{{ base }}{{ alternate.en }}">
-<meta property="og:title" content="{{ title }} | Miguel Rosas">
-<meta property="og:type" content="{{ 'article' if item else 'website' }}">
+<meta property="og:title" content="{{ seo_title }} | Miguel Rosas">
+<meta property="og:type" content="{{ 'article' if item or page == 'note' else 'website' }}">
 <meta property="og:locale" content="{{ tr('en_US','es_CL') }}">
 <meta property="og:url" content="{{ canonical }}">
 <meta property="og:description" content="{{ description }}">
@@ -39,7 +39,7 @@
 <a class="logo" href="{{ urls.home }}"><b>Miguel Rosas</b><span>{{ t.brand }}</span></a>
 <nav id="nav" aria-label="{{ tr('Main','Principal') }}">
 {% for key,label in t.nav.items() %}
-<a href="{{ urls[key] }}" {% if active==key %}aria-current="{{ 'true' if item else 'page' }}"{% endif %}>{{ label }}</a>
+<a href="{{ urls[key] }}" {% if active==key %}aria-current="{{ 'true' if active != page else 'page' }}"{% endif %}>{{ label }}</a>
 {% endfor %}
 </nav>
 <div class="utilities">
@@ -52,8 +52,15 @@
 {% block content %}{% endblock %}
 {% if page not in ['contact','cv'] %}
 <section class="invite">
-<h2>{{ tr('Have a similar problem?', '¿Tienes un problema similar?') if item else t.pages.contact[0] }}</h2>
+{% if item or topic or page in ['services','cases'] %}
+<div><h2>{{ tr('Planning a similar study?', '¿Necesitas un estudio similar?') if item or page == 'note' else t.pages.contact[0] }}</h2>
+<p>{{ tr('Email me a short description of the equipment, the decision and your timeline. Please leave out confidential files.', 'Envíame por correo una breve descripción del equipo, la decisión y el plazo. Omite los archivos confidenciales.') }}</p></div>
+<div class="quote" id="quote"><a class="button" href="{{ mail(t.topics[0] ~ ' · ' ~ title) }}">{{ t.discuss }} {{ arrow('up') }}</a>
+<a class="under" href="{{ urls.contact }}">{{ tr('Other contact options','Otras formas de contacto') }}</a></div>
+{% else %}
+<h2>{{ tr('Let’s discuss your project.', 'Hablemos de tu proyecto.') }}</h2>
 <a class="button" href="{{ urls.contact }}">{{ tr('Get in touch','Contactar') }} {{ arrow('up') }}</a>
+{% endif %}
 </section>
 {% endif %}
 </main>

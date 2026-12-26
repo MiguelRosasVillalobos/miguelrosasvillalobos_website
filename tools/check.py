@@ -4,12 +4,15 @@ from urllib.parse import urlsplit, parse_qs
 import json
 import xml.etree.ElementTree as ET
 from bs4 import BeautifulSoup
-from build import PUBLIC, routes, BASE, email, folders
+from build import PUBLIC, routes, BASE, email, folders, topics
 
 paths = [path for urls in routes.values() for path in urls.values()]
 sitemap = ET.parse(PUBLIC/'sitemap.xml')
 assert sorted(e.text for e in sitemap.findall('.//{*}loc')) == sorted(BASE+p for p in paths)
+assert f'Sitemap: {BASE}/sitemap.xml' in (PUBLIC/'robots.txt').read_text()
+assert len(paths)==len(set(paths))
 pages = {}
+quote_subjects = set()
 for lang, urls in routes.items():
     for key, path in urls.items():
         markup = (PUBLIC / path.strip('/') / 'index.html').read_text()
@@ -27,6 +30,20 @@ for lang, urls in routes.items():
             assert soup.select_one(f'a[hreflang={code}]')['href']==links[key]
         graph=json.loads(soup.select_one('script[type="application/ld+json"]').string)['@graph']
         assert graph[0]['@type']=='Person'
+        assert soup.select_one('link[hreflang=x-default]')['href']==BASE+routes['en'][key]
+        if key in topics[lang]:
+            topic = topics[lang][key]
+            kind = 'TechArticle' if 'sections' in topic else 'Service'
+            assert any(g['@type']==kind and g['url']==BASE+path for g in graph), path
+            for other in topic['related']:
+                assert soup.select_one(f'.topic-links a[href="{urls[other]}"]'), (path,other)
+        if key in topics[lang] or key in ('services','cases') or soup.select_one('figure video'):
+            draft = urlsplit(soup.select_one('#quote a.button')['href'])
+            fields = parse_qs(draft.query)
+            subject = fields['subject'][0]
+            assert draft.scheme=='mailto' and draft.path==email and fields['body'][0]
+            assert subject not in quote_subjects and soup.h1.get_text(strip=True) in subject, path
+            quote_subjects.add(subject)
         if key=='research':
             assert len([g for g in graph if g['@type']=='ScholarlyArticle'])>=3
         if key=='contact':
@@ -45,6 +62,20 @@ for lang, urls in routes.items():
         assert all(urlsplit(a['href']).path==email for a in soup.select('a[href^="mailto:"]'))
 
 assert len({s.title.text for s in pages.values()})==len(paths)
+assert len({s.select_one('meta[name=description]')['content'] for s in pages.values()})==len(paths)
+for urls in routes.values():
+    reached = set()
+    todo = [urls['home']]
+    while todo:
+        current = todo.pop()
+        if current in reached:
+            continue
+        reached.add(current)
+        for a in pages[current].select('a[href]'):
+            target = urlsplit(a['href']).path
+            if target in urls.values():
+                todo.append(target)
+    assert reached==set(urls.values()), set(urls.values())-reached
 count=0
 for path,soup in pages.items():
     for attr in ('src','href','data-src','poster','data-poster'):
@@ -66,4 +97,4 @@ for case in folders:
         data=(PUBLIC/'media'/case.parent.name/name).read_bytes()
         assert 0<data.find(b'moov')<data.find(b'mdat')
 assert not (PUBLIC/'uploads/resume.pdf').exists()
-print(len(paths),'pages,',count,'internal references,',len(folders),'pairs of videos OK')
+print(len(paths),'pages,',count,'internal references,',len(folders),'pairs of videos,',len(quote_subjects),'quote drafts OK')

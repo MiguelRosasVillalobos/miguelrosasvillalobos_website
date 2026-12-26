@@ -40,7 +40,9 @@ routes = {
     'es': dict(home='', services='servicios/', cases='casos/', research='investigacion/', about='sobre-mi/', contact='contacto/', cv='cv/')
 }
 folders = sorted((WEB/'cases').glob('*/meta.yaml'))
+topics = {lang:yaml.safe_load((WEB/f'topics-{lang}.yaml').read_text()) for lang in routes}
 for lang, urls in routes.items():
+    urls.update({key:topic['path']+'/' for key, topic in topics[lang].items()})
     for key, path in list(urls.items()):
         urls[key] = ('/' if lang=='en' else '/es/') + path
     for f in folders:
@@ -73,8 +75,15 @@ def load_case(path, lang):
                 playback=number(str(info['speed']))+'×')
 
 
-def schema(key, item, t, url):
+def schema(key, item, t, url, topic):
     graph = [person]
+    if topic:
+        entry = {'name':topic['title'], 'description':topic['description'], 'url':url}
+        if 'sections' in topic:
+            entry.update({'@type':'TechArticle', 'headline':topic['title'], 'author':{'@id':person['@id']}})
+        else:
+            entry.update({'@type':'Service', 'provider':{'@id':person['@id']}})
+        graph.append(entry)
     if key in ('home','services'):
         graph += [{'@type':'Service', 'name':s[0], 'description':s[1]+' '+s[3],
                    'provider':{'@id':person['@id']}, 'url':url+'#service-'+str(i)}
@@ -100,22 +109,35 @@ def render(lang, preview):
     t = yaml.safe_load((WEB/f'{lang}.yaml').read_text())
     cases = sorted([load_case(f,lang) for f in folders],key=lambda c:c['order'])
     urls = routes[lang]
+    guides = topics[lang]
+    labels = {key:topic['title'] for key, topic in guides.items()}
+    labels.update({c['slug']:c['title'] for c in cases})
     def tr(en, es):
         return en if lang=='en' else es
     def mail(topic):
         return 'mailto:'+email+'?subject='+quote(topic, safe='')+'&body='+quote(t['body'], safe='')
     for key, path in urls.items():
         item = next((c for c in cases if c['slug']==key),None)
-        title, description = (item['title'], item['question']+' '+item['lead']) if item else t['pages'][key]
+        topic = guides.get(key)
+        if item:
+            title, description, page = item['title'], item['summary'], 'case'
+        elif topic:
+            title, description = topic['title'], topic['description']
+            page = 'note' if 'sections' in topic else 'specialty'
+        else:
+            title, description = t['pages'][key]
+            page = key
         alternate = {l:r[key] for l,r in routes.items()}
-        page = 'case' if item else key
-        html = env.get_template(page+'.html').render(
-            lang=lang, t=t, tr=tr, urls=urls, page=page, active='cases' if item else page,
+        active = {'case':'cases','note':'cases','specialty':'services'}.get(page,page)
+        template = 'topic' if topic else page
+        html = env.get_template(template+'.html').render(
+            lang=lang, t=t, tr=tr, urls=urls, page=page, active=active,
+            topic=topic, labels=labels, seo_title=item['seo'] if item else title,
             item=item, cases=cases, featured=sorted(cases,key=lambda c:c['feature']),
             papers=papers, email=email, profiles=profiles, mail=mail, title=title,
             description=description, base=BASE, alternate=alternate, canonical=BASE+path,
             image=BASE+(item['media'] if item else '/')+'share-'+lang+'.jpg',
-            schema=schema(key,item,t,BASE+path))
+            schema=schema(key,item,t,BASE+path,topic))
         if preview:
             write(PUBLIC / path.strip('/') / 'index.html', html)
         # Hugo receives rendered documents. Explicit URLs preserve translated slugs.

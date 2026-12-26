@@ -1,0 +1,72 @@
+cfd:
+  path: servicios/simulacion-cfd
+  title: Simulación CFD de flujos industriales
+  description: Comparo diseños de tuberías, distribuidores y estanques mediante dinámica de fluidos computacional (CFD). Estimo pérdidas de carga, reparto de caudal y renovación de agua.
+  question: ¿Conviene modificar el distribuidor o aumentar el caudal?
+  example: Si una rama recibe poca agua, aumentar el caudal total también puede elevar la demanda de bombeo. Primero comparo el reparto entre salidas con el mismo caudal de entrada. Luego reviso qué presión exige cada geometría y, si hay una curva de bomba, cómo cambia el punto de operación.
+  inputs: Un croquis con diámetros y cotas, el fluido y su temperatura, el rango de caudales y las condiciones a la salida. Si hay mediciones de presión, indica dónde y a qué caudal se tomaron.
+  delivery: Una tabla por variante con los caudales de cada ramal y la caída de presión entre puntos acordados. Los cortes de velocidad permiten ubicar separaciones del flujo y orientar el siguiente cambio.
+  check: Reviso el balance de masa y la sensibilidad al refinamiento de la malla en las zonas críticas. Si la resistencia de una rejilla es incierta, comparo un rango de pérdidas y señalo cuándo cambia la elección del diseño.
+  related: [aquaculture, renewal, methods]
+dem:
+  path: servicios/simulacion-dem
+  title: Simulación DEM para transporte de mineral
+  description: Simulo el flujo de roca en chutes, tolvas y piques con el método de elementos discretos (DEM). Comparo trayectorias, acumulación de material y zonas de desgaste.
+  question: ¿Qué cambia si modificamos la geometría de descarga?
+  example: Una cuchara más curva puede dirigir mejor la descarga hacia la correa y concentrar el roce en otra placa. Sigo el movimiento y los contactos de las rocas para comparar ambas consecuencias bajo la misma alimentación.
+  inputs: Geometría del equipo, tonelaje por hora, velocidad de las correas y distribución de tamaños. Son útiles fotos del material, antecedentes de humedad y mapas de espesor o registros de atascos.
+  delivery: Trayectorias sobre la correa receptora, balance de masa y mapas relativos de desgaste por placa. Si el objetivo es estudiar bloqueos, acordamos un criterio de atasco y comparo varias disposiciones iniciales de la carga.
+  check: Evalúo la sensibilidad a la forma y fricción de las rocas. Convertir el índice de desgaste en horas de servicio requiere calibrar el modelo con mediciones del revestimiento y condiciones de operación representativas.
+  related: [transfer-chute-wear, ore-pass-hang-ups, mining, methods]
+sph:
+  path: servicios/simulacion-sph
+  title: Simulación SPH de líquidos en estanques
+  description: Estudio oleaje sísmico, llenado y descarga de estanques mediante hidrodinámica de partículas suavizadas (SPH). Comparo niveles, velocidades y cargas del líquido.
+  question: ¿Cuánto espacio libre necesita el líquido al moverse?
+  example: En un estanque con un anillo interior, el oleaje puede decaer antes y aun así acercarse al techo durante el primer impulso. Comparo el máximo en cada pared y el tiempo que tarda el movimiento en disminuir.
+  inputs: Dimensiones internas, nivel inicial y propiedades del líquido. Para oleaje necesito la historia de aceleración y su dirección. Para llenado o descarga necesito el caudal o las condiciones hidráulicas en las conexiones.
+  delivery: Series de nivel y fuerza en puntos y superficies acordados, junto con una comparación de las variantes. Identifico cuándo ocurre el máximo y qué parte de la carga recibe cada elemento.
+  check: Contrasto niveles en sensores vecinos y pruebo distintas separaciones entre partículas cuando una salpicadura domina el máximo. El cálculo se limita a la respuesta del fluido. El diseño estructural y la verificación normativa requieren estudios propios.
+  related: [seismic-sloshing, agitated-tank, methods]
+mining:
+  path: industrias/mineria
+  title: Simulación para minería en Chile
+  description: Apoyo a proveedores mineros y oficinas de ingeniería en la evaluación de chutes de transferencia, revestimientos y descargas de mineral mediante simulación DEM.
+  question: ¿Dónde conviene intervenir en la próxima mantención?
+  example: Si el revestimiento de un chute se adelgaza siempre en el mismo lugar, comparo el mapa de desgaste con la trayectoria del mineral. Si la descarga se interrumpe, reviso el tamaño y la forma de las rocas que llegan a la boca. Cada problema requiere mediciones distintas.
+  inputs: Para desgaste, espesores con fecha, tonelaje acumulado y ubicación de las placas. Para atascos, abertura de parrilla, dimensiones de la boca y ejemplos de fragmentos que atraviesan la parrilla. Para cotizar basta una descripción inicial sin planos confidenciales.
+  delivery: Una comparación entre la configuración actual y las modificaciones propuestas. Para un chute indico qué placas reciben más roce y dónde cae la carga. Para un pique informo cuántas descargas se bloquean y la incertidumbre de esa estimación.
+  check: Los dos casos publicados son estudios independientes con mineral seco y geometrías conceptuales. Para estudiar material húmedo o cohesivo primero revisaría los ensayos disponibles y la necesidad de calibrar el contacto.
+  related: [transfer-chute-wear, ore-pass-hang-ups, dem]
+aquaculture:
+  path: industrias/acuicultura
+  title: Simulación CFD para acuicultura
+  description: Evalúo la circulación y renovación de agua en estanques de transporte de peces vivos. Comparo posiciones de entradas, orientación de boquillas y ubicación de descargas.
+  question: ¿El agua nueva alcanza todo el estanque?
+  example: Una entrada dirigida hacia la salida puede renovar rápidamente una parte del volumen mientras otras zonas conservan agua más antigua. Para comparar boquillas mantengo el caudal total y sigo cómo se distribuye un trazador en distintas regiones del estanque.
+  inputs: Dimensiones, nivel de llenado, posición y orientación de las conexiones, caudal por línea y temperatura. Si existe un ensayo de trazador, son útiles las curvas medidas, las posiciones de los sensores y la duración de la inyección.
+  delivery: Mapas de velocidad y curvas de renovación por zona para cada configuración. Identifico dónde medir en un ensayo físico y qué variación de diseño conviene contrastar primero.
+  check: Mi experiencia profesional incluye CFD para transporte de peces vivos. El análisis hidráulico por sí solo no predice oxígeno disuelto ni bienestar animal. Para estimar concentraciones habría que incorporar fuentes, consumo y mediciones del sistema.
+  related: [renewal, cfd, methods]
+methods:
+  path: notas/cfd-dem-sph
+  title: ¿Cuándo usar CFD, DEM o SPH?
+  description: La elección empieza por la magnitud que cambiaría una decisión de diseño. Un estanque agitado y un chute ilustran cómo escoger el modelo y qué medir para comprobarlo.
+  sections:
+    - ["¿Qué hay que medir?", "Antes de elegir el programa, define qué magnitud tendría que disminuir para justificar el cambio de diseño a igual caudal. Una pérdida de carga en pascales y una altura de ola en metros llevan a comparaciones distintas."]
+    - ["CFD con malla para repartir caudales", "Para comparar dos distribuidores, fija el caudal total y las condiciones de salida. Calcula el caudal por ramal y la presión necesaria en la entrada. Una solución más uniforme puede exigir más presión de la que entrega la bomba."]
+    - ["SPH para seguir la superficie libre", "SPH es una forma de hacer dinámica de fluidos computacional sin malla. Puede ser útil cuando el líquido salpica o cambia de forma al golpear una pared. En el caso del estanque sísmico separé el pico de elevación del oleaje residual. Un anillo puede mejorar una de esas magnitudes y dejar poco margen en la otra."]
+    - ["DEM para seguir el contacto entre rocas", "En un chute interesa dónde roza la carga contra las placas. En un pique puede importar qué rocas forman un arco. DEM permite registrar esos contactos, pero la forma elegida para los fragmentos afecta el resultado. Compara la forma modelada con muestras que realmente pasan por la parrilla."]
+    - ["Cómo decidir si el modelo basta", "Elige una medición independiente y acuerda de antemano qué diferencia cambiaría la decisión. Si dos alternativas difieren menos que la variación al refinar el cálculo o cambiar un parámetro incierto, conviene medir ese parámetro antes de recomendar una geometría."]
+  related: [cfd, dem, sph, seismic-sloshing, transfer-chute-wear]
+renewal:
+  path: notas/renovacion-agua-estanques
+  title: Cómo evaluar la renovación de agua en un estanque
+  description: Un ejemplo de cálculo para interpretar un ensayo con trazador, detectar zonas de renovación lenta y comparar dos ubicaciones de las entradas de agua.
+  sections:
+    - ["¿Cuánto tarda en renovarse el agua?", "En un estanque de 12 m³ con un caudal de 3 m³/h, el tiempo nominal V/Q es 4 horas. En ese tiempo entra un volumen igual al del estanque. Cuánta agua inicial permanece dentro depende de la mezcla y de los recorridos entre entrada y salida."]
+    - ["Una referencia de mezcla perfecta", "Supón un volumen constante, un trazador conservativo distribuido de manera uniforme y agua de entrada sin trazador. Si la mezcla es instantánea, el balance V dC/dt = −Q C da C(t)/C₀ = exp(−Qt/V). A las 4 horas queda el 37 % de la concentración inicial. Para llegar al 10 % se necesitan unas 9,2 horas. Es un ejemplo idealizado."]
+    - ["Dónde medir", "Compara la salida, una zona próxima a la entrada y un punto alejado del chorro. Si el trazador desaparece pronto de la salida y persiste en el extremo opuesto, investiga una posible conexión directa entre entrada y descarga. Verifica primero el nivel inicial de cada sensor y la sincronización de las lecturas."]
+    - ["Cómo comparar dos boquillas", "Mantén el caudal y el nivel, repite la misma condición inicial y grafica C/C₀ en los mismos puntos. Registra cuándo cada curva baja del umbral acordado y permanece por debajo. Si la curva más lenta mejora, revisa también la velocidad cerca del chorro y la presión que exige el cambio."]
+    - ["Qué puede concluirse", "Estos tiempos describen el transporte del trazador. En un estanque de peces, interpretar el oxígeno disuelto exige además conocer el consumo y el aporte de oxígeno. Un mapa de velocidad aislado tampoco determina la renovación local."]
+  related: [aquaculture, cfd, methods]

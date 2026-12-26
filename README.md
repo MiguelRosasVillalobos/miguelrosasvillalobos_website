@@ -26,11 +26,19 @@ La primera compilación crea `public/` y `.generated/`. El último paso crea `pr
 - Para agregar una publicación, crear `content/publication/<slug>/index.md` con el mismo encabezado que las existentes. Incluir título original, lista completa de autores, fecha ISO entre comillas, publicación, DOI como URL o enlace al PDF y resúmenes en ambos idiomas. Usar solo trabajos publicados. El generador conserva las rutas bibliográficas antiguas mediante redirecciones a Investigación.
 - Para regenerar los PDF públicos, usar `python3 tools/cv.py` con XeLaTeX, fontspec y TeX Gyre Heros. Revisar que cada idioma ocupe una página y no incluya identificadores personales, domicilio ni contactos de terceros. El PDF anterior fue retirado de la salida, sin reescribir el historial Git.
 
+## Servicios, notas y consultas
+
+Los archivos `web/topics-es.yaml` y `web/topics-en.yaml` comparten claves. Cada entrada tiene una ruta por idioma, un título, una descripción y enlaces a otras páginas en `related`. Las notas definen `sections`. Los estudios definen `question`, `example`, `inputs`, `delivery` y `check`. Enlazar los temas nuevos desde las páginas existentes. La verificación comprueba que se pueda llegar a cada página desde la portada en su idioma.
+
+Los botones de cotización al final de los estudios, notas y casos abren un borrador con el tema de la página en el asunto. Para medir consultas, contar los correos recibidos por tema, descontando duplicados. El visitante puede editar el asunto. No se guardan clics, formularios ni datos de visitantes en el sitio. En Search Console, comparar impresiones, clics y consultas por página e idioma en periodos equivalentes. Un correo por sí solo no identifica el canal por el que llegó el visitante.
+
+La URL de referencia en `config/_default/hugo.yaml` debe coincidir con el destino final de la redirección de producción. Esta dirección se usa en los metadatos, el sitemap y robots.txt.
+
 ## Nuevo caso
 
 1. Crear una carpeta en `web/cases/` con identificador permanente en minúsculas y guiones. Usar un caso existente como estructura. La carpeta define la dirección en ambos idiomas.
 2. Preparar `meta.yaml` con orden de catálogo, orden de portada, método, duración ISO 8601, velocidad de reproducción relativa al tiempo simulado y fecha de creación. Incluir en `charts` una fila por gráfico con clave de datos, unidad, límite del eje y decimales. La fecha de creación no se presenta como fecha de publicación.
-3. Incorporar solo magnitudes autorizadas a `results.json`. Los arreglos siguen el orden de las configuraciones. En `en.yaml` y `es.yaml`, cada entrada de `plots` define título y etiquetas. En el texto, expresiones como `{power[0]:.2f}` insertan una cifra de ese archivo. El formato regional se aplica al compilar.
+3. Incorporar solo magnitudes autorizadas a `results.json`. Los arreglos siguen el orden de las configuraciones. En `en.yaml` y `es.yaml`, cada entrada de `plots` define título y etiquetas. Usar `seo` para el título de búsqueda, `summary` para la descripción y `field` para una pregunta y una propuesta de comprobación. En el texto, expresiones como `{power[0]:.2f}` insertan una cifra de ese archivo. El formato regional se aplica al compilar.
 4. Incluir `video.mp4` completo sin deformar, `poster.webp` vertical, `clip.mp4` silencioso sin títulos y `cover.webp` como portada. Usar H.264 y fast start. Para conservar las velocidades, seleccionar cuadros de la secuencia original. Crear `share-en.jpg` y `share-es.jpg` con `python3 tools/share.py` (ImageMagick y fuentes TeX Gyre). Ajustar las vistas previas si el título es largo.
 5. Comprobar el contexto industrial, método, condiciones comparables, incertidumbres y alcance. Una imagen de ambiente no acredita una instalación real. No añadir información de prospección ni material de clientes sin autorización. Ejecutar la compilación y pruebas locales.
 

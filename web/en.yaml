@@ -1,16 +1,16 @@
 nav: {home: Home, services: Services, cases: Case Studies, research: Research, about: About, contact: Contact}
 pages:
-  home: ["Freelance CFD consultant in Chile · SPH and DEM", "I help industrial equipment manufacturers understand, compare and improve their designs through physics-based numerical simulation."]
-  services: ["Numerical simulation services", "As an independent consultant, I work directly with equipment manufacturers and engineering teams to compare designs, investigate operating problems and plan the next test."]
-  cases: ["Case studies", "Independent simulations of industrial equipment. Each study explains the physical model, the measurements I extracted and the limits of the conclusions."]
+  home: ["Independent CFD consultant in Chile · DEM and SPH", "I’m Miguel Rosas, an independent consultant based in Chile. I use CFD, DEM and SPH to compare designs and troubleshoot industrial equipment."]
+  services: ["CFD, DEM and SPH simulation services", "I work with manufacturers and engineering teams on a project basis. I can evaluate a design change, investigate a failure or provide extra simulation capacity."]
+  cases: ["Industrial simulation case studies · DEM and SPH", "Explore independent simulations of transfer chutes, ore passes and tanks. Each case includes a video, numerical results and limits of the model."]
   research: ["Research", "I study hadrons in strong magnetic fields and the propagation of water waves. Both lines of research depend on how a physical model connects to a measurable quantity."]
   about: ["About me", "I’m Miguel Rosas, a mechanical engineer and master’s student in physics at Universidad del Bío-Bío in Chile."]
-  contact: ["Let’s discuss your project.", "Tell me what the equipment does, what you have observed and what decision you need to make. You’ll work directly with me from the first discussion through the final review."]
+  contact: ["Request a simulation quote", "Tell me about your equipment, what you’ve observed and the decision you need to make. I work remotely from Chile and take on one-off engineering studies."]
   cv: ["Curriculum vitae", "Miguel Rosas Villalobos. Mechanical engineering, numerical simulation and research in theoretical particle physics."]
 brand: Numerical Simulation Consulting
 headline: [See the physics, before you build.]
 explore: Explore case studies
-discuss: Discuss a project
+discuss: Request a quote
 process: How I work
 collab: I work remotely from Chile on defined projects and recurring collaborations. We agree on the comparisons, checks and deliverables before I start.
 steps:

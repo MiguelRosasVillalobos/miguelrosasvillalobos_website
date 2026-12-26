@@ -1,0 +1,72 @@
+cfd:
+  path: services/cfd-simulation
+  title: CFD simulation for industrial flow systems
+  description: I use computational fluid dynamics (CFD) to compare pipes, manifolds and tanks. I estimate pressure losses, flow distribution and water exchange.
+  question: Change the manifold or increase the flow rate?
+  example: When a branch receives too little water, raising the total flow can also raise pumping costs. I first compare outlet flows at the same inlet flow rate. I then check the pressure each layout requires and, if a pump curve is available, how the operating point shifts.
+  inputs: A sketch with diameters and elevations, fluid properties and temperature, the flow range and outlet conditions. For pressure readings, include the measurement locations and flow rate at the time of the test.
+  delivery: A table of branch flows and pressure losses between agreed locations for each design. Velocity sections show where flow separates and help identify which feature to modify next.
+  check: I check mass balance and sensitivity to mesh refinement in critical regions. If the resistance of a screen is uncertain, I test a range of losses and report whether the preferred design changes.
+  related: [aquaculture, renewal, methods]
+dem:
+  path: services/dem-simulation
+  title: DEM simulation for bulk material handling
+  description: I use the discrete element method (DEM) to simulate ore flow through transfer chutes, hoppers and ore passes. I compare trajectories, material buildup and liner wear patterns.
+  question: What changes when you reshape the discharge?
+  example: A tighter spoon curve can centre the stream on the receiving belt while shifting sliding contact to another plate. I track rock trajectories and contacts to compare both effects at the same feed rate.
+  inputs: Equipment geometry, throughput, belt speeds and particle size distribution. Photos of the material, moisture records, liner thickness maps or blockage logs help define the model.
+  delivery: Stream trajectories at the receiving belt, a mass balance and relative wear maps by plate. For blockages, we agree on a hang-up criterion and I run several initial arrangements of the load.
+  check: I test sensitivity to rock shape and friction. Predicting service hours from a wear index requires calibration against liner measurements and representative operating conditions.
+  related: [transfer-chute-wear, ore-pass-hang-ups, mining, methods]
+sph:
+  path: services/sph-simulation
+  title: SPH simulation of liquid motion in tanks
+  description: I model seismic sloshing, filling and drainage with smoothed particle hydrodynamics (SPH). I compare liquid levels, velocities and fluid loads.
+  question: How much clearance does the moving liquid need?
+  example: A ring baffle can shorten the time it takes for waves to decay while still allowing liquid to approach the roof during the first surge. I compare the peak at each wall and the time it takes for the motion to subside.
+  inputs: Internal dimensions, initial level and liquid properties. For sloshing I need the acceleration history and its direction. For filling or drainage I need the flow rate or hydraulic conditions at each connection.
+  delivery: Level and force histories at agreed locations and surfaces, with a comparison across designs. I identify when the peak occurs and how the load is distributed between components.
+  check: I compare adjacent gauges and test particle spacing when a splash dominates the peak. The study covers the fluid response. Structural design and code compliance require separate assessments.
+  related: [seismic-sloshing, agitated-tank, methods]
+mining:
+  path: industries/mining
+  title: Simulation for mining equipment in Chile
+  description: I support mining equipment suppliers and engineering firms with DEM studies of transfer chutes, liners and ore discharge systems.
+  question: Where should you intervene at the next shutdown?
+  example: If the same liner area keeps thinning, I compare the wear pattern with the path of the ore stream. For intermittent discharge, I look at the size and shape of rocks reaching the outlet. The two problems call for different field records.
+  inputs: For wear, dated thickness readings, cumulative tonnage and plate locations. For hang-ups, grizzly spacing, outlet dimensions and examples of fragments passing through the grizzly. A short description without confidential drawings is enough to start a quote.
+  delivery: A comparison of the current layout and proposed changes. For a chute I show which plates see the most sliding contact and where the stream lands. For an ore pass I report the fraction of blocked runs and its sampling uncertainty.
+  check: Both published mining examples are independent studies of dry ore in conceptual geometries. For wet or cohesive material I would first review the available tests and contact calibration needs.
+  related: [transfer-chute-wear, ore-pass-hang-ups, dem]
+aquaculture:
+  path: industries/aquaculture
+  title: CFD for aquaculture and live fish transport
+  description: I assess circulation and water exchange in live fish transport tanks. I compare inlet locations, nozzle directions and outlet layouts.
+  question: Does fresh water reach the whole tank?
+  example: A jet aimed at the outlet may flush part of the tank quickly while water elsewhere remains much longer. I compare nozzles at a fixed total flow rate and track how a tracer spreads through different regions.
+  inputs: Tank dimensions, fill level, connection positions and angles, line flows and temperature. For tracer tests, include the measured curves, sensor locations and injection duration.
+  delivery: Velocity maps and local water exchange curves for each layout. I identify useful sensor locations for a physical test and which design change to try first.
+  check: My professional experience includes CFD for live fish transport. Hydraulics alone cannot predict dissolved oxygen or fish welfare. Estimating concentrations requires oxygen supply, consumption and measurements from the system.
+  related: [renewal, cfd, methods]
+methods:
+  path: notes/cfd-dem-sph
+  title: When should you use CFD, DEM or SPH?
+  description: Start with the quantity that would change a design decision. Tank and chute examples show how to choose a model and what to measure to check it.
+  sections:
+    - ["What do you need to measure?", "Before choosing software, specify what you would need to reduce at a fixed flow rate to justify a design change. A pressure drop in pascals and a wave height in metres call for different comparisons."]
+    - ["Mesh-based CFD for flow distribution", "To compare two manifolds, fix the total flow rate and outlet conditions. Calculate each branch flow and the inlet pressure required. A more uniform distribution can demand more pressure than the pump can supply."]
+    - ["SPH for a moving free surface", "SPH is a mesh-free approach to computational fluid dynamics. It can be useful when liquid splashes or changes shape on impact. In the seismic tank study I separated the peak elevation from residual sloshing. A ring can improve one measure while leaving little margin on the other."]
+    - ["DEM for contacts between rocks", "In a transfer chute you may want to locate sliding contact on plates. In an ore pass you may want to identify the rocks that form an arch. DEM records individual contacts, but fragment shape affects the result. Compare modelled shapes with samples that actually pass the grizzly."]
+    - ["How to tell whether the model is sufficient", "Choose an independent measurement and agree on the difference that would change the decision. If the gap between two designs is smaller than the variation from refining the simulation or changing an uncertain parameter, measure that parameter before recommending a layout."]
+  related: [cfd, dem, sph, seismic-sloshing, transfer-chute-wear]
+renewal:
+  path: notes/tank-water-exchange
+  title: How to assess water exchange in a tank
+  description: A worked example for interpreting a tracer test, identifying slow exchange zones and comparing two inlet locations.
+  sections:
+    - ["How long does water exchange take?", "A 12 m³ tank receiving 3 m³/h has a nominal residence time V/Q of 4 hours. During that time the inlet delivers one tank volume. How much original water remains depends on mixing and the paths between inlet and outlet."]
+    - ["A perfectly mixed reference", "Assume constant volume, a uniformly distributed conservative tracer and tracer-free inlet water. With instantaneous mixing, the balance V dC/dt = −Q C gives C(t)/C₀ = exp(−Qt/V). After 4 hours, 37% of the initial concentration remains. Reaching 10% takes about 9.2 hours in this idealised example."]
+    - ["Where to measure", "Compare the outlet, a point near the inlet and a location far from the jet. If the outlet clears quickly while tracer persists at the far end, investigate possible short-circuiting between inlet and outlet. Check each sensor’s initial reading and synchronise the records first."]
+    - ["Comparing two nozzles", "Keep flow and level fixed, repeat the same initial condition and plot C/C₀ at the same points. Record when each curve drops below the agreed threshold and stays there. If the slowest curve improves, also check velocity near the jet and the pressure needed for the change."]
+    - ["What the test tells you", "The measured times describe tracer transport. In a fish tank, interpreting dissolved oxygen also requires oxygen consumption and supply data. A velocity map alone cannot establish local water exchange."]
+  related: [aquaculture, cfd, methods]

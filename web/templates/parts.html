@@ -39,3 +39,21 @@
 {% for year,degree,uni in t.education %}<div class="record"><span>{{ year }}</span><div><h3>{{ degree }}</h3><p>{{ uni }}</p></div></div>{% endfor %}
 </div></section>
 {% endmacro %}
+{% macro links(keys) %}
+<div class="topic-links">{% for key in keys %}
+<a class="row" href="{{ urls[key] }}">{{ labels[key] }} {{ arrow() }}</a>
+{% endfor %}</div>
+{% endmacro %}
+{% macro directory() %}
+<section class="section split">
+<div><h2>{{ tr('Choose a simulation study','Elige un estudio de simulación') }}</h2>
+<p>{{ tr('Start with the equipment or the method. Each page explains what information to provide and what the comparison will show.','Puedes partir por el equipo o por el método. En cada página explico qué datos necesito y qué podrás comparar.') }}</p>
+<a class="textlink" href="{{ urls.methods }}">{{ labels.methods }} {{ arrow() }}</a></div>
+{{ links(['cfd','dem','sph','mining','aquaculture']) }}
+</section>
+{% endmacro %}
+{% macro notes() %}
+<section id="notes" class="section split"><div><h2>{{ tr('Technical notes','Notas técnicas') }}</h2>
+<p>{{ tr('Practical guides to selecting a model and planning a measurement.','Guías para seleccionar un modelo y planificar una medición.') }}</p></div>
+{{ links(['methods','renewal']) }}</section>
+{% endmacro %}
