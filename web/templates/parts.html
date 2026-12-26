@@ -60,7 +60,7 @@
   <a class="textlink" href="{{ urls.methods }}">{{ labels.methods }} {{ arrow('up') }}</a></div>
   <div class="instruments">
   {% for k in ['cfd','dem','sph'] %}<a href="{{ urls[k] }}">
-    {{ art(k) }}<h3>{{ k|upper }} {{ arrow('up') }}</h3><p>{{ t.methods[loop.index0][1] }}</p>
+    {{ art(k) }}<h3>{{ k|upper }} {{ arrow('up') }}</h3><p>{{ (t.methods|selectattr(0,'equalto',k|upper)|first)[1] }}</p>
   </a>{% endfor %}
   </div>
   <div class="sectors"><span>{{ tr('Industries','Industrias') }}</span><a href="{{ urls.mining }}">{{ tr('Mining','Minería') }} {{ arrow('up') }}</a><a href="{{ urls.aquaculture }}">{{ tr('Aquaculture','Acuicultura') }} {{ arrow('up') }}</a>

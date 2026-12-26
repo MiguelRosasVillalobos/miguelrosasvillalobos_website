@@ -4,7 +4,8 @@ from urllib.parse import urlsplit, parse_qs
 import json
 import xml.etree.ElementTree as ET
 from bs4 import BeautifulSoup
-from build import PUBLIC, routes, BASE, email, folders, topics
+from build import PUBLIC, routes, BASE, email, folders, topics, assets, WEB
+import yaml
 
 paths = [path for urls in routes.values() for path in urls.values()]
 sitemap = ET.parse(PUBLIC/'sitemap.xml')
@@ -14,6 +15,7 @@ assert len(paths)==len(set(paths))
 pages = {}
 quote_subjects = set()
 for lang, urls in routes.items():
+    methods = yaml.safe_load((WEB/f'{lang}.yaml').read_text())['methods']
     for key, path in urls.items():
         markup = (PUBLIC / path.strip('/') / 'index.html').read_text()
         soup = BeautifulSoup(markup, 'html.parser')
@@ -44,6 +46,12 @@ for lang, urls in routes.items():
             assert draft.scheme=='mailto' and draft.path==email and fields['body'][0]
             assert subject not in quote_subjects and soup.h1.get_text(strip=True) in subject, path
             quote_subjects.add(subject)
+        assert soup.select_one('link[rel=stylesheet]')['href']=='/'+assets['site.css']
+        assert soup.select_one('script[src]')['src']=='/'+assets['site.js']
+        if key in ('home','services'):
+            for code, name, _ in methods[:3]:
+                tile = soup.select_one(f'.instruments a[href="{urls[code.lower()]}"]')
+                assert tile.h3.get_text(strip=True)==code and tile.p.get_text(strip=True)==name, (path,code)
         if key=='research':
             assert len([g for g in graph if g['@type']=='ScholarlyArticle'])>=3
         if key=='contact':

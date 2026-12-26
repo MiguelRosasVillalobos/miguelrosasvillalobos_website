@@ -2,6 +2,7 @@
 from pathlib import Path
 from urllib.parse import quote
 import argparse
+import hashlib
 import json
 import re
 import shutil
@@ -15,6 +16,15 @@ GENERATED = ROOT / '.generated'
 BASE = yaml.safe_load((ROOT / 'config/_default/hugo.yaml').read_text())['baseURL'].rstrip('/')
 env = Environment(loader=FileSystemLoader(WEB/'templates'), autoescape=True,
                   undefined=StrictUndefined, trim_blocks=True, lstrip_blocks=True)
+
+
+def asset_name(name):
+    source = WEB/'static'/name
+    version = hashlib.sha256(source.read_bytes()).hexdigest()[:12]
+    return f'{source.stem}-{version}{source.suffix}'
+
+
+assets = {name:asset_name(name) for name in ('site.css', 'site.js')}
 
 
 def front(path):
@@ -132,7 +142,7 @@ def render(lang, preview):
         template = 'topic' if topic else page
         html = env.get_template(template+'.html').render(
             lang=lang, t=t, tr=tr, urls=urls, page=page, active=active,
-            key=key, topic=topic, labels=labels, seo_title=item['seo'] if item else title,
+            assets=assets, key=key, topic=topic, labels=labels, seo_title=item['seo'] if item else title,
             item=item, cases=cases, featured=sorted(cases,key=lambda c:c['feature']),
             papers=papers, email=email, profiles=profiles, mail=mail, title=title,
             description=description, base=BASE, alternate=alternate, canonical=BASE+path,
@@ -154,6 +164,8 @@ def build(preview=True):
             shutil.rmtree(folder)
     static = GENERATED/'static'
     shutil.copytree(WEB/'static',static)
+    for name, versioned in assets.items():
+        shutil.copyfile(static/name, static/versioned)
     for f in folders:
         for filename in ['cover.webp','clip.mp4','poster.webp','video.mp4','share-en.jpg','share-es.jpg']:
             target=static/'media'/f.parent.name/filename

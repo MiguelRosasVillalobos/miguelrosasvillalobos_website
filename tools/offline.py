@@ -20,8 +20,8 @@ for page in DEST.rglob('*.html'):
     html = re.sub(r'((?:href|src|poster)=")(/[^"]*)', link, page.read_text())
     html = html.replace('content="0; url=/research/', 'content="0; url='+os.path.relpath(DEST/'research/index.html',page.parent))
     page.write_text(html)
-css=DEST/'site.css'
-css.write_text(css.read_text().replace('url(/fonts/','url(fonts/'))
+for css in DEST.glob('site*.css'):
+    css.write_text(css.read_text().replace('url(/fonts/','url(fonts/'))
 
 # Fixed-size live viewports for comparing layouts locally, without an HTTP service.
 for name, width, height in [('desktop',1440,900), ('tablet',820,1180), ('mobile',390,844)]:
