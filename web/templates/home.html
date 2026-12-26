@@ -17,7 +17,7 @@
     <div class="tray">
       <div class="player"><button id="play" aria-label="{{ tr('Play','Reproducir') }}" data-play="{{ tr('Play','Reproducir') }}" data-pause="{{ tr('Pause','Pausar') }}"><i></i></button><div class="progress"><i></i></div></div>
       <div class="caption" aria-live="polite">
-      {% for c in featured %}<a {% if not loop.first %}hidden{% endif %} href="{{ urls[c.slug] }}"><span>{{ c.method }} · {{ c.playback }}</span>{{ c.title }} {{ arrow('up') }}</a>{% endfor %}
+      {% for c in featured %}<a {% if not loop.first %}hidden{% endif %} href="{{ urls[c.slug] }}"><span>{{ tr('Demo','Demostración') }} · {{ c.method }} · {{ c.playback }}</span>{{ c.title }} {{ arrow('up') }}</a>{% endfor %}
       </div>
       <div class="index"><button id="prev" aria-label="{{ tr('Previous simulation','Simulación anterior') }}">{{ arrow('back') }}</button><span id="count">01</span><button id="next" aria-label="{{ tr('Next simulation','Simulación siguiente') }}">{{ arrow() }}</button></div>
     </div>

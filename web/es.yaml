@@ -2,7 +2,7 @@ nav: {home: Inicio, services: Servicios, cases: Casos de estudio, research: Inve
 pages:
   home: ["Consultor CFD en Chile · Simulación DEM y SPH", "Soy Miguel Rosas, consultor independiente en Chile. Uso simulación CFD, DEM y SPH para comparar diseños y diagnosticar problemas en equipos industriales."]
   services: ["Servicios de simulación CFD, DEM y SPH", "Trabajo por proyecto con fabricantes y equipos de ingeniería. Puedo evaluar una variante de diseño, investigar una falla o apoyar a tu equipo durante un periodo de alta carga."]
-  cases: ["Casos de simulación industrial con DEM y SPH", "Explora simulaciones independientes de chutes, piques de mineral y estanques. Cada caso incluye video, resultados cuantitativos y límites del modelo."]
+  cases: ["Casos de simulación industrial", "Desarrollé estas simulaciones con modelos conceptuales de equipos comunes en la industria para mostrar cómo comparo diseños e interpreto resultados. Ningún caso corresponde a un encargo de cliente ni a una operación real."]
   research: ["Investigación", "Estudio los hadrones en campos magnéticos intensos y la propagación de ondas en el agua. En ambas líneas me interesa cómo se conecta un modelo físico con una magnitud observable."]
   about: ["Sobre mí", "Soy Miguel Rosas, ingeniero civil mecánico y estudiante del Magíster en Ciencias Físicas de la Universidad del Bío-Bío en Chile."]
   contact: ["Cotiza un estudio de simulación", "Cuéntame qué equipo necesitas evaluar, qué observaste y qué decisión debes tomar. Trabajo a distancia desde Chile y puedes contratarme para un estudio puntual."]

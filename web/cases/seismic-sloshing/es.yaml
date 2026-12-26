@@ -15,3 +15,4 @@ plots:
 seo: Sloshing sísmico en estanques de proceso con SPH
 summary: Simulación del oleaje sísmico en un estanque con y sin anillo interior. Comparo la elevación máxima del agua, el movimiento residual y las fuerzas horizontales.
 field: [Cómo evaluar la posibilidad de desborde, "Compararía la elevación del líquido con la altura real de cada abertura y registraría cuánto dura la superación de ese nivel. En un estanque cerrado hay que distinguir un contacto local con el techo de una salida de líquido. Para cuantificar un derrame habría que representar la abertura y medir el volumen que la atraviesa."]
+capability: Calculo la elevación del líquido y las cargas sobre el estanque para evaluar el efecto de un anillo amortiguador.

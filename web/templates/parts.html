@@ -6,8 +6,8 @@
 {% for c in list %}
 <a href="{{ urls[c.slug] }}" class="study" data-method="{{ c.method }}">
 <div class="still"><img loading="lazy" src="{{ c.media }}cover.webp" alt="{{ c.alt }}"></div>
-<div class="meta">{{ '%02d'|format(c.order) }} &nbsp; / &nbsp; {{ c.method }}</div>
-<h3>{{ c.title }} {{ arrow('up') }}</h3><p>{{ c.question }}</p>
+<div class="meta">{{ tr('Concept study','Caso conceptual') }} &nbsp; / &nbsp; {{ c.method }}</div>
+<h3>{{ c.title }} {{ arrow('up') }}</h3><p>{{ c.capability }}</p>
 </a>
 {% endfor %}
 </div>

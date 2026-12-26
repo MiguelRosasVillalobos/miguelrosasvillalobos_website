@@ -3,7 +3,7 @@
 {% from 'parts.html' import intro,grid,notes with context %}
 {{ intro() }}
 <div class="filters" role="group" aria-label="{{ tr('Filter by method','Filtrar por método') }}">
-{% for method in [tr('All','Todos'),'SPH','DEM'] %}<button data-filter="{{ '' if loop.first else method }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ method }}</button>{% endfor %}
+{% for method in [tr('All','Todos')] + (cases|map(attribute='method')|unique|sort) %}<button data-filter="{{ '' if loop.first else method }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ method }}</button>{% endfor %}
 </div>
 {{ grid(cases) }}
 {{ notes() }}

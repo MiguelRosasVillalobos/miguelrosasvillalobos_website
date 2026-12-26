@@ -15,3 +15,4 @@ plots:
 seo: SPH simulation of seismic sloshing in process tanks
 summary: Seismic sloshing in a tank with and without a ring baffle. I compare peak water elevation, residual motion and horizontal loads.
 field: [How to assess overflow potential, "I would compare the liquid level with the elevation of each opening and record how long that level is exceeded. In a closed tank, local roof contact and liquid escape are different events. Estimating spilled volume would require modelling the opening and measuring the flow through it."]
+capability: I calculate liquid elevations and tank loads to assess the effect of a ring baffle.

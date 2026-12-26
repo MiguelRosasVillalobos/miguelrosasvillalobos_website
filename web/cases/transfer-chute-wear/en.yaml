@@ -15,3 +15,4 @@ plots:
 seo: DEM simulation of mining transfer chute wear
 summary: 'In a conceptual ore transfer chute, the lower spoon accounts for {wear[0]:.0f}% of the abrasive wear index. Where should the liner be reinforced?'
 field: [How to compare the map with liner readings, "I would take two sets of thickness readings at fixed locations on each plate and divide the loss by the tonnage handled between surveys. After overlaying the measured and simulated maps I would first check whether the worst affected areas coincide. A local discrepancy can guide a review of rock trajectories or impacts."]
+capability: I map relative wear to identify where to test liner reinforcement.

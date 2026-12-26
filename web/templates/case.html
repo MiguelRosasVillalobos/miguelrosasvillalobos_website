@@ -1,12 +1,12 @@
 {% extends 'base.html' %}
 {% block content %}
-<div class="breadcrumb"><a href="{{ urls.cases }}">{{ arrow('back') }} {{ t.nav.cases }}</a><span>{{ '%02d'|format(item.order) }} / {{ item.method }}</span></div>
+<div class="breadcrumb"><a href="{{ urls.cases }}">{{ arrow('back') }} {{ t.nav.cases }}</a><span>{{ tr('Concept study','Caso conceptual') }} · {{ item.method }}</span></div>
 <section class="casehead">
 <div><h1>{{ title }}</h1><h2>{{ item.question }}</h2><p class="lead">{{ item.lead }}</p><a class="textlink" href="#results">{{ tr('Compare results','Comparar resultados') }} {{ arrow('down') }}</a></div>
 <figure><video controls playsinline preload="none" poster="{{ item.media }}poster.webp" src="{{ item.media }}video.mp4" aria-label="{{ item.alt }}"></video>
-<figcaption>{{ tr('Original film in English','Video original en inglés') }} · {{ item.playback }} <a href="{{ item.media }}video.mp4">MP4 {{ arrow('up') }}</a></figcaption></figure>
+<figcaption>{{ tr('Simulation in English','Simulación en inglés') }} · {{ item.playback }} <a href="{{ item.media }}video.mp4">MP4 {{ arrow('up') }}</a></figcaption></figure>
 </section>
-<section class="section narrative"><div><img loading="lazy" src="{{ item.media }}cover.webp" alt="{{ item.alt }}"><h2>{{ tr('Engineering question','Problema de ingeniería') }}</h2></div><div><p>{{ item.context }}</p><h3>{{ tr('Physical model','Modelo físico') }} · {{ item.method }}</h3><p>{{ item.model }}</p><h3>{{ tr('Comparison','Comparación') }}</h3><p>{{ item.comparison }}</p></div></section>
+<section class="section narrative"><div><img loading="lazy" src="{{ item.media }}cover.webp" alt="{{ item.alt }}"><h2>{{ tr('Engineering question','Problema de ingeniería') }}</h2></div><div><p class="lead">{{ item.capability }}</p><p>{{ tr("I developed this demonstration using a conceptual model of common industrial equipment. It does not represent a client project or an actual operation.", "Desarrollé esta demostración con un modelo conceptual de un equipo habitual en la industria. No corresponde a un encargo de cliente ni a una operación real.") }}</p><p>{{ item.context }}</p><h3>{{ tr('Physical model','Modelo físico') }} · {{ item.method }}</h3><p>{{ item.model }}</p><h3>{{ tr('Comparison','Comparación') }}</h3><p>{{ item.comparison }}</p></div></section>
 <section class="section split" id="results">
 <div><h2>{{ tr('Simulation results','Resultados simulados') }}</h2><p>{{ item.findings }}</p></div>
 <div class="chart">
@@ -25,5 +25,5 @@
 {% from 'parts.html' import links with context %}
 <section class="prose field"><h2>{{ item.field[0] }}</h2><p>{{ item.field[1] }}</p></section>
 <section class="section reading"><h2>{{ tr('Related services','Servicios relacionados') }}</h2>
-{{ links(['dem','mining'] if item.method == 'DEM' else ['sph','cfd']) }}</section>
+{{ links(['dem','mining'] if item.method == 'DEM' else ['cfd','methods'] if item.method == 'CFD' else ['sph','cfd']) }}</section>
 {% endblock %}

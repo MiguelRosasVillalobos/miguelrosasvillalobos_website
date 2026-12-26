@@ -2,7 +2,7 @@ nav: {home: Home, services: Services, cases: Case Studies, research: Research, a
 pages:
   home: ["Independent CFD consultant in Chile · DEM and SPH", "I’m Miguel Rosas, an independent consultant based in Chile. I use CFD, DEM and SPH to compare designs and troubleshoot industrial equipment."]
   services: ["CFD, DEM and SPH simulation services", "I work with manufacturers and engineering teams on a project basis. I can evaluate a design change, investigate a failure or provide extra simulation capacity."]
-  cases: ["Industrial simulation case studies · DEM and SPH", "Explore independent simulations of transfer chutes, ore passes and tanks. Each case includes a video, numerical results and limits of the model."]
+  cases: ["Industrial simulation case studies", "I built these conceptual models of common industrial equipment to show how I compare designs and interpret simulation results. None of the examples represents a client project or an actual operation."]
   research: ["Research", "I study hadrons in strong magnetic fields and the propagation of water waves. Both lines of research depend on how a physical model connects to a measurable quantity."]
   about: ["About me", "I’m Miguel Rosas, a mechanical engineer and master’s student in physics at Universidad del Bío-Bío in Chile."]
   contact: ["Request a simulation quote", "Tell me about your equipment, what you’ve observed and the decision you need to make. I work remotely from Chile and take on one-off engineering studies."]

@@ -16,3 +16,4 @@ plots:
 seo: Simulación SPH de un estanque agitado con deflectores
 summary: 'Comparación de un estanque con y sin deflectores a 360 rpm. La potencia pasó de {power[0]:.0f} a {power[1]:.0f} W. ¿Cómo cambia la circulación del agua?'
 field: [Cómo comprobar el tiempo de mezcla, "Inyectaría un pulso de trazador en el mismo punto de ambos estanques. Mediría la concentración a dos alturas y cerca de la pared. Compararía el tiempo hasta que todos los sensores se mantengan dentro de una banda acordada alrededor del valor final. Una caída del vórtice por sí sola no demuestra que ese tiempo se acorte."]
+capability: Comparo la potencia del impulsor y el giro del líquido para decidir qué disposición de deflectores ensayar.

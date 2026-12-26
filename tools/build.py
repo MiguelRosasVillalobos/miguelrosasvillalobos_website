@@ -49,7 +49,7 @@ routes = {
     'en': dict(home='', services='services/', cases='case-studies/', research='research/', about='about/', contact='contact/', cv='cv/'),
     'es': dict(home='', services='servicios/', cases='casos/', research='investigacion/', about='sobre-mi/', contact='contacto/', cv='cv/')
 }
-folders = sorted((WEB/'cases').glob('*/meta.yaml'))
+folders = [WEB/'cases'/slug/'meta.yaml' for slug in (WEB/'public-cases.txt').read_text().splitlines()]
 topics = {lang:yaml.safe_load((WEB/f'topics-{lang}.yaml').read_text()) for lang in routes}
 for lang, urls in routes.items():
     urls.update({key:topic['path']+'/' for key, topic in topics[lang].items()})

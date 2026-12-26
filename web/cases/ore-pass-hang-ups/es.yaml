@@ -13,3 +13,4 @@ plots:
 seo: Simulación DEM de atascos en piques de mineral
 summary: Estudio de 110 descargas de mineral seco. Comparo cómo la abertura de la parrilla y la geometría de la boca afectan la formación de arcos en un pique.
 field: [Qué medir antes de cambiar la parrilla, "Registraría el largo y el ancho de las rocas que pasan, junto con la abertura efectiva de la parrilla. Separaría los eventos de bloqueo por tamaño y humedad de la carga. Así se puede comprobar si el modelo de roca seca representa los eventos observados o si hace falta estudiar cohesión."]
+capability: Estimo la frecuencia de atascos y su incertidumbre para comparar tamaños de parrilla y bocas de descarga.

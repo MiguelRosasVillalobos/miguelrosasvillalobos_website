@@ -1,0 +1,18 @@
+title: Water intake screen
+question: How can an intake draw water more evenly at the same flow rate?
+alt: Submerged intake with two cylindrical drums and a perforated inner tube.
+capability: I locate areas of concentrated suction and compare internal designs that distribute flow more evenly.
+lead: 'In the simulation, a tube with a graded perforation pattern reduced peak approach velocity from {peak[0]:.3f} to {peak[2]:.3f} m/s.'
+context: An average can hide high velocities near the outlet. I examined how water enters each section of the drum.
+model: I used a finite volume model in still water and represented the resistance of the inner tubes with a porous medium. The video speeds up the flow tracers.
+comparison: I held flow rate constant across three designs and sampled the normal component of velocity on a cylindrical surface 75 mm from the screen.
+findings: 'Without a tube, approach velocity in the quarter nearest the outlet averaged {near[0]:.2f} times the drum mean. With graded perforations the ratio fell to {near[2]:.2f}.'
+decision: I would test the graded tube and measure the additional head loss before selecting a design.
+limits: The simulation assumes a clean screen with no ambient current. I used 0.12 m/s as a comparison value. The fish are illustrative. This study does not assess biological effects or establish regulatory compliance.
+plots:
+  - [Peak approach velocity, &options [No tube, Uniform perforations, Graded perforations]]
+  - [Sampled area above 0.12 m/s, *options]
+  - [Near-outlet quarter velocity relative to the mean, *options]
+seo: CFD simulation of a cylindrical water intake screen
+summary: I compare three water intake designs using CFD to locate peak approach velocities and evaluate how evenly water enters along a cylindrical screen.
+field: ["How would I verify the flow distribution?", I would measure normal velocities at a fixed distance along the screen and repeat the test with a partially blocked screen.]

@@ -1,0 +1,18 @@
+title: Rejilla de captación
+question: ¿Cómo distribuir la succión a lo largo de la rejilla sin cambiar el caudal?
+alt: Captación sumergida con dos tambores cilíndricos y un tubo perforado en su interior.
+capability: Identifico dónde se concentra la succión y comparo diseños internos para distribuir el flujo de manera más uniforme.
+lead: 'Con un tubo de perforación variable, la velocidad máxima de aproximación bajó de {peak[0]:.3f} a {peak[2]:.3f} m/s en el modelo.'
+context: El promedio puede ocultar una zona de alta velocidad junto a la salida. Para localizarla, estudié cómo entra el agua en cada tramo del tambor.
+model: Simulé el flujo por volúmenes finitos en agua inicialmente en reposo. Representé la resistencia de los tubos interiores mediante un modelo poroso. Los puntos del video ilustran el flujo a velocidad acelerada.
+comparison: Mantuve el caudal y comparé tres configuraciones a 75 mm de la rejilla. Medí la componente de velocidad normal a la superficie cilíndrica.
+findings: 'Sin tubo, el cuarto más cercano a la salida presentó una velocidad media de {near[0]:.2f} veces la velocidad media del tambor. Con perforación variable, la relación bajó a {near[2]:.2f}.'
+decision: Ensayaría el tubo de perforación variable y mediría la pérdida de carga adicional antes de elegir un diseño.
+limits: La simulación considera una rejilla limpia, sin corriente exterior. Usé 0,12 m/s como referencia de comparación. Los peces son ilustrativos. El estudio no evalúa efectos biológicos ni acredita cumplimiento normativo.
+plots:
+  - [Velocidad máxima de aproximación, &options [Sin tubo, Perforación uniforme, Perforación variable]]
+  - ['Área muestreada sobre 0,12 m/s', *options]
+  - [Velocidad del cuarto próximo a la salida respecto de la media, *options]
+seo: Simulación CFD de una rejilla de captación de agua
+summary: Comparo tres diseños de captación de agua mediante CFD para localizar máximos de velocidad y evaluar cómo distribuir la succión a lo largo de la rejilla.
+field: ["¿Cómo comprobaría la distribución del flujo?", Mediría velocidades normales a distancia fija en varias posiciones y repetiría el ensayo con una obstrucción parcial de la rejilla.]

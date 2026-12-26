@@ -15,3 +15,4 @@ plots:
 seo: Desgaste en chutes de traspaso minero con DEM
 summary: 'Simulación DEM de un chute de transferencia de mineral. La cuchara inferior concentra el {wear[0]:.0f} % del índice de desgaste abrasivo. ¿Dónde reforzar el revestimiento?'
 field: [Cómo contrastar el mapa con el revestimiento, "Tomaría dos registros de espesor en los mismos puntos de cada placa y dividiría la pérdida por el tonelaje que pasó entre ambas fechas. Al superponer ese mapa al de la simulación, revisaría primero si coinciden las zonas más afectadas. Una diferencia local puede orientar una revisión de la trayectoria o del impacto de las rocas."]
+capability: Localizo las zonas de mayor desgaste relativo para decidir dónde evaluar un refuerzo del revestimiento.

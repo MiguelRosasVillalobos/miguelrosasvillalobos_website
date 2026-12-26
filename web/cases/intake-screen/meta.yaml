@@ -1,0 +1,10 @@
+order: 5
+feature: 5
+method: CFD
+duration: PT52.88S
+speed: 6
+date: '2026-12-26'
+charts:
+  - [peak, ' [m/s]', 0.25, 3]
+  - [above, '%', 10, 1]
+  - [near, '×', 2.5, 2]
