@@ -20,14 +20,14 @@ dem:
   related: [transfer-chute-wear, ore-pass-hang-ups, mining, methods]
 sph:
   path: services/sph-simulation
-  title: SPH simulation of liquid motion in tanks
-  description: I model seismic sloshing, filling and drainage with smoothed particle hydrodynamics (SPH). I compare liquid levels, velocities and fluid loads.
+  title: SPH simulation of tanks and water screws
+  description: I model seismic sloshing, tank filling and drainage with SPH. For water screws I compare flow rates and volume lifted per revolution at different speeds.
   question: How much clearance does the moving liquid need?
   example: A ring baffle can shorten the time it takes for waves to decay while still allowing liquid to approach the roof during the first surge. I compare the peak at each wall and the time it takes for the motion to subside.
-  inputs: Internal dimensions, initial level and liquid properties. For sloshing I need the acceleration history and its direction. For filling or drainage I need the flow rate or hydraulic conditions at each connection.
-  delivery: Level and force histories at agreed locations and surfaces, with a comparison across designs. I identify when the peak occurs and how the load is distributed between components.
+  inputs: Internal dimensions, initial level and liquid properties. For sloshing I need the acceleration history and its direction. For a screw pump I need the pitch, inclination and speed range. For filling or drainage I need the flow rate or hydraulic conditions at each connection.
+  delivery: Level and force histories at agreed locations and surfaces, with a comparison across designs. For screw pumps I compare flow rate and volume lifted per turn.
   check: I compare adjacent gauges and test particle spacing when a splash dominates the peak. The study covers the fluid response. Structural design and code compliance require separate assessments.
-  related: [seismic-sloshing, agitated-tank, methods]
+  related: [water-screw, seismic-sloshing, agitated-tank, methods]
 mining:
   path: industries/mining
   title: CFD and DEM simulation for mining in Chile

@@ -1,0 +1,11 @@
+order: 7
+feature: 7
+method: SPH
+duration: PT46.28S
+speed: 1
+date: '2026-12-26'
+upload_date: '2026-12-26'
+cover_size: [864, 598]
+charts:
+  - [flow, ' m³/h', 120, 1]
+  - [volume, ' L', 35, 1]

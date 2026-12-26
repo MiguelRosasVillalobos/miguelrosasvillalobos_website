@@ -1,0 +1,17 @@
+title: Archimedes screw pump
+question: Does doubling the speed from 35 to 70 rpm double the flow rate?
+alt: An inclined screw in a transparent tube lifts water from the lower reservoir to the discharge.
+capability: I compare flow rate and volume lifted per revolution to identify when faster rotation stops improving pump performance.
+lead: 'Doubling the speed increased flow by {gain:.0f}%, from {flow[0]:.1f} to {flow[1]:.1f} m³/h. At 140 rpm the water rotated with the tube and sustained lifting stopped.'
+context: Flow depends on both the number of revolutions per minute and the volume lifted on each turn. Separating these quantities explains why the flow increased less than the rotational speed.
+model: I simulated a closed loop with clean water and a lift of 0.71 m. The three-flight screw is 2.4 m long with a 0.60 m internal diameter and a 30° inclination. Initial particle spacing was 10 mm. About 663,000 of the 1.25 million particles represent water.
+comparison: I kept the geometry and initial volume of water fixed. I measured flow across three sections of the tube and averaged complete revolutions ending at 14 seconds. The video shows the 35 and 70 rpm runs and summarises the 140 rpm result at the end.
+findings: 'Volume lifted per turn fell from {volume[0]:.1f} to {volume[1]:.1f} L between 35 and 70 rpm. At 140 rpm the mean net flow was {return_flow:.1f} m³/h back down the tube. The chart shows zero because it counts only water lifted.'
+decision: Of the three speeds tested, 70 rpm delivered the highest flow. I would test intermediate speeds between 70 and 140 rpm to locate the loss of pumping and measure shaft power before sizing the motor.
+limits: I used a single resolution and omitted trapped air. The flights are 26 mm thick in the calculation and 14 mm in the rendering. These runs do not establish an optimum speed or the efficiency of a real pump.
+plots:
+  - [Useful upward flow, &speeds [35 rpm, 70 rpm, 140 rpm]]
+  - [Volume lifted per revolution, *speeds]
+seo: Archimedes screw pump flow rate and speed in an SPH simulation
+summary: I compare an Archimedes screw pump at 35, 70 and 140 rpm using SPH to examine the volume lifted per revolution and the loss of pumping at high speed.
+field: ["How would I verify the flow on a test rig?", "I would hold the lift constant and measure discharge over a whole number of revolutions after startup. I would also record the inlet level to distinguish changes in water supply from a loss of pumping."]

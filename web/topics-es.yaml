@@ -20,14 +20,14 @@ dem:
   related: [transfer-chute-wear, ore-pass-hang-ups, mining, methods]
 sph:
   path: servicios/simulacion-sph
-  title: Simulación SPH de líquidos en estanques
-  description: Estudio oleaje sísmico, llenado y descarga de estanques mediante hidrodinámica de partículas suavizadas (SPH). Comparo niveles, velocidades y cargas del líquido.
+  title: Simulación SPH de estanques y tornillos elevadores
+  description: Simulo el oleaje sísmico, el llenado y la descarga de estanques con SPH. En tornillos elevadores de agua comparo el caudal y los litros por vuelta.
   question: ¿Cuánto espacio libre necesita el líquido al moverse?
   example: En un estanque con un anillo interior, el oleaje puede decaer antes y aun así acercarse al techo durante el primer impulso. Comparo el máximo en cada pared y el tiempo que tarda el movimiento en disminuir.
-  inputs: Dimensiones internas, nivel inicial y propiedades del líquido. Para oleaje necesito la historia de aceleración y su dirección. Para llenado o descarga necesito el caudal o las condiciones hidráulicas en las conexiones.
-  delivery: Series de nivel y fuerza en puntos y superficies acordados, junto con una comparación de las variantes. Identifico cuándo ocurre el máximo y qué parte de la carga recibe cada elemento.
+  inputs: Dimensiones internas, nivel inicial y propiedades del líquido. Para oleaje necesito la historia de aceleración y su dirección. Para un tornillo necesito el paso, la inclinación y el rango de giro. Para llenado o descarga necesito el caudal o las condiciones hidráulicas en las conexiones.
+  delivery: Series de nivel y fuerza en puntos y superficies acordados, junto con una comparación de las variantes. Para tornillos comparo caudal y volumen elevado por vuelta.
   check: Contrasto niveles en sensores vecinos y pruebo distintas separaciones entre partículas cuando una salpicadura domina el máximo. El cálculo se limita a la respuesta del fluido. El diseño estructural y la verificación normativa requieren estudios propios.
-  related: [seismic-sloshing, agitated-tank, methods]
+  related: [water-screw, seismic-sloshing, agitated-tank, methods]
 mining:
   path: industrias/mineria
   title: Simulación CFD y DEM para minería en Chile

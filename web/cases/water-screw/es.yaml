@@ -1,0 +1,17 @@
+title: Tornillo elevador de agua
+question: ¿Se duplica el caudal al pasar de 35 a 70 rpm?
+alt: Tornillo inclinado en un tubo transparente que eleva agua desde el depósito inferior hasta la descarga.
+capability: Comparo el caudal y los litros elevados por vuelta para detectar cuándo aumentar las revoluciones deja de mejorar el bombeo.
+lead: 'Al duplicar la velocidad de giro, el caudal aumentó un {gain:.0f} %, de {flow[0]:.1f} a {flow[1]:.1f} m³/h. A 140 rpm el agua giró con el tubo y el tornillo dejó de elevarla de forma sostenida.'
+context: El caudal depende tanto del número de vueltas por minuto como del volumen que sube en cada una. Separé ambas magnitudes para entender por qué el aumento de caudal fue menor que el de la velocidad de giro.
+model: Simulé un circuito cerrado con agua limpia y un desnivel de 0,71 m. El tornillo de tres hélices tiene 2,4 m de longitud, un diámetro interior de 0,60 m y una inclinación de 30°. Usé una separación inicial de 10 mm entre partículas. De los 1,25 millones de partículas del modelo, unas 663 000 representan el agua.
+comparison: Mantuve la geometría y el volumen inicial de agua. Medí el caudal en tres secciones del tubo y promedié vueltas completas hasta el segundo 14. El video muestra las corridas a 35 y 70 rpm y resume la de 140 rpm al cierre.
+findings: 'El volumen elevado por vuelta bajó de {volume[0]:.1f} a {volume[1]:.1f} L entre 35 y 70 rpm. A 140 rpm hubo un retorno neto medio de {return_flow:.1f} m³/h. El gráfico muestra cero en ese punto porque solo cuenta el agua elevada.'
+decision: De las tres velocidades ensayadas, 70 rpm entregó el mayor caudal. Probaría velocidades intermedias entre 70 y 140 rpm para localizar la pérdida de bombeo y mediría la potencia al eje antes de elegir el motor.
+limits: El modelo usa una sola resolución y omite el aire atrapado. Las hélices tienen 26 mm de espesor en el cálculo y 14 mm en la representación visual. Estos ensayos no determinan la velocidad óptima ni la eficiencia de un equipo real.
+plots:
+  - [Caudal útil elevado, &speeds [35 rpm, 70 rpm, 140 rpm]]
+  - [Volumen elevado por vuelta, *speeds]
+seo: Simulación SPH de un tornillo de Arquímedes para elevar agua
+summary: Comparo el caudal de un tornillo de Arquímedes a 35, 70 y 140 rpm mediante SPH. Analizo los litros por vuelta y la pérdida de bombeo a alta velocidad.
+field: ["¿Cómo verificaría el caudal en un banco de pruebas?", "Mantendría el mismo desnivel y mediría el volumen descargado durante un número entero de vueltas tras el arranque. Registraría también el nivel de entrada para distinguir un cambio de alimentación de una pérdida de bombeo."]
