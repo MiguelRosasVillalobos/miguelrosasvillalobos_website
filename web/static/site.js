@@ -49,6 +49,7 @@ if (metric) {
 const videos = [...document.querySelectorAll('.stage video')]
 if (videos.length) {
   const labels = document.querySelectorAll('.caption a')
+  const thumbs = document.querySelectorAll('.reel button')
   const play = $('#play')
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
   let index = 0
@@ -75,6 +76,7 @@ if (videos.length) {
     videos[index].pause()
     videos[index].hidden = labels[index].hidden = true
     index = (index + step + videos.length) % videos.length
+    thumbs.forEach((thumb,i) => thumb.setAttribute('aria-pressed',String(index === i)))
     const current = videos[index]
     if (current.dataset.poster) current.poster = current.dataset.poster
     current.hidden = labels[index].hidden = false
@@ -89,6 +91,9 @@ if (videos.length) {
         $('.progress i').style.transform = 'scaleX(' + video.currentTime/video.duration + ')'
       }
     }
+  })
+  thumbs.forEach((thumb,i) => {
+    thumb.onclick = () => { if (i !== index) move(i-index) }
   })
   play.onclick = () => { requested = !requested; update() }
   $('#prev').onclick = () => move(-1)

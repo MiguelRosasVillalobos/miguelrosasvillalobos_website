@@ -13,9 +13,9 @@
 </div>
 {% endmacro %}
 {% macro process() %}
-<section id="process" class="section split">
-<div><h2>{{ t.process }}</h2><p>{{ t.collab }}</p></div>
-<div>{% for name,desc in t.steps %}<details {% if loop.first %}open{% endif %}><summary><span>0{{ loop.index }}</span>{{ name }}</summary><p>{{ desc }}</p></details>{% endfor %}</div>
+<section id="process" class="section journey">
+  <h2>{{ t.process }}</h2><p>{{ t.collab }}</p>
+  <ol>{% for name,desc in t.steps %}<li><h3>{{ name }}</h3><p>{{ desc }}</p></li>{% endfor %}</ol>
 </section>
 {% endmacro %}
 {% macro publications(full=false) %}
@@ -39,21 +39,35 @@
 {% for year,degree,uni in t.education %}<div class="record"><span>{{ year }}</span><div><h3>{{ degree }}</h3><p>{{ uni }}</p></div></div>{% endfor %}
 </div></section>
 {% endmacro %}
+{% macro art(name) %}
+<img class="art" src="/art/{{ name }}.svg" width="600" height="360" alt="" aria-hidden="true">
+{% endmacro %}
+{% macro visual(name) %}
+{% set covers={'mining':'ore-pass-hang-ups', 'dem':'transfer-chute-wear', 'sph':'seismic-sloshing'} %}
+{% set slug=covers.get(name,name) %}
+{% set example=cases|selectattr('slug','equalto',slug)|first %}
+{% if example is defined %}<img src="{{ example.media }}cover.webp" alt="{{ example.alt }}">
+{% else %}{{ art({'aquaculture':'tank','renewal':'tank','methods':'sph'}.get(name,'cfd')) }}{% endif %}
+{% endmacro %}
 {% macro links(keys) %}
-<div class="topic-links">{% for key in keys %}
-<a class="row" href="{{ urls[key] }}">{{ labels[key] }} {{ arrow() }}</a>
+<div class="topic-links">{% for k in keys %}
+<a href="{{ urls[k] }}"><div class="mini">{{ visual(k) }}</div><span>{{ labels[k] }} {{ arrow('up') }}</span></a>
 {% endfor %}</div>
 {% endmacro %}
 {% macro directory() %}
-<section class="section split">
-<div><h2>{{ tr('Choose a simulation study','Elige un estudio de simulación') }}</h2>
-<p>{{ tr('Start with the equipment or the method. Each page explains what information to provide and what the comparison will show.','Puedes partir por el equipo o por el método. En cada página explico qué datos necesito y qué podrás comparar.') }}</p>
-<a class="textlink" href="{{ urls.methods }}">{{ labels.methods }} {{ arrow() }}</a></div>
-{{ links(['cfd','dem','sph','mining','aquaculture']) }}
+<section class="section atlas">
+  <div class="heading"><h2>{{ tr('Simulation methods','Métodos de simulación') }}</h2>
+  <a class="textlink" href="{{ urls.methods }}">{{ labels.methods }} {{ arrow('up') }}</a></div>
+  <div class="instruments">
+  {% for k in ['cfd','dem','sph'] %}<a href="{{ urls[k] }}">
+    {{ art(k) }}<h3>{{ k|upper }} {{ arrow('up') }}</h3><p>{{ t.methods[loop.index0][1] }}</p>
+  </a>{% endfor %}
+  </div>
+  <div class="sectors"><span>{{ tr('Industries','Industrias') }}</span><a href="{{ urls.mining }}">{{ tr('Mining','Minería') }} {{ arrow('up') }}</a><a href="{{ urls.aquaculture }}">{{ tr('Aquaculture','Acuicultura') }} {{ arrow('up') }}</a>
+  {% if page=='home' %}<a href="{{ urls.services }}">{{ tr('All services','Todos los servicios') }} {{ arrow() }}</a>{% endif %}</div>
 </section>
 {% endmacro %}
 {% macro notes() %}
-<section id="notes" class="section split"><div><h2>{{ tr('Technical notes','Notas técnicas') }}</h2>
-<p>{{ tr('Practical guides to selecting a model and planning a measurement.','Guías para seleccionar un modelo y planificar una medición.') }}</p></div>
+<section id="notes" class="section reading"><h2>{{ tr('Technical notes','Notas técnicas') }}</h2>
 {{ links(['methods','renewal']) }}</section>
 {% endmacro %}

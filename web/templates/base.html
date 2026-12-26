@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{{ seo_title }} | Miguel Rosas</title>
 <meta name="description" content="{{ description }}">
-<meta name="theme-color" content="#eceee6">
+<meta name="theme-color" content="#f6f6ef">
 <link rel="canonical" href="{{ canonical }}">
 {% for code,path in alternate.items() %}
 <link rel="alternate" hreflang="{{ code }}" href="{{ base }}{{ path }}">
@@ -36,7 +36,7 @@
 {% endmacro %}
 <a href="#main" class="skip">{{ tr('Skip to content','Ir al contenido') }}</a>
 <header class="wrap">
-<a class="logo" href="{{ urls.home }}"><b>Miguel Rosas</b><span>{{ t.brand }}</span></a>
+<a class="logo" href="{{ urls.home }}"><svg viewBox="0 0 48 48" aria-hidden="true" class="sigil" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">{% for i in range(6) %}<path d="M3 {{ 20+4*i }} C16 {{ 20+4*i }} 15 {{ 5+4*i }} 25 {{ 5+4*i }} S36 {{ 20+4*i }} 45 {{ 20+4*i }}"/>{% endfor %}</svg><b>Miguel Rosas</b><span>{{ t.brand }}</span></a>
 <nav id="nav" aria-label="{{ tr('Main','Principal') }}">
 {% for key,label in t.nav.items() %}
 <a href="{{ urls[key] }}" {% if active==key %}aria-current="{{ 'true' if active != page else 'page' }}"{% endif %}>{{ label }}</a>

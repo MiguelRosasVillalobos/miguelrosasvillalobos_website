@@ -15,7 +15,7 @@ class El {
 }
 const list=n=>Array.from({length:n},()=>new El())
 const els={}, $=s=>els[s]??=new El()
-const groups={'.stage video':list(4),'.caption a':list(4),'.plot':list(3),'.study':list(4),'[data-filter]':list(3),'.language a':list(2)}
+const groups={'.reel button':list(4),'.stage video':list(4),'.caption a':list(4),'.plot':list(3),'.study':list(4),'[data-filter]':list(3),'.language a':list(2)}
 for(const q of ['.stage video','.caption a']) groups[q].slice(1).forEach(x=>x.hidden=true)
 groups['.study'].forEach((x,i)=>x.dataset.method=i<2?'SPH':'DEM')
 groups['[data-filter]'].forEach((x,i)=>x.dataset.filter=['','SPH','DEM'][i])
@@ -33,6 +33,10 @@ for(let i=0;i<4;i++){
 $('#play').onclick();$('#prev').onclick()
 assert(groups['.stage video'].every(v=>v.paused))
 assert.equal($('#count').textContent,'04')
+groups['.reel button'][1].onclick()
+assert.equal($('#count').textContent,'02')
+assert.equal(groups['.reel button'][1].attrs['aria-pressed'],'true')
+assert(!groups['.stage video'][1].hidden && !groups['.caption a'][1].hidden)
 $('#metric').selectedIndex=2;$('#metric').onchange()
 assert.deepEqual(groups['.plot'].map(x=>x.hidden),[true,true,false])
 groups['[data-filter]'][2].onclick()

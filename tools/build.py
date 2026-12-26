@@ -84,11 +84,11 @@ def schema(key, item, t, url, topic):
         else:
             entry.update({'@type':'Service', 'provider':{'@id':person['@id']}})
         graph.append(entry)
-    if key in ('home','services'):
+    if key=='services':
         graph += [{'@type':'Service', 'name':s[0], 'description':s[1]+' '+s[3],
                    'provider':{'@id':person['@id']}, 'url':url+'#service-'+str(i)}
                   for i,s in enumerate(t['services'],1)]
-    if key in ('research','cv','home'):
+    if key in ('research','cv'):
         graph += [{'@type':'ScholarlyArticle','headline':p['title'], 'url':p['link'],
                    'datePublished':p['year'], 'isPartOf':{'@type':'CreativeWork','name':p['venue']},
                    'author':[{'@type':'Person','name':a} for a in p['authors']]} for p in papers]
@@ -132,7 +132,7 @@ def render(lang, preview):
         template = 'topic' if topic else page
         html = env.get_template(template+'.html').render(
             lang=lang, t=t, tr=tr, urls=urls, page=page, active=active,
-            topic=topic, labels=labels, seo_title=item['seo'] if item else title,
+            key=key, topic=topic, labels=labels, seo_title=item['seo'] if item else title,
             item=item, cases=cases, featured=sorted(cases,key=lambda c:c['feature']),
             papers=papers, email=email, profiles=profiles, mail=mail, title=title,
             description=description, base=BASE, alternate=alternate, canonical=BASE+path,

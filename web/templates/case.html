@@ -6,7 +6,7 @@
 <figure><video controls playsinline preload="none" poster="{{ item.media }}poster.webp" src="{{ item.media }}video.mp4" aria-label="{{ item.alt }}"></video>
 <figcaption>{{ tr('Original film in English','Video original en inglés') }} · {{ item.playback }} <a href="{{ item.media }}video.mp4">MP4 {{ arrow('up') }}</a></figcaption></figure>
 </section>
-<section class="section split"><h2>{{ tr('Engineering question','Problema de ingeniería') }}</h2><div><p>{{ item.context }}</p><h3>{{ tr('Physical model','Modelo físico') }} · {{ item.method }}</h3><p>{{ item.model }}</p><h3>{{ tr('Comparison','Comparación') }}</h3><p>{{ item.comparison }}</p></div></section>
+<section class="section narrative"><div><img loading="lazy" src="{{ item.media }}cover.webp" alt="{{ item.alt }}"><h2>{{ tr('Engineering question','Problema de ingeniería') }}</h2></div><div><p>{{ item.context }}</p><h3>{{ tr('Physical model','Modelo físico') }} · {{ item.method }}</h3><p>{{ item.model }}</p><h3>{{ tr('Comparison','Comparación') }}</h3><p>{{ item.comparison }}</p></div></section>
 <section class="section split" id="results">
 <div><h2>{{ tr('Simulation results','Resultados simulados') }}</h2><p>{{ item.findings }}</p></div>
 <div class="chart">
@@ -21,9 +21,9 @@
 </div>
 {% endfor %}</div>
 </div></section>
-<section class="section split"><h2>{{ tr('Design implications','Implicaciones de diseño') }}</h2><div><p>{{ item.decision }}</p><h3>{{ tr('Assumptions and limitations','Supuestos y limitaciones') }}</h3><p>{{ item.limits }}</p></div></section>
+<section class="prose"><h2>{{ tr('Design implications','Implicaciones de diseño') }}</h2><div><p>{{ item.decision }}</p><h3>{{ tr('Assumptions and limitations','Supuestos y limitaciones') }}</h3><p>{{ item.limits }}</p></div></section>
 {% from 'parts.html' import links with context %}
-<section class="section split"><h2>{{ item.field[0] }}</h2><p>{{ item.field[1] }}</p></section>
-<section class="section split"><h2>{{ tr('Related services','Servicios relacionados') }}</h2>
+<section class="prose field"><h2>{{ item.field[0] }}</h2><p>{{ item.field[1] }}</p></section>
+<section class="section reading"><h2>{{ tr('Related services','Servicios relacionados') }}</h2>
 {{ links(['dem','mining'] if item.method == 'DEM' else ['sph','cfd']) }}</section>
 {% endblock %}

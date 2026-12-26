@@ -29,8 +29,8 @@ for name, width, height in [('desktop',1440,900), ('tablet',820,1180), ('mobile'
     path.write_text(f"""<!doctype html>
 <html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Miguel Rosas · {width} × {height}</title>
-<style>body{{background:#a9b09a;margin:0;display:grid;justify-items:center}}iframe{{display:block;width:{width}px;height:{height}px;border:0;background:#eceee6;transform-origin:top center}}main{{display:flex;justify-content:center;overflow:hidden}}</style>
-<main><iframe title="Miguel Rosas" src="index.html"></iframe></main>
+<style>body{{background:#a9b09a;margin:0;display:grid;justify-items:center}}iframe{{display:block;width:{width}px;height:{height}px;border:0;background:#f6f6ef;transform-origin:top center}}main{{display:flex;justify-content:center;overflow:hidden}}</style>
+<main><iframe title="Miguel Rosas" src="es/index.html"></iframe></main>
 <script>
 function resize() {{
  const k = Math.min(1, innerWidth/{width}, innerHeight/{height})

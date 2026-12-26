@@ -1,33 +1,33 @@
 {% extends 'base.html' %}
 {% block content %}
-{% from 'parts.html' import process,grid,publications,directory with context %}
+{% from 'parts.html' import grid,directory with context %}
 <section class="hero">
-<div class="copy">
-<h1>{{ t.headline[0] }}<br>{{ t.headline[1] }}</h1>
-<p>{{ description }}</p>
-<div class="actions"><a class="button" href="{{ urls.cases }}">{{ t.explore }} {{ arrow() }}</a><a class="textlink" href="{{ urls.contact }}">{{ t.discuss }} {{ arrow('up') }}</a></div>
-</div>
-<div class="stage">
-{% for c in featured %}
-<video {% if not loop.first %}hidden data-{% endif %}poster="{{ c.media }}cover.webp" data-src="{{ c.media }}clip.mp4" muted playsinline loop preload="none" aria-label="{{ c.alt }}"></video>
-{% endfor %}
-</div>
+  <div class="copy">
+    <span class="eyebrow">{{ tr('Industrial simulation','Simulación industrial') }} &nbsp; / &nbsp; Chile</span>
+    <h1>{{ t.headline[0] }}<br><em>{{ t.headline[1] }}</em></h1>
+    <p>{{ description }}</p>
+    <div class="actions"><a class="button" href="{{ urls.cases }}">{{ t.explore }} {{ arrow() }}</a><a class="textlink" href="{{ urls.contact }}">{{ t.discuss }} {{ arrow('up') }}</a></div>
+  </div>
+  <div class="showcase">
+    <div class="stage">
+    {% for c in featured %}
+    <video {% if not loop.first %}hidden data-{% endif %}poster="{{ c.media }}cover.webp" data-src="{{ c.media }}clip.mp4" muted playsinline loop preload="none" aria-label="{{ c.alt }}"></video>
+    {% endfor %}
+    </div>
+    <div class="tray">
+      <div class="player"><button id="play" aria-label="{{ tr('Play','Reproducir') }}" data-play="{{ tr('Play','Reproducir') }}" data-pause="{{ tr('Pause','Pausar') }}"><i></i></button><div class="progress"><i></i></div></div>
+      <div class="caption" aria-live="polite">
+      {% for c in featured %}<a {% if not loop.first %}hidden{% endif %} href="{{ urls[c.slug] }}"><span>{{ c.method }} · {{ c.playback }}</span>{{ c.title }} {{ arrow('up') }}</a>{% endfor %}
+      </div>
+      <div class="index"><button id="prev" aria-label="{{ tr('Previous simulation','Simulación anterior') }}">{{ arrow('back') }}</button><span id="count">01</span><button id="next" aria-label="{{ tr('Next simulation','Simulación siguiente') }}">{{ arrow() }}</button></div>
+    </div>
+  </div>
+  <div class="reel" role="group" aria-label="{{ tr('Choose simulation','Elegir simulación') }}">
+  {% for c in featured %}<button aria-pressed="{{ 'true' if loop.first else 'false' }}" aria-label="{{ c.title }}" title="{{ c.title }}"><img src="{{ c.media }}cover.webp" alt=""></button>{% endfor %}
+  </div>
 </section>
-<div class="tray">
-<div class="index"><button id="prev" aria-label="{{ tr('Previous simulation','Simulación anterior') }}">{{ arrow('back') }}</button><span id="count">01</span><span class="total">/ &nbsp;{{ '%02d'|format(featured|length) }}</span><button id="next" aria-label="{{ tr('Next simulation','Simulación siguiente') }}">{{ arrow() }}</button></div>
-<div class="caption" aria-live="polite">
-{% for c in featured %}<a {% if not loop.first %}hidden{% endif %} href="{{ urls[c.slug] }}">{{ c.title }} {{ arrow('up') }}<span>{{ c.method }} &nbsp; · &nbsp; {{ c.playback }}</span></a>{% endfor %}
-</div>
-<div class="player"><div class="progress"><i></i></div><button id="play" aria-label="{{ tr('Play','Reproducir') }}" data-play="{{ tr('Play','Reproducir') }}" data-pause="{{ tr('Pause','Pausar') }}"><i></i></button></div>
-</div>
-<section class="section split offer">
-<div><h2>{{ t.nav.services }}</h2><p>{{ t.pages.services[1] }}</p>
-<a class="textlink" href="{{ urls.services }}">{{ tr('All services','Ver servicios') }} {{ arrow() }}</a></div>
-<div>{% for service in t.services %}<a class="row" href="{{ urls.services }}#service-{{ loop.index }}" id="service-{{ loop.index }}"><span>0{{ loop.index }}</span>{{ service[0] }} {{ arrow('up') }}</a>{% endfor %}</div>
-</section>
-<section class="section"><div class="heading"><h2>{{ t.nav.cases }}</h2><a class="textlink" href="{{ urls.cases }}">{{ tr('View all','Ver todos') }} {{ arrow() }}</a></div>{{ grid(featured[:2]) }}</section>
 {{ directory() }}
-{{ process() }}
-<section class="section personal"><img loading="lazy" width="320" height="320" src="/miguel.webp" alt="Miguel Rosas"><div><h2>{{ t.nav.about }}</h2><p class="lead">{{ t.pages.about[1] }}</p><a class="textlink" href="{{ urls.about }}">{{ tr('My background','Mi trayectoria') }} {{ arrow() }}</a></div></section>
-{{ publications() }}
+<section class="section gallery"><div class="heading"><h2>{{ t.nav.cases }}</h2><a class="textlink" href="{{ urls.cases }}">{{ tr('View all','Ver todos') }} {{ arrow() }}</a></div>{{ grid(featured[:2]) }}</section>
+<section class="section personal"><img loading="lazy" width="320" height="320" src="/miguel.webp" alt="Miguel Rosas"><div><span class="eyebrow">{{ t.nav.about }}</span><h2>Miguel Rosas</h2><p class="lead">{{ t.pages.about[1] }}</p>
+<div class="actions"><a class="textlink" href="{{ urls.about }}">{{ tr('My background','Mi trayectoria') }} {{ arrow() }}</a><a class="textlink" href="{{ urls.research }}#publications">{{ tr('Publications','Publicaciones') }} {{ arrow('up') }}</a></div></div></section>
 {% endblock %}

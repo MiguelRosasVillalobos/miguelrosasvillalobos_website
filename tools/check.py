@@ -53,7 +53,7 @@ for lang, urls in routes.items():
                 u=urlsplit(a['href'])
                 assert u.path==email and len(parse_qs(u.query)['body'][0])>70
         for tag in soup.find_all(['img','video']):
-            assert tag.get('alt') or tag.get('aria-label')
+            assert tag.get('alt') or tag.get('aria-label') or (tag.get('alt')=='' and (tag.get('aria-hidden')=='true' or tag.parent.get('aria-label')))
         if soup.select_one('figure video'):
             assert graph[-1]['@type']=='VideoObject'
             assert soup.select_one('figure video')['preload']=='none'

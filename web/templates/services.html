@@ -3,11 +3,13 @@
 {% from 'parts.html' import intro,process,directory with context %}
 {{ intro() }}
 {{ directory() }}
+<div class="offers section">
 {% for name,question,inputs,outputs in t.services %}
-<section class="section split service" id="service-{{ loop.index }}">
+<section class="service" id="service-{{ loop.index }}">
 <div><span class="meta">0{{ loop.index }}</span><h2>{{ name }}</h2></div>
-<div><p class="lead">{{ question }}</p><h3>{{ tr('To get started','Para comenzar') }}</h3><p>{{ inputs }}</p><h3>{{ tr('What you receive','Qué recibes') }}</h3><p>{{ outputs }}</p></div>
+<div><p class="lead">{{ question }}</p><details><summary>{{ tr('Project scope','Alcance del estudio') }}</summary><h3>{{ tr('To get started','Para comenzar') }}</h3><p>{{ inputs }}</p><h3>{{ tr('What you receive','Qué recibes') }}</h3><p>{{ outputs }}</p></details></div>
 </section>{% endfor %}
+</div>
 <section class="section"><h2>{{ tr('Methods','Métodos') }}</h2>
 <div class="grid methods">{% for key,name,text in t.methods %}<div><h3>{{ name }}{% if not loop.last %} · {{ key }}{% endif %}</h3><p>{{ text }}</p></div>{% endfor %}</div></section>
 <section class="section split"><div><h2>{{ tr('Applications by industry','Aplicaciones por sector') }}</h2><p>{{ tr('My professional experience includes aquaculture CFD and marine brine discharges. These examples show where similar methods could inform other designs.','Mi experiencia profesional incluye simulación de transporte de peces y descargas marinas de salmuera. Estos ejemplos muestran aplicaciones posibles de los métodos en distintos sectores.') }}</p></div>
