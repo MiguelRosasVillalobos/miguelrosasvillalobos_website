@@ -1,0 +1,18 @@
+title: Tailings thickener
+question: What happens to overflow water when solids spread more evenly?
+alt: Cutaway of a conceptual thickener showing slurry entering the feedwell and descending towards the tank floor.
+capability: I compare feedwell designs to assess how solids spread below the feedwell and how much reaches the overflow region.
+lead: 'With a tangential inlet and an internal shelf, solids descended over a wider area. Their concentration near the overflow rose from {overflow[0]:.0f} to {overflow[1]:.0f} mg/L.'
+context: A narrow jet can fall near the feedwell axis and straddle several quadrants. To capture that concentration, I calculated the area carrying half of the downward solids flux.
+model: I simulated 30 minutes of feeding in a 30 m diameter thickener using a three-dimensional finite volume model. The video cuts away the front half to show the flow inside the full tank.
+comparison: I kept the slurry flow rate and solids loading constant. I compared a radial inlet pointing towards the centre with a tangential inlet along the wall and an internal shelf. The comparison captures the combined effect of both changes.
+findings: 'At 10 cm below the feedwell rim, half of the mean downward solids flux occupied an area equivalent to {area[0]:.0f}% of the feedwell section for the radial inlet and {area[1]:.0f}% for the tangential design. I averaged the flux over the last 15 minutes and the concentration near the tank rim over minutes 25 to 30.'
+decision: I would test each inlet with and without a shelf to isolate which change spreads the jet and which raises the solids concentration near the overflow.
+limits: I used typical settling parameters and omitted the rakes. The concentration near the rim is a transient estimate. The relative speed in the video is the 99th percentile of downward velocity divided by the flow rate per unit feedwell area, averaged over the second half of the simulation.
+plots:
+  - [Area carrying half the solids flux, &options [Radial, Tangential with shelf]]
+  - [Solids near the overflow, *options]
+  - [Relative downward velocity (P99), *options]
+seo: CFD simulation of a tailings thickener feedwell
+summary: I compare radial and tangential feedwell designs in a CFD model of a tailings thickener to assess solids distribution and concentration near the overflow.
+field: ["How would I check recovered water quality?", I would sample suspended solids at several points along the overflow launder during startup and again once the feed stabilises.]

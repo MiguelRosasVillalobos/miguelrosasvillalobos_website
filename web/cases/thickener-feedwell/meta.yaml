@@ -1,0 +1,10 @@
+order: 6
+feature: 6
+method: CFD
+duration: PT53.28S
+speed: 60
+date: '2026-12-26'
+charts:
+  - [area, '%', 25, 0]
+  - [overflow, ' mg/L', 60, 0]
+  - [velocity, '×', 40, 0]

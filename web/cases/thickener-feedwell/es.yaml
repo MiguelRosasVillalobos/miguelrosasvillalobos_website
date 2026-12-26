@@ -1,0 +1,18 @@
+title: Espesador de relaves
+question: ¿Qué pasa con el agua de rebose cuando los sólidos se distribuyen mejor?
+alt: Corte de un espesador conceptual que muestra la pulpa entrando al pozo de alimentación y descendiendo hacia el fondo.
+capability: Comparo diseños del pozo de alimentación para evaluar cómo se distribuyen los sólidos y cuántos llegan a la zona de rebose.
+lead: 'Con la entrada tangencial y una bandeja interior, los sólidos descendieron por una zona más amplia. A la vez, su concentración cerca del rebose subió de {overflow[0]:.0f} a {overflow[1]:.0f} mg/L.'
+context: Un chorro concentrado puede pasar casi por el eje del pozo. Dividir la sección en cuadrantes puede ocultar esa concentración. Por eso calculé qué área reúne la mitad del flujo descendente de sólidos.
+model: Simulé 30 minutos de alimentación en un espesador de 30 m de diámetro mediante volúmenes finitos en tres dimensiones. El corte del video permite ver el interior del tanque completo.
+comparison: Mantuve el caudal y la carga de sólidos. Comparé una entrada radial dirigida al centro con una entrada tangencial junto a la pared y una bandeja interior. El ensayo mide el efecto conjunto de ambos cambios.
+findings: 'A 10 cm bajo el borde inferior del pozo, la mitad del flujo descendente medio de sólidos ocupó un área equivalente al {area[0]:.0f} % de la sección del pozo con entrada radial y al {area[1]:.0f} % con la variante tangencial. Promedié el flujo durante los últimos 15 minutos. Para el rebose usé la concentración media cerca del borde del tanque entre los minutos 25 y 30.'
+decision: Antes de elegir una variante, ensayaría ambas entradas con y sin bandeja. Así podría identificar qué cambio dispersa el chorro y cuál aumenta la concentración de sólidos cerca del rebose.
+limits: Usé parámetros de sedimentación típicos y omití las rastras. La concentración cercana al borde es una estimación en régimen transitorio. La velocidad relativa del video corresponde al percentil 99 de la velocidad descendente dividido por el caudal por unidad de área del pozo y promediado en la segunda mitad del ensayo.
+plots:
+  - [Área que transporta la mitad de los sólidos, &options [Radial, Tangencial con bandeja]]
+  - [Sólidos cerca del rebose, *options]
+  - [Velocidad descendente relativa (P99), *options]
+seo: Simulación CFD del pozo de alimentación de un espesador de relaves
+summary: Comparo dos diseños del pozo de alimentación de un espesador de relaves mediante CFD. Evalúo la distribución de sólidos y su concentración cerca del rebose.
+field: ["¿Cómo comprobaría la calidad del agua recuperada?", Tomaría muestras en varios puntos de la canaleta de rebose y mediría los sólidos suspendidos durante el arranque y una vez estabilizada la alimentación.]

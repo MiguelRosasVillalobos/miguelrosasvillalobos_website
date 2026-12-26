@@ -3,3 +3,4 @@ ore-pass-hang-ups
 seismic-sloshing
 transfer-chute-wear
 intake-screen
+thickener-feedwell

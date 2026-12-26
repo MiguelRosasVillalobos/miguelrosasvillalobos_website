@@ -7,7 +7,7 @@ cfd:
   inputs: A sketch with diameters and elevations, fluid properties and temperature, the flow range and outlet conditions. For pressure readings, include the measurement locations and flow rate at the time of the test.
   delivery: A table of branch flows and pressure losses between agreed locations for each design. Velocity sections show where flow separates and help identify which feature to modify next.
   check: I check mass balance and sensitivity to mesh refinement in critical regions. If the resistance of a screen is uncertain, I test a range of losses and report whether the preferred design changes.
-  related: [intake-screen, aquaculture, renewal, methods]
+  related: [intake-screen, thickener-feedwell, aquaculture, renewal, methods]
 dem:
   path: services/dem-simulation
   title: DEM simulation for bulk material handling
@@ -37,7 +37,7 @@ mining:
   inputs: For wear, dated thickness readings, cumulative tonnage and plate locations. For hang-ups, grizzly spacing, outlet dimensions and examples of fragments passing through the grizzly. A short description without confidential drawings is enough to start a quote.
   delivery: A comparison of the current layout and proposed changes. For a chute I show which plates see the most sliding contact and where the stream lands. For an ore pass I report the fraction of blocked runs and its sampling uncertainty.
   check: Both published mining examples are independent studies of dry ore in conceptual geometries. For wet or cohesive material I would first review the available tests and contact calibration needs.
-  related: [transfer-chute-wear, ore-pass-hang-ups, dem]
+  related: [transfer-chute-wear, ore-pass-hang-ups, thickener-feedwell, dem]
 aquaculture:
   path: industries/aquaculture
   title: CFD for aquaculture and live fish transport
