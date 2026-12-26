@@ -8,3 +8,4 @@ charts:
   - [area, '%', 25, 0]
   - [overflow, ' mg/L', 60, 0]
   - [velocity, '×', 40, 0]
+upload_date: '2026-12-26'

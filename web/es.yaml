@@ -31,7 +31,7 @@ methods:
   - ["DEM", "Método de elementos discretos", "Transporte de mineral y descarga de tolvas. El historial de contactos permite localizar el desgaste abrasivo y explicar la formación de arcos."]
   - ["Modelación", "Modelación matemática", "Formulo ecuaciones diferenciales, desarrollo programas de cálculo especializados y automatizo estudios paramétricos y el procesamiento de resultados."]
 sectors:
-  - ["Minería y procesamiento de minerales", "Comparar revestimientos de chutes e investigar atascos en piques."]
+  - ["Minería y procesamiento de minerales", "Evaluar espesadores de relaves, desgaste de chutes y atascos en piques."]
   - ["Acuicultura y transporte de peces vivos", "Localizar zonas de baja renovación de agua en estanques de transporte."]
   - ["Tratamiento de aguas y aguas residuales", "Comparar la distribución de velocidad en rejas y la captura de sólidos en sedimentadores."]
   - ["Mezclado industrial y equipos de proceso", "Evaluar distintas disposiciones de deflectores según circulación y potencia."]

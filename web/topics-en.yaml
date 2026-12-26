@@ -30,14 +30,14 @@ sph:
   related: [seismic-sloshing, agitated-tank, methods]
 mining:
   path: industries/mining
-  title: Simulation for mining equipment in Chile
-  description: I support mining equipment suppliers and engineering firms with DEM studies of transfer chutes, liners and ore discharge systems.
-  question: Where should you intervene at the next shutdown?
-  example: If the same liner area keeps thinning, I compare the wear pattern with the path of the ore stream. For intermittent discharge, I look at the size and shape of rocks reaching the outlet. The two problems call for different field records.
-  inputs: For wear, dated thickness readings, cumulative tonnage and plate locations. For hang-ups, grizzly spacing, outlet dimensions and examples of fragments passing through the grizzly. A short description without confidential drawings is enough to start a quote.
-  delivery: A comparison of the current layout and proposed changes. For a chute I show which plates see the most sliding contact and where the stream lands. For an ore pass I report the fraction of blocked runs and its sampling uncertainty.
-  check: Both published mining examples are independent studies of dry ore in conceptual geometries. For wet or cohesive material I would first review the available tests and contact calibration needs.
-  related: [transfer-chute-wear, ore-pass-hang-ups, thickener-feedwell, dem]
+  title: CFD and DEM simulation for mining in Chile
+  description: I use CFD to compare solids distribution in tailings thickeners and DEM to study liner wear in transfer chutes and blockage risk in ore passes.
+  question: Does a more uniform feed improve overflow water quality?
+  example: In a conceptual thickener, I compared a radial inlet with a tangential inlet and shelf. The area carrying half the downward solids flux increased from 3% to 20% of the feedwell cross section. Yet the solids concentration near the overflow rose from 13 to 50 mg/L in the final five simulated minutes. I would check both measures and test the shelf separately before selecting a design.
+  inputs: For a thickener, I need the flow range, slurry concentration and available settling tests. For a chute or ore pass, I need the particle size distribution and a sketch of the discharge. A short description without sensitive data is enough for a quote.
+  delivery: For thickeners, I compare solids flux below the feedwell and concentration near the overflow. For chutes, I identify areas of high relative liner wear. For ore passes, I estimate the frequency of blockages and its uncertainty.
+  check: I developed all three examples as conceptual demonstrations. The thickener model covers 30 minutes without rakes. I would check settling behaviour and sample solids in the overflow launder before extrapolating. The dry ore models need additional calibration for wet or cohesive material.
+  related: [thickener-feedwell, transfer-chute-wear, ore-pass-hang-ups, cfd, dem]
 aquaculture:
   path: industries/aquaculture
   title: CFD for aquaculture and live fish transport

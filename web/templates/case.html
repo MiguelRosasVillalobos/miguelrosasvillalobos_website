@@ -25,5 +25,5 @@
 {% from 'parts.html' import links with context %}
 <section class="prose field"><h2>{{ item.field[0] }}</h2><p>{{ item.field[1] }}</p></section>
 <section class="section reading"><h2>{{ tr('Related services','Servicios relacionados') }}</h2>
-{{ links(['dem','mining'] if item.method == 'DEM' else ['cfd','methods'] if item.method == 'CFD' else ['sph','cfd']) }}</section>
+{{ links(['dem','mining'] if item.method == 'DEM' else ['cfd','mining','methods'] if item.slug == 'thickener-feedwell' else ['cfd','methods'] if item.method == 'CFD' else ['sph','cfd']) }}</section>
 {% endblock %}

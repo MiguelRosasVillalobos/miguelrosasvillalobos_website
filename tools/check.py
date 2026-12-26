@@ -2,6 +2,7 @@
 from pathlib import Path
 from urllib.parse import urlsplit, parse_qs
 import json
+from datetime import date
 import xml.etree.ElementTree as ET
 from bs4 import BeautifulSoup
 from build import PUBLIC, routes, BASE, email, folders, topics, assets, WEB
@@ -9,6 +10,10 @@ import yaml
 
 paths = [path for urls in routes.values() for path in urls.values()]
 sitemap = ET.parse(PUBLIC/'sitemap.xml')
+ns={'v':'http://www.google.com/schemas/sitemap-video/1.1'}
+video_entries={e.findtext('{*}loc'):e.find('v:video',ns) for e in sitemap.getroot()
+               if e.find('v:video',ns) is not None}
+assert len(video_entries)==len(routes)*len(folders)
 assert sorted(e.text for e in sitemap.findall('.//{*}loc')) == sorted(BASE+p for p in paths)
 assert f'Sitemap: {BASE}/sitemap.xml' in (PUBLIC/'robots.txt').read_text()
 assert len(paths)==len(set(paths))
@@ -69,6 +74,14 @@ for lang, urls in routes.items():
             assert tag.get('alt') or tag.get('aria-label') or (tag.get('alt')=='' and (tag.get('aria-hidden')=='true' or tag.parent.get('aria-label')))
         if soup.select_one('figure video'):
             assert graph[-1]['@type']=='VideoObject'
+            info=graph[-1]
+            assert date.fromisoformat(info['uploadDate']) >= date.fromisoformat(info['dateCreated'])
+            video=video_entries[BASE+path]
+            player=soup.select_one('figure video')
+            assert video.findtext('v:content_loc',namespaces=ns)==info['contentUrl']==BASE+player['src']
+            assert video.findtext('v:thumbnail_loc',namespaces=ns)==info['thumbnailUrl']==BASE+player['poster']
+            assert video.findtext('v:title',namespaces=ns)==info['name']
+            assert video.findtext('v:description',namespaces=ns)==info['description']
             assert soup.select_one('figure video')['preload']=='none'
             assert soup.select_one('.measure strong')
         assert '/home/' not in markup and 'resume.pdf' not in markup

@@ -30,14 +30,14 @@ sph:
   related: [seismic-sloshing, agitated-tank, methods]
 mining:
   path: industrias/mineria
-  title: Simulación para minería en Chile
-  description: Apoyo a proveedores mineros y oficinas de ingeniería en la evaluación de chutes de transferencia, revestimientos y descargas de mineral mediante simulación DEM.
-  question: ¿Dónde conviene intervenir en la próxima mantención?
-  example: Si el revestimiento de un chute se adelgaza siempre en el mismo lugar, comparo el mapa de desgaste con la trayectoria del mineral. Si la descarga se interrumpe, reviso el tamaño y la forma de las rocas que llegan a la boca. Cada problema requiere mediciones distintas.
-  inputs: Para desgaste, espesores con fecha, tonelaje acumulado y ubicación de las placas. Para atascos, abertura de parrilla, dimensiones de la boca y ejemplos de fragmentos que atraviesan la parrilla. Para cotizar basta una descripción inicial sin planos confidenciales.
-  delivery: Una comparación entre la configuración actual y las modificaciones propuestas. Para un chute indico qué placas reciben más roce y dónde cae la carga. Para un pique informo cuántas descargas se bloquean y la incertidumbre de esa estimación.
-  check: Los dos casos publicados son estudios independientes con mineral seco y geometrías conceptuales. Para estudiar material húmedo o cohesivo primero revisaría los ensayos disponibles y la necesidad de calibrar el contacto.
-  related: [transfer-chute-wear, ore-pass-hang-ups, thickener-feedwell, dem]
+  title: Simulación CFD y DEM para minería en Chile
+  description: Evalúo la distribución de sólidos en espesadores de relaves con CFD y comparo el desgaste de chutes y el riesgo de atascos en piques con DEM.
+  question: ¿Una alimentación más uniforme mejora el agua de rebose?
+  example: En un espesador conceptual comparé una entrada radial con una tangencial con bandeja. El área que transportó la mitad de los sólidos pasó del 3 % al 20 % de la sección del pozo de alimentación. Sin embargo, la concentración cerca del rebose subió de 13 a 50 mg/L en los últimos cinco minutos simulados. Antes de elegir un diseño, evaluaría ambos indicadores y ensayaría la bandeja por separado.
+  inputs: Para un espesador, necesito el rango de caudales, la concentración de la pulpa y los ensayos de sedimentación disponibles. Para un chute o un pique, la granulometría y un croquis de la descarga. Para cotizar basta una descripción sin datos sensibles.
+  delivery: En un espesador comparo la distribución del flujo de sólidos bajo el pozo y la concentración cerca del rebose. En un chute localizo el desgaste relativo de los revestimientos. En un pique estimo la frecuencia de atascos y su incertidumbre.
+  check: Los tres ejemplos son demostraciones propias con equipos conceptuales. El espesador simula 30 minutos sin rastras. Para extrapolar los resultados comprobaría la sedimentación y mediría sólidos en la canaleta. Los modelos de mineral seco requieren calibración adicional para material húmedo o cohesivo.
+  related: [thickener-feedwell, transfer-chute-wear, ore-pass-hang-ups, cfd, dem]
 aquaculture:
   path: industrias/acuicultura
   title: Simulación CFD para acuicultura

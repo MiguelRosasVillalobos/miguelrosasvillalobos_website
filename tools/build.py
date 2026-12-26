@@ -6,6 +6,7 @@ import hashlib
 import json
 import re
 import shutil
+import xml.etree.ElementTree as ET
 import yaml
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
@@ -103,7 +104,8 @@ def schema(key, item, t, url, topic):
                    'datePublished':p['year'], 'isPartOf':{'@type':'CreativeWork','name':p['venue']},
                    'author':[{'@type':'Person','name':a} for a in p['authors']]} for p in papers]
     if item:
-        graph.append({'@type':'VideoObject','name':item['title'], 'description':item['question'],
+        graph.append({'@type':'VideoObject','name':item['seo'], 'description':item['summary'],
+                      'uploadDate':item['upload_date'], 'mainEntityOfPage':url,
                       'thumbnailUrl':BASE+item['media']+'poster.webp','duration':item['duration'],
                       'contentUrl':BASE+item['media']+'video.mp4', 'inLanguage':'en',
                       'dateCreated':item['date'], 'creator':{'@id':person['@id']}})
@@ -115,7 +117,7 @@ def write(path, text):
     path.write_text(text)
 
 
-def render(lang, preview):
+def render(lang, preview, sitemap):
     t = yaml.safe_load((WEB/f'{lang}.yaml').read_text())
     cases = sorted([load_case(f,lang) for f in folders],key=lambda c:c['order'])
     urls = routes[lang]
@@ -140,6 +142,15 @@ def render(lang, preview):
         alternate = {l:r[key] for l,r in routes.items()}
         active = {'case':'cases','note':'cases','specialty':'services'}.get(page,page)
         template = 'topic' if topic else page
+        metadata = schema(key,item,t,BASE+path,topic)
+        entry = ET.SubElement(sitemap, 'url')
+        ET.SubElement(entry, 'loc').text = BASE+path
+        if item:
+            video = ET.SubElement(entry, 'video:video')
+            info = metadata['@graph'][-1]
+            for tag, field in [('thumbnail_loc','thumbnailUrl'),('title','name'),
+                               ('description','description'),('content_loc','contentUrl')]:
+                ET.SubElement(video, 'video:'+tag).text = info[field]
         html = env.get_template(template+'.html').render(
             lang=lang, t=t, tr=tr, urls=urls, page=page, active=active,
             assets=assets, key=key, topic=topic, labels=labels, seo_title=item['seo'] if item else title,
@@ -147,7 +158,7 @@ def render(lang, preview):
             papers=papers, email=email, profiles=profiles, mail=mail, title=title,
             description=description, base=BASE, alternate=alternate, canonical=BASE+path,
             image=BASE+(item['media'] if item else '/')+'share-'+lang+'.jpg',
-            schema=schema(key,item,t,BASE+path,topic))
+            schema=metadata)
         if preview:
             write(PUBLIC / path.strip('/') / 'index.html', html)
         # Hugo receives rendered documents. Explicit URLs preserve translated slugs.
@@ -171,14 +182,16 @@ def build(preview=True):
             target=static/'media'/f.parent.name/filename
             target.parent.mkdir(parents=True,exist_ok=True)
             shutil.copyfile(f.parent/filename, target)
+    sitemap = ET.Element('urlset', {'xmlns':'http://www.sitemaps.org/schemas/sitemap/0.9',
+                                    'xmlns:video':'http://www.google.com/schemas/sitemap-video/1.1'})
     for lang in routes:
-        render(lang, preview)
+        render(lang, preview, sitemap)
     for slug in ['',*[p['slug']+'/' for p in papers]]:
         url='/research/#'+(slug.rstrip('/') or 'publications')
         write(static/'publication'/slug/'index.html', f'<!doctype html><html lang="en"><meta charset="utf-8"><title>Research · Miguel Rosas</title><link rel="canonical" href="{BASE}/research/"><meta http-equiv="refresh" content="0; url={url}"><a href="{url}">Research</a></html>')
     write(static/'robots.txt',f'User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n')
-    links = [f'<url><loc>{BASE}{path}</loc></url>' for paths in routes.values() for path in paths.values()]
-    write(static/'sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+'\n'.join(links)+'\n</urlset>')
+    ET.indent(sitemap)
+    ET.ElementTree(sitemap).write(static/'sitemap.xml', encoding='utf-8', xml_declaration=True)
     if preview:
         shutil.copytree(static,PUBLIC,dirs_exist_ok=True)
     print('Built',sum(map(len,routes.values())),'pages in', PUBLIC if preview else GENERATED)

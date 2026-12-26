@@ -42,16 +42,16 @@
 {% macro art(name) %}
 <img class="art" src="/art/{{ name }}.svg" width="600" height="360" alt="" aria-hidden="true">
 {% endmacro %}
-{% macro visual(name) %}
-{% set covers={'mining':'ore-pass-hang-ups', 'dem':'transfer-chute-wear', 'sph':'seismic-sloshing'} %}
+{% macro visual(name, lazy=false) %}
+{% set covers={'mining':'thickener-feedwell', 'dem':'transfer-chute-wear', 'sph':'seismic-sloshing'} %}
 {% set slug=covers.get(name,name) %}
 {% set example=cases|selectattr('slug','equalto',slug)|first %}
-{% if example is defined %}<img src="{{ example.media }}cover.webp" alt="{{ example.alt }}">
+{% if example is defined %}<img {% if lazy %}loading="lazy" {% endif %}src="{{ example.media }}cover.webp" alt="{{ example.alt }}">
 {% else %}{{ art({'aquaculture':'tank','renewal':'tank','methods':'sph'}.get(name,'cfd')) }}{% endif %}
 {% endmacro %}
 {% macro links(keys) %}
 <div class="topic-links">{% for k in keys %}
-<a href="{{ urls[k] }}"><div class="mini">{{ visual(k) }}</div><span>{{ labels[k] }} {{ arrow('up') }}</span></a>
+<a href="{{ urls[k] }}"><div class="mini">{{ visual(k, true) }}</div><span>{{ labels[k] }} {{ arrow('up') }}</span></a>
 {% endfor %}</div>
 {% endmacro %}
 {% macro directory() %}

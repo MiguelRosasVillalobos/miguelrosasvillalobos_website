@@ -31,7 +31,7 @@ methods:
   - ["DEM", "Discrete element method", "Ore transport and hopper discharge. Contact histories help locate abrasive wear and explain how granular arches form."]
   - ["Modelling", "Mathematical modelling", "I formulate differential equations, develop specialised solvers and automate parameter studies and post-processing."]
 sectors:
-  - ["Mining and mineral processing", "Compare chute liners and investigate blockages at ore pass outlets."]
+  - ["Mining and mineral processing", "Evaluate tailings thickeners, chute liner wear and ore pass blockages."]
   - ["Aquaculture and live fish transport", "Map circulation and zones with slow water renewal in transport tanks."]
   - ["Water and wastewater treatment", "Compare flow uniformity across screens and solids capture in settling tanks."]
   - ["Industrial mixing and process equipment", "Assess baffle layouts against circulation and power demand."]
