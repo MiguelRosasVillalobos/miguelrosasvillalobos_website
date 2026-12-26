@@ -1,0 +1,10 @@
+order: 3
+feature: 1
+method: DEM
+duration: PT51.68S
+speed: 0.5
+charts:
+  - [wear, '%', 100, 2]
+  - [area, '%', 100, 2]
+  - [rate, ' [t/h]', 4500, 0]
+date: '2026-12-23'

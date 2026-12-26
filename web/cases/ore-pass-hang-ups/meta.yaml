@@ -1,0 +1,8 @@
+order: 4
+feature: 4
+method: DEM
+duration: PT59.88S
+speed: 1
+charts:
+  - [p, '%', 100, 0]
+date: '2026-12-23'

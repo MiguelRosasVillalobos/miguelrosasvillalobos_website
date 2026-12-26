@@ -1,0 +1,15 @@
+title: Estanque agitado
+question: ¿Cómo cambian los deflectores el flujo dentro de un estanque agitado?
+alt: Corte de un estanque de laboratorio con la turbina y el vórtice junto al eje.
+lead: 'Cuatro deflectores redujeron del {spin[0]:.0f}% al {spin[1]:.0f}% la fracción de energía cinética del flujo medio asociada al giro. El impulsor entregó más potencia a la misma velocidad.'
+context: Cuando el líquido acompaña al impulsor, el consumo de potencia puede ser bajo. Quise distinguir cuánto del movimiento transportaba agua a través del estanque y cuánto correspondía al giro en torno al eje.
+model: Seguí unas 740 000 partículas de agua separadas por 4 [mm]. El diámetro del estanque y la altura del líquido eran de 0,40 [m]. Una turbina Rushton de un tercio del diámetro del estanque giraba a 360 [rpm].
+comparison: Inicié ambas corridas desde el reposo, con la misma turbina y nivel de llenado. Un estanque tenía la pared lisa y el otro cuatro deflectores verticales. Promedié la potencia entre 4 y 7,5 [s].
+findings: 'La potencia media subió de {power[0]:.0f} a {power[1]:.0f} [W]. La depresión superficial junto al eje bajó de {depth[0]:.2f} a {depth[1]:.2f} [cm]. El estanque sin deflectores aún no alcanzaba su velocidad de giro final.'
+decision: Compararía la circulación y la carga del motor al elegir la disposición de los deflectores. Para medir el tiempo de mezcla haría un estudio con trazador.
+limits: El modelo de laboratorio usa agua. La reología de una pulpa y la escala pueden cambiar la respuesta. Reconstruí la superficie a partir de las partículas y ajusté el nivel medio a la altura de llenado. La sala, el motor y las tuberías son ambientación.
+plots:
+  - [Potencia media, &pair [Sin deflectores, Cuatro deflectores]]
+  - [Fracción de energía de giro, *pair]
+  - [Profundidad del vórtice, *pair]
+  - [Número de potencia, *pair]

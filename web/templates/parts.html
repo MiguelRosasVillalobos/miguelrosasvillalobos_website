@@ -1,0 +1,41 @@
+{% macro intro() %}
+<section class="intro"><h1>{{ title }}</h1><p class="lead">{{ description }}</p></section>
+{% endmacro %}
+{% macro grid(list) %}
+<div class="grid">
+{% for c in list %}
+<a href="{{ urls[c.slug] }}" class="study" data-method="{{ c.method }}">
+<div class="still"><img loading="lazy" src="{{ c.media }}cover.webp" alt="{{ c.alt }}"></div>
+<div class="meta">{{ '%02d'|format(c.order) }} &nbsp; / &nbsp; {{ c.method }}</div>
+<h3>{{ c.title }} {{ arrow('up') }}</h3><p>{{ c.question }}</p>
+</a>
+{% endfor %}
+</div>
+{% endmacro %}
+{% macro process() %}
+<section id="process" class="section split">
+<div><h2>{{ t.process }}</h2><p>{{ t.collab }}</p></div>
+<div>{% for name,desc in t.steps %}<details {% if loop.first %}open{% endif %}><summary><span>0{{ loop.index }}</span>{{ name }}</summary><p>{{ desc }}</p></details>{% endfor %}</div>
+</section>
+{% endmacro %}
+{% macro publications(full=false) %}
+<section class="section" id="publications">
+<div class="heading"><h2>{{ tr('Selected publications','Publicaciones seleccionadas') }}</h2>
+{% if not full %}<a class="textlink" href="{{ urls.research }}">{{ t.nav.research }} {{ arrow() }}</a>{% endif %}</div>
+{% for p in papers %}
+<article class="paper" id="{{ p.slug }}">
+<span>{{ p.year }}</span>
+<div><h3><a href="{{ p.link }}">{{ p.title }} {{ arrow('up') }}</a></h3>
+{% if full %}<p>{% for a in p.authors %}{% if 'Rosas' in a %}<strong>{{ a }}</strong>{% else %}{{ a }}{% endif %}{{ ', ' if not loop.last }}{% endfor %}</p>{% endif %}
+<p>{{ p.venue }}</p>
+{% if full %}{% if p.summary_en is defined and page=='research' %}<p>{{ tr(p.summary_en,p.summary_es) }}</p>{% endif %}
+<a href="{{ p.link }}" class="under">{{ p.doi|default(tr('Conference paper · PDF','Artículo de congreso · PDF')) }}</a>{% endif %}</div>
+</article>
+{% endfor %}
+</section>
+{% endmacro %}
+{% macro education() %}
+<section class="section split"><h2>{{ tr('Education & research','Formación e investigación') }}</h2><div>
+{% for year,degree,uni in t.education %}<div class="record"><span>{{ year }}</span><div><h3>{{ degree }}</h3><p>{{ uni }}</p></div></div>{% endfor %}
+</div></section>
+{% endmacro %}

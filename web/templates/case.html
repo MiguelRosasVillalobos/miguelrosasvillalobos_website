@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="breadcrumb"><a href="{{ urls.cases }}">{{ arrow('back') }} {{ t.nav.cases }}</a><span>{{ '%02d'|format(item.order) }} / {{ item.method }}</span></div>
+<section class="casehead">
+<div><h1>{{ title }}</h1><h2>{{ item.question }}</h2><p class="lead">{{ item.lead }}</p><a class="textlink" href="#results">{{ tr('Compare results','Comparar resultados') }} {{ arrow('down') }}</a></div>
+<figure><video controls playsinline preload="none" poster="{{ item.media }}poster.webp" src="{{ item.media }}video.mp4" aria-label="{{ item.alt }}"></video>
+<figcaption>{{ tr('Original film in English','Video original en inglés') }} · {{ item.playback }} <a href="{{ item.media }}video.mp4">MP4 {{ arrow('up') }}</a></figcaption></figure>
+</section>
+<section class="section split"><h2>{{ tr('Engineering question','Problema de ingeniería') }}</h2><div><p>{{ item.context }}</p><h3>{{ tr('Physical model','Modelo físico') }} · {{ item.method }}</h3><p>{{ item.model }}</p><h3>{{ tr('Comparison','Comparación') }}</h3><p>{{ item.comparison }}</p></div></section>
+<section class="section split" id="results">
+<div><h2>{{ tr('Simulation results','Resultados simulados') }}</h2><p>{{ item.findings }}</p></div>
+<div class="chart">
+{% if item.plots|length > 1 %}<label for="metric">{{ tr('Quantity','Magnitud') }}</label>
+<select id="metric">{% for title,bars in item.plots %}<option value="{{ loop.index0 }}">{{ title }}</option>{% endfor %}</select>{% endif %}
+<div aria-live="polite">
+{% for title,bars in item.plots %}
+<div class="plot">
+<h3>{{ title }}</h3>
+{% for name,value,pct,detail in bars %}<div class="measure"><div>{{ name }}<strong>{{ value }}</strong></div><div class="track"><i style="width:{{ pct }}%"></i></div>{% if detail %}<small>{{ detail }}</small>{% endif %}</div>{% endfor %}
+{% if item.method=='DEM' and item.plots|length == 1 %}<small>{{ tr('Hang-ups / trials · Wilson 95% confidence interval','Atascos / ensayos · Intervalo de confianza de Wilson al 95%') }}</small>{% endif %}
+</div>
+{% endfor %}</div>
+</div></section>
+<section class="section split"><h2>{{ tr('Design implications','Implicaciones de diseño') }}</h2><div><p>{{ item.decision }}</p><h3>{{ tr('Assumptions and limitations','Supuestos y limitaciones') }}</h3><p>{{ item.limits }}</p></div></section>
+{% endblock %}

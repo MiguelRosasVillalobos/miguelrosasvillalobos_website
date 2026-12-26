@@ -1,0 +1,69 @@
+"""Check the complete build (Python or Hugo) without requests to external services."""
+from pathlib import Path
+from urllib.parse import urlsplit, parse_qs
+import json
+import xml.etree.ElementTree as ET
+from bs4 import BeautifulSoup
+from build import PUBLIC, routes, BASE, email, folders
+
+paths = [path for urls in routes.values() for path in urls.values()]
+sitemap = ET.parse(PUBLIC/'sitemap.xml')
+assert sorted(e.text for e in sitemap.findall('.//{*}loc')) == sorted(BASE+p for p in paths)
+pages = {}
+for lang, urls in routes.items():
+    for key, path in urls.items():
+        markup = (PUBLIC / path.strip('/') / 'index.html').read_text()
+        soup = BeautifulSoup(markup, 'html.parser')
+        pages[path] = soup
+        assert soup.html['lang']==lang and len(soup.find_all('h1'))==1
+        ids = [el['id'] for el in soup.select('[id]')]
+        assert len(ids)==len(set(ids)), path
+        assert soup.select_one('[rel="canonical"]')['href']==BASE+path
+        assert soup.select_one('[property="og:url"]')['content']==BASE+path
+        assert soup.select_one('meta[name=description]')['content']
+        assert (PUBLIC/urlsplit(soup.select_one('[property="og:image"]')['content']).path[1:]).is_file()
+        for code,links in routes.items():
+            assert soup.select_one(f'link[hreflang={code}]')['href']==BASE+links[key]
+            assert soup.select_one(f'a[hreflang={code}]')['href']==links[key]
+        graph=json.loads(soup.select_one('script[type="application/ld+json"]').string)['@graph']
+        assert graph[0]['@type']=='Person'
+        if key=='research':
+            assert len([g for g in graph if g['@type']=='ScholarlyArticle'])>=3
+        if key=='contact':
+            drafts=soup.select('a[href^="mailto:"][href*="subject="]')
+            assert len(drafts)==5
+            for a in drafts:
+                u=urlsplit(a['href'])
+                assert u.path==email and len(parse_qs(u.query)['body'][0])>70
+        for tag in soup.find_all(['img','video']):
+            assert tag.get('alt') or tag.get('aria-label')
+        if soup.select_one('figure video'):
+            assert graph[-1]['@type']=='VideoObject'
+            assert soup.select_one('figure video')['preload']=='none'
+            assert soup.select_one('.measure strong')
+        assert '/home/' not in markup and 'resume.pdf' not in markup
+        assert all(urlsplit(a['href']).path==email for a in soup.select('a[href^="mailto:"]'))
+
+assert len({s.title.text for s in pages.values()})==len(paths)
+count=0
+for path,soup in pages.items():
+    for attr in ('src','href','data-src','poster','data-poster'):
+        for element in soup.select('['+attr+']'):
+            u=urlsplit(element[attr])
+            if u.scheme:
+                assert u.scheme in ('https','mailto')
+                continue
+            dest=u.path or path
+            if dest.endswith('/'):
+                assert dest in pages,(path,dest)
+                if u.fragment:
+                    assert pages[dest].find(id=u.fragment),(path,dest,u.fragment)
+            else:
+                assert (PUBLIC/dest[1:]).is_file(),(path,dest)
+            count+=1
+for case in folders:
+    for name in ['video.mp4','clip.mp4']:
+        data=(PUBLIC/'media'/case.parent.name/name).read_bytes()
+        assert 0<data.find(b'moov')<data.find(b'mdat')
+assert not (PUBLIC/'uploads/resume.pdf').exists()
+print(len(paths),'pages,',count,'internal references,',len(folders),'pairs of videos OK')

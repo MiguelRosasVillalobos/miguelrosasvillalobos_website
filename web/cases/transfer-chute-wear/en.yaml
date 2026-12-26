@@ -1,0 +1,14 @@
+title: Transfer chute wear
+question: Where does abrasive wear concentrate inside a transfer chute?
+alt: Copper ore falling from a conveyor through a cutaway hood and spoon.
+lead: 'The lower spoon accounts for {wear[0]:.0f}% of the wear index. Half of the wear on that spoon falls on just {area[0]:.0f}% of its surface.'
+context: A transfer chute redirects crushed ore onto a receiving belt. A stable discharge can hide a small area of intense sliding contact. I wanted to locate that area before choosing where to reinforce the liner.
+model: I modelled dry ore on two 1.52 [m] belts running at 4.5 [m/s]. Each rock comprises four overlapping spheres. Over the last 8 [s] of a 12 [s] run, I integrated contact pressure times sliding speed on each plate element.
+comparison: I compared the hood, spoon and remaining plates of one concept geometry. The second plot measures the area needed to account for half of each component’s own wear.
+findings: 'Ore reached the spoon at {speed[0]:.2f} [m/s]. From 6 to 12 [s], the mean feed was {rate[0]:.0f} ± {spread[0]:.0f} [t/h] and the discharge was {rate[1]:.0f} ± {spread[1]:.0f} [t/h] (mean ± standard deviation). I found no sustained build-up over that interval.'
+decision: I would test a local change in liner thickness or spoon curvature, then check whether the load moves to an adjacent plate.
+limits: The relative index excludes direct impact damage, fines and adhesion. Converting it to service life requires field thickness measurements and calibrated contact properties. Rock textures, the support frame and the background plant are visual aids.
+plots:
+  - [Share of estimated wear, [Lower spoon, Upper hood, Other plates]]
+  - [Area carrying half the wear, [Lower spoon, Upper hood]]
+  - [Mean throughput, [Feed, Discharge]]

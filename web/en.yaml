@@ -1,0 +1,61 @@
+nav: {home: Home, services: Services, cases: Case Studies, research: Research, about: About, contact: Contact}
+pages:
+  home: ["Freelance CFD consultant in Chile · SPH and DEM", "I help industrial equipment manufacturers understand, compare and improve their designs through physics-based numerical simulation."]
+  services: ["Numerical simulation services", "As an independent consultant, I work directly with equipment manufacturers and engineering teams to compare designs, investigate operating problems and plan the next test."]
+  cases: ["Case studies", "Independent simulations of industrial equipment. Each study explains the physical model, the measurements I extracted and the limits of the conclusions."]
+  research: ["Research", "I study hadrons in strong magnetic fields and the propagation of water waves. Both lines of research depend on how a physical model connects to a measurable quantity."]
+  about: ["About me", "I’m Miguel Rosas, a mechanical engineer and master’s student in physics at Universidad del Bío-Bío in Chile."]
+  contact: ["Let’s discuss your project.", "Tell me what the equipment does, what you have observed and what decision you need to make. You’ll work directly with me from the first discussion through the final review."]
+  cv: ["Curriculum vitae", "Miguel Rosas Villalobos. Mechanical engineering, numerical simulation and research in theoretical particle physics."]
+brand: Numerical Simulation Consulting
+headline: [See the physics, before you build.]
+explore: Explore case studies
+discuss: Discuss a project
+process: How I work
+collab: I work remotely from Chile on defined projects and recurring collaborations. We agree on the comparisons, checks and deliverables before I start.
+steps:
+  - ["Understand the problem", "Identify the decision and the observation that would change it."]
+  - ["Define the physical model", "Choose which effects to resolve and document the assumptions."]
+  - ["Simulate and compare", "Run a baseline and vary the design under comparable conditions."]
+  - ["Verify and interpret", "Check balances and numerical sensitivity. Compare with measurements when available."]
+  - ["Deliver actionable results", "Review the findings together and identify the next design change or test."]
+services:
+  - ["Design evaluation", "Which configuration should go to prototyping?", "A sketch with key dimensions, operating range and candidate geometries.", "A side-by-side comparison of performance and a shortlist of options to test."]
+  - ["Performance optimization", "Where does a design lose pressure or leave material stagnant?", "Baseline geometry, fluid or particle properties and the performance target.", "Maps of recirculation or wear and a comparison of design changes against the baseline."]
+  - ["Troubleshooting", "Why does equipment clog, overflow or distribute flow unevenly?", "Observed symptoms, operating history and the conditions that trigger the problem.", "Likely physical causes ranked by the evidence and checks to distinguish them on site."]
+  - ["Scientific visualization", "How can you explain what happens inside a closed vessel?", "The audience, the engineering question and simulation data or an agreed model.", "Annotated animations and technical figures with units and a clear distinction between results and scenery."]
+  - ["External simulation support", "Does your team need extra capacity for a product variant or a busy period?", "A defined work package, your analysis procedure and review criteria.", "A documented comparison, plots and a technical handover meeting with your team."]
+methods:
+  - ["CFD", "Computational fluid dynamics", "Internal and multiphase flows, free surfaces, species transport, mixing and heat transfer. I also model sedimentation and pressure losses through porous media."]
+  - ["SPH", "Smoothed particle hydrodynamics", "Sloshing, wave motion, liquid impacts and tank filling or discharge where the free surface changes shape rapidly."]
+  - ["DEM", "Discrete element method", "Ore transport and hopper discharge. Contact histories help locate abrasive wear and explain how granular arches form."]
+  - ["Modelling", "Mathematical modelling", "I formulate differential equations, develop specialised solvers and automate parameter studies and post-processing."]
+sectors:
+  - ["Mining and mineral processing", "Compare chute liners and investigate blockages at ore pass outlets."]
+  - ["Aquaculture and live fish transport", "Map circulation and zones with slow water renewal in transport tanks."]
+  - ["Water and wastewater treatment", "Compare flow uniformity across screens and solids capture in settling tanks."]
+  - ["Industrial mixing and process equipment", "Assess baffle layouts against circulation and power demand."]
+  - ["Marine and hydraulic engineering", "Quantify wave reflection and flow through permeable structures."]
+  - ["Desalination and brine management", "Compare the near-field dilution of alternative diffuser layouts."]
+  - ["Renewable energy", "Study wave conditions and the response of marine energy devices."]
+bio: I start with a physical question. In a mixing tank, for example, does a drop in power mean more efficient mixing, or is the water simply rotating with the impeller? My work is to build a model that separates these explanations and tells you what to measure next.
+experience: My professional work includes CFD studies of live fish transport and marine brine discharges. At Universidad del Bío-Bío I have taught practical classes in physics, statics, programming and fluid dynamics as a teaching assistant.
+education:
+  - ["2025–", "Master’s in Physical Sciences · in progress", "Universidad del Bío-Bío, Chile"]
+  - ["2026", "Research stay · April to July", "University of Siegen, Germany"]
+  - ["2025", "Professional degree in Mechanical Engineering", "Universidad del Bío-Bío, Chile"]
+  - ["2024", "Bachelor’s in Engineering Sciences · Mechanical Engineering", "Universidad del Bío-Bío, Chile"]
+research:
+  - ["Theoretical particle physics", "How does a strong external magnetic field change the coupling between a charged pion and the axial current?", "In my master’s thesis with Cristian Villavicencio I use finite-energy QCD sum rules to study pion decay constants. I separate directions parallel and perpendicular to the field and match hadronic correlators to their operator product expansion.", "I study the contributions of perturbative Wilson coefficients and nonperturbative condensates. The thesis is in progress at Universidad del Bío-Bío."]
+  - ["Research stay in Siegen", "University of Siegen · April–July 2026", "I worked with Alexander Khodjamirian on numerical fits to the charmonium spectral function using selected resonances and information from the operator product expansion.", "This work motivated my interest in charm physics and higher-order QCD corrections."]
+  - ["Computational fluid dynamics", "How do geometry and permeability affect wave reflection?", "I use numerical wave flumes to isolate the effects of barrier spacing and front geometry. My published work includes simulations of porous wave absorbers with flat and V-shaped fronts.", "My current interests include free-surface flows, hydrodynamic waves over variable bathymetry and industrial applications of particle methods."]
+topics: [Request a quote, Simulation feasibility, Schedule a meeting, External simulation support, Research collaboration]
+body: |-
+  Hello Miguel,
+
+  I’d like to discuss the following.
+
+  Name and organisation —
+  Industry or research area —
+  Problem and decision —
+  Expected timeline —

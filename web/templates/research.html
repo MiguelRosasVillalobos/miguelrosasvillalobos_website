@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+{% from 'parts.html' import intro,publications with context %}
+{{ intro() }}
+<div class="researchlinks">{{ social() }}<a class="textlink" href="#publications">{{ tr('Publications','Publicaciones') }} {{ arrow('down') }}</a></div>
+{% for name,question,first,second in t.research %}
+<section class="section split"><h2>{{ name }}</h2><div><h3>{{ question }}</h3><p>{{ first }}</p><p>{{ second }}</p></div></section>
+{% endfor %}
+{{ publications(true) }}
+{% endblock %}

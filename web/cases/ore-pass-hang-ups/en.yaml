@@ -1,0 +1,12 @@
+title: Ore pass hang-ups
+question: Why can an ore pass clog even when it appears to meet a design rule?
+alt: Two cross-sections showing one ore pass discharging and another blocked by a rock arch.
+lead: 'With a 2 [m] outlet, {hang[2]} of {n[2]} runs clogged at a 0.56 [m] grizzly opening. At 0.35 [m], {hang[0]} of {n[0]} clogged.'
+context: Dividing the outlet width by the grizzly opening gives a ratio of 3.57. An elongated rock can still fit through lengthwise. For a rock 0.88 [m] long the ratio is only 2.27, making a self-supporting arch possible.
+model: I simulated 110 discharges in a conceptual 3 [m] ore pass. Each run started with about 73 [t] of dry rock. I varied the packing and wall roughness, modelling each fragment with 12 spheres.
+comparison: I tested three grizzly openings, a wider outlet and an offset outlet. I counted a hang-up when more than 10% of the charge remained after 14 [s] and less than 1% had exited in the last 3 [s].
+findings: 'With the largest grizzly, widening the outlet to 2.50 [m] reduced the count to {hang[3]} in {n[3]} trials. Intervals show sampling uncertainty within this model. Zero events in 20 trials still allows an upper bound of about 16%.'
+decision: I would measure the longest fragments that actually pass the grizzly, then compare the cost of extra breaking upstream with the excavation required for a wider outlet.
+limits: I excluded moisture and fine material and used assumed friction. The offset case was sensitive to time step, with 10 of 20 hang-ups at the fine step and 5 of 20 at twice that step. The mine and rail cars provide visual context.
+plots:
+  - ['Hang-ups by grizzly / outlet [m]', ['0.35 / 2.00','0.45 / 2.00','0.56 / 2.00','0.56 / 2.50','0.56 / 2.00 · offset']]

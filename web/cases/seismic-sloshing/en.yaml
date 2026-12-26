@@ -1,0 +1,14 @@
+title: Seismic sloshing
+question: What happens inside a process tank during an earthquake?
+alt: Section of a cylindrical process tank with the liquid rising against one wall.
+lead: 'The wave reached {peak[1]:.2f} [m] above the resting level, close to the {peak[2]:.2f} [m] roof clearance. An internal ring damped the motion after strong shaking.'
+context: A linear estimate gave a wave height of {peak[0]:.2f} [m]. I wanted to check the remaining clearance in a concept tank and see how long the liquid would keep moving.
+model: I used 3.1 million SPH particles at 3.5 [cm] spacing. A synthetic horizontal acceleration record lasting 40 [s] peaked at 0.5 [g]. Its shape follows a Chilean building spectrum as a reference input only.
+comparison: Both tanks are 6 [m] across with 4 [m] of liquid. In the second I placed a 0.75 [m] wide ring 0.40 [m] below the resting surface. I compared opposite wall gauges under identical excitation.
+findings: 'After 25 [s], the maximum wall elevation fell from {height[0]:.2f} to {height[1]:.2f} [m] with the ring. The peak absolute horizontal force on the tank boundary, excluding the separate ring load, fell from {force[0]:.0f} to {force[1]:.0f} [kN] in that interval.'
+decision: I would evaluate roof clearance and residual motion separately. The ring merits testing for damping, but a local splash makes the absolute peak sensitive to resolution.
+limits: The walls, roof and ring are rigid. The model resolves liquid motion and loads. Steel stresses, ring attachments and site-specific seismic design require separate checks. The surrounding plant is illustrative.
+plots:
+  - ["Maximum wave after 25 [s]", [Without ring, With ring]]
+  - ["Peak horizontal force after 25 [s]", [Without ring, With ring]]
+  - [Full record without ring, [Linear estimate, SPH peak, Roof clearance]]

@@ -1,0 +1,15 @@
+title: Agitated tank
+question: How do baffles change the flow inside a mixing tank?
+alt: Cutaway of a laboratory tank showing the turbine and vortex around its shaft.
+lead: 'Four baffles reduced the share of mean-flow kinetic energy in rotation from {spin[0]:.0f}% to {spin[1]:.0f}%. The impeller delivered more power at the same speed.'
+context: A liquid that spins with the impeller can draw relatively little power. I wanted to see how much of the motion carried water across the tank and how much simply followed the shaft.
+model: I tracked about 740,000 water particles at 4 [mm] spacing. The tank diameter and fill depth were both 0.40 [m]. A Rushton turbine one third of the tank diameter ran at 360 [rpm].
+comparison: I started both runs from rest, keeping the turbine and fill level fixed. One tank had a smooth wall and the other had four vertical baffles. I averaged power from 4 to 7.5 [s].
+findings: 'Mean power rose from {power[0]:.0f} to {power[1]:.0f} [W]. The surface depression near the shaft fell from {depth[0]:.2f} to {depth[1]:.2f} [cm]. The unbaffled tank was still approaching its final rotation rate.'
+decision: I would compare circulation patterns alongside motor load when choosing a baffle layout. A tracer study would be the next step to measure mixing time.
+limits: This laboratory model uses water. Slurry rheology and scale can change the response. I reconstructed the surface from the particles and aligned its mean level with the fill depth. The room, motor and piping are scenery.
+plots:
+  - [Mean power, &pair [No baffles, Four baffles]]
+  - [Rotational energy fraction, *pair]
+  - [Vortex depth, *pair]
+  - [Power number, *pair]

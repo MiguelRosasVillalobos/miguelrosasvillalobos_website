@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+{% from 'parts.html' import education,publications with context %}
+<section class="cvhead"><div><p>{{ title }}</p><h1>Miguel Rosas Villalobos</h1><a href="mailto:{{ email }}">{{ email }}</a> · <a href="{{ profiles.ORCID }}">ORCID 0000-0001-6424-984X</a></div>
+<a class="button" href="/cv-{{ lang }}.pdf" download>PDF {{ arrow('down') }}</a></section>
+{{ education() }}
+<section class="section split"><h2>{{ tr('Experience','Experiencia') }}</h2><div><p>{{ t.experience }}</p><p>{{ t.research[1][2] }}</p></div></section>
+<section class="section split"><h2>{{ tr('Research & methods','Investigación y métodos') }}</h2><div><p>{{ t.research[0][2] }}</p><p>CFD · SPH · DEM · OpenFOAM · DualSPHysics · Python · Julia · Bash · LaTeX</p></div></section>
+{{ publications(true) }}
+{% endblock %}

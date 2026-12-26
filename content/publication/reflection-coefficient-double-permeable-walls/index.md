@@ -1,10 +1,12 @@
 ---
 title: "Evaluation of the reflection coefficient in wave absorbers with double permeable walls: flat and V-Type fronts"
+summary_en: "The V-shaped front reflected less wave energy across the six regular wave conditions studied. The difference narrowed at longer periods."
+summary_es: "El frente en V presentó un coeficiente de reflexión menor en las seis condiciones de oleaje regular estudiadas. La diferencia disminuyó al aumentar el período."
 authors:
   - Rodrigo A. Muñoz
   - Fabian G. Pierart
   - Nicolas Giovanni Rojas Yáñez
-  - admin
+  - Miguel Angel Rosas
 date: "2026-01-01T00:00:00Z"
 publishDate: "2026-01-01T00:00:00Z"
 doi: "https://doi.org/10.1108/HFF-10-2025-0748"

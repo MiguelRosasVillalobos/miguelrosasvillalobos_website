@@ -1,0 +1,14 @@
+title: Oleaje sísmico en un estanque
+question: ¿Qué ocurre dentro de un estanque de proceso durante un sismo?
+alt: Corte de un estanque cilíndrico con el líquido ascendiendo por una pared.
+lead: 'La ola alcanzó {peak[1]:.2f} [m] sobre el nivel en reposo, cerca del techo situado a {peak[2]:.2f} [m]. Un anillo interior amortiguó el movimiento después de la fase intensa.'
+context: La estimación lineal dio una ola de {peak[0]:.2f} [m]. Quise comprobar la holgura hasta el techo de un estanque conceptual y observar cuánto tiempo seguía moviéndose el líquido.
+model: Usé 3,1 millones de partículas SPH con una separación de 3,5 [cm]. Apliqué una aceleración horizontal sintética durante 40 [s], con un máximo de 0,5 [g]. Usé la forma de un espectro chileno de edificios solo como referencia.
+comparison: Ambos estanques tienen 6 [m] de diámetro y 4 [m] de líquido. En el segundo situé un anillo de 0,75 [m] de ancho a 0,40 [m] bajo el nivel en reposo. Comparé sensores en paredes opuestas bajo la misma excitación.
+findings: 'Después de 25 [s], la elevación máxima en la pared bajó de {height[0]:.2f} a {height[1]:.2f} [m] al incorporar el anillo. En ese intervalo, la fuerza horizontal máxima en valor absoluto sobre el estanque, sin la carga del anillo, bajó de {force[0]:.0f} a {force[1]:.0f} [kN].'
+decision: Evaluaría por separado la revancha y el movimiento residual. Conviene estudiar el anillo como amortiguador, aunque una salpicadura local hace que el máximo absoluto sea sensible a la resolución.
+limits: Las paredes, el techo y el anillo son rígidos. El modelo resuelve el movimiento y las cargas del líquido. Las tensiones en el acero, las fijaciones y el diseño sísmico del sitio requieren análisis adicionales. La planta de fondo es ilustrativa.
+plots:
+  - ["Ola máxima después de 25 [s]", [Sin anillo, Con anillo]]
+  - ["Fuerza horizontal máxima después de 25 [s]", [Sin anillo, Con anillo]]
+  - [Registro completo sin anillo, [Estimación lineal, Máximo SPH, Revancha]]

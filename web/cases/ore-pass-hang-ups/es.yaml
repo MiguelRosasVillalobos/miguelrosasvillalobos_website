@@ -1,0 +1,12 @@
+title: Atascos en piques de mineral
+question: ¿Por qué se atasca un pique aunque parezca cumplir la regla de diseño?
+alt: Dos piques en corte, uno en descarga y otro bloqueado por un arco de rocas.
+lead: 'Con una boca de 2 [m] y parrilla de 0,56 [m], se atascaron {hang[2]} de {n[2]} corridas. Con parrilla de 0,35 [m], se atascaron {hang[0]} de {n[0]}.'
+context: Al dividir el ancho de la boca por la abertura de la parrilla se obtiene 3,57. Una roca alargada puede pasar de punta. Con un largo de 0,88 [m], la razón baja a 2,27 y las rocas pueden formar un arco que se sostiene por sí solo.
+model: Simulé 110 descargas en un pique conceptual de 3 [m] de diámetro. Cada corrida comenzó con unas 73 [t] de mineral seco. Varié la disposición de las rocas y la rugosidad de las paredes. Representé cada fragmento con 12 esferas.
+comparison: Probé tres aberturas de parrilla, una boca más ancha y otra descentrada. Conté un atasco cuando quedaba más del 10% de la carga tras 14 [s] y había salido menos del 1% en los últimos 3 [s].
+findings: 'Con la mayor abertura de parrilla, al ampliar la boca a 2,50 [m] hubo {hang[3]} atasco en {n[3]} ensayos. Los intervalos reflejan la incertidumbre muestral del modelo. Con cero eventos en 20 ensayos, el límite superior aún ronda el 16%.'
+decision: Mediría el largo máximo de las rocas que realmente pasan por la parrilla y compararía el costo de reducir su tamaño con el de ampliar la boca.
+limits: Excluí humedad y finos y supuse valores de fricción. La boca descentrada fue sensible al paso temporal, con 10 atascos de 20 al usar el paso fino y 5 de 20 al duplicarlo. La mina y los carros aportan contexto visual.
+plots:
+  - ['Atascos según parrilla / boca [m]', ['0,35 / 2,00','0,45 / 2,00','0,56 / 2,00','0,56 / 2,50','0,56 / 2,00 · descentrada']]

@@ -1,0 +1,14 @@
+title: Desgaste en un chute de traspaso
+question: ¿Dónde se concentra el desgaste abrasivo dentro de un chute de traspaso?
+alt: Mineral de cobre que cae desde una correa por la capota y la cuchara en corte.
+lead: 'La cuchara inferior concentra el {wear[0]:.0f}% del índice de desgaste. La mitad del desgaste de esa pieza se concentra en apenas el {area[0]:.0f}% de su superficie.'
+context: Un chute redirige el mineral chancado hacia la correa receptora. Incluso con una descarga estable, el roce puede concentrarse en una zona pequeña. Quise localizarla antes de decidir dónde reforzar el revestimiento.
+model: Modelé mineral seco y dos correas de 1,52 [m] a 4,5 [m/s]. Representé cada roca con cuatro esferas superpuestas. Durante los últimos 8 [s] de una corrida de 12 [s], integré la presión de contacto multiplicada por la velocidad de deslizamiento en cada elemento de placa.
+comparison: Comparé la capota, la cuchara y las demás placas de una geometría conceptual. El segundo gráfico mide el área que acumula la mitad del desgaste de cada pieza por separado.
+findings: 'El mineral llegó a la cuchara a {speed[0]:.2f} [m/s]. Entre 6 y 12 [s] entraron {rate[0]:.0f} ± {spread[0]:.0f} [t/h] y salieron {rate[1]:.0f} ± {spread[1]:.0f} [t/h] (media ± desviación estándar). No observé acumulación sostenida en ese intervalo.'
+decision: Probaría un cambio local en el espesor del revestimiento o en la curvatura de la cuchara y comprobaría si la carga se desplaza a una placa vecina.
+limits: El índice relativo excluye el daño por impacto directo, los finos y la adherencia. Para estimar la vida útil se necesitan mediciones de espesor en planta y propiedades de contacto calibradas. La textura de las rocas, la estructura y la planta de fondo son elementos visuales.
+plots:
+  - [Fracción del desgaste estimado, [Cuchara inferior, Capota superior, Otras placas]]
+  - [Área que acumula la mitad del desgaste, [Cuchara inferior, Capota superior]]
+  - [Flujo másico medio, [Entrada, Salida]]

@@ -1,8 +1,10 @@
 ---
 title: "A Review of Offshore Renewable Energy in South America: Current Status and Future Perspectives" 
+summary_en: "I contributed to a review of offshore energy resources, projects and regulatory frameworks in Argentina, Brazil, Chile, Colombia and Uruguay."
+summary_es: "Contribuí a una revisión de recursos energéticos marinos, proyectos y marcos regulatorios de Argentina, Brasil, Chile, Colombia y Uruguay."
 authors:
 - Milad Shadman
-- Robert Ford Mateo Roldan-Carvajal
+- Mateo Roldan-Carvajal
 - Fabian G. Pierart
 - Pablo Alejandro Haim
 - Rodrigo Alonso
@@ -12,7 +14,7 @@ authors:
 - Griselda Carreras
 - Mojtaba Maali Amiri
 - Santiago Arango-Aramburo
-- admin
+- Miguel Angel Rosas
 - Mario Pelissero
 - Roberto Tula
 - Segen F. Estefen
@@ -32,7 +34,7 @@ publishDate: "2023-01-01T00:00:00Z"
 publication_types: ["article-journal"]
 
 # Publication name and optional abbreviated publication name.
-publication: "*Sustainability 2023, 15*(2)"
+publication: "*Sustainability 2023, 15*(2), 1740"
 publication_short: ""
 
 abstract: This paper addresses the current status and future research and development perspectives associated with technologies to harness offshore renewable energy, including offshore wind, waves, tides, ocean currents, and thermal and salinity gradient, in South America (SA). It focuses on five countries Argentina, Brazil, Chile, Colombia and Uruguay. At first, a comprehensive survey presents the number of scientific papers classified based on the resource to show the tendency and importance of such subjects in the academic community. Each country’s electricity matrix and grid connection are shown to understand the region’s renewable source participation situation. The potential of offshore renewable resources is addressed by considering the published technical papers in scientific journals. The main conflicts and synergies associated with ocean space utilization are presented by considering the exclusive economic zone of each country. The status of the regulatory frameworks to promote and development of offshore renewable energies is presented. Two sections are dedicated to presenting the active, decommissioned and planned projects, research groups and laboratory infrastructures to develop the technologies. The last section discusses the future perspectives on the development of this sector in SA. It is observed that SA, with more than 25,000 km of coastline, has a great potential for offshore renewable energy; however, so far, these resources have not been explored commercially. Larger investment in the sector, establishing an adequate legal framework and deploying full-scale demonstration projects at sea are necessary for the commercialization of such technologies in SA.

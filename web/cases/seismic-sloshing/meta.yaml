@@ -1,0 +1,10 @@
+order: 2
+feature: 2
+method: SPH
+duration: PT51.72S
+speed: 0.8
+charts:
+  - [height, ' [m]', 0.8, 2]
+  - [force, ' [kN]', 160, 0]
+  - [peak, ' [m]', 0.8, 2]
+date: '2026-12-23'

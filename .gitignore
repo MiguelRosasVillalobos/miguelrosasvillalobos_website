@@ -1,1 +1,7 @@
-
+/public/
+/resources/
+/.hugo_build.lock
+/.generated/
+__pycache__/
+/preview/
+/review/

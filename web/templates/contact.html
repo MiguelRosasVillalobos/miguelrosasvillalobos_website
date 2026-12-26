@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="intro"><h1>{{ title }}</h1><p class="lead">{{ description }}</p></section>
+<section class="section split contactbox">
+<div><h2>{{ tr('Email me directly','Escríbeme directamente') }}</h2><a class="address under" href="mailto:{{ email }}">{{ email }}</a>
+<p>{{ tr('Choose a topic to open a draft in your email app. A brief description is enough for now. Please leave out confidential files and drawings.','Elige un tema para abrir un borrador en tu aplicación de correo. Para comenzar basta una breve descripción. Omite los documentos y planos confidenciales.') }}</p>
+{{ social() }}</div>
+<div>{% for topic in t.topics %}<a class="row" href="{{ mail(topic) }}">{{ topic }} {{ arrow('up') }}</a>{% endfor %}</div>
+</section>
+{% endblock %}

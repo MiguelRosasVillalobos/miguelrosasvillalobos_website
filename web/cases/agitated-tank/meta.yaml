@@ -1,0 +1,11 @@
+order: 1
+feature: 3
+method: SPH
+duration: PT47.28S
+speed: 0.25
+charts:
+  - [power, ' [W]', 60, 2]
+  - [spin, '%', 100, 1]
+  - [depth, ' [cm]', 5, 2]
+  - [np, '', 6, 2]
+date: '2026-12-23'

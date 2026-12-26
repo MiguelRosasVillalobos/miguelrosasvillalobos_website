@@ -1,7 +1,9 @@
 ---
 title: "Optimización de medios porosos en bancos de olas para reducir la reflexión del oleaje mediante simulación numérica"
+summary_en: "I studied how spacing two porous barriers changes wave reflection, coupling the Navier–Stokes equations to a Darcy–Forchheimer resistance model."
+summary_es: "Estudié cómo cambia la reflexión al variar la separación entre dos barreras porosas, acoplando las ecuaciones de Navier–Stokes a un modelo de resistencia de Darcy–Forchheimer."
 authors:
-  - admin
+  - Miguel Rosas-Villalobos
   - Fabián Pierart-Vásquez
   - Joaquín Fernández-Varas
 date: "2024-10-22T00:00:00Z"
@@ -16,7 +18,7 @@ tags:
   - Porous media
   - OpenFOAM
 featured: false
-url_pdf: "https://e-spacio.uned.es/bitstreams/009d43ad-3b2f-45e4-83de-c1ce99ce3a62/download"
+url_pdf: "https://oai.e-spacio.uned.es/server/api/core/bitstreams/009d43ad-3b2f-45e4-83de-c1ce99ce3a62/content"
 projects: []
 slides: ""
 ---

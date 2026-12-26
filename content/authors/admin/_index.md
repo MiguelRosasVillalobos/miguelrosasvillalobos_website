@@ -35,9 +35,9 @@ interests:
 # Education to show in About widget
 education:
   courses:
-    - course: M.Sc. in Physics 
+    - course: M.Sc. in Physics (in progress)
       institution: Universidad del Bio Bio 
-      year: 2026
+      year: "In progress"
     - course: BSc in Science in Engineering
       institution: Universidad del Bio Bio 
       year: 2024
@@ -108,7 +108,7 @@ social:
     link: '/#contact'
   - icon: graduation-cap # Alternatively, use `google-scholar` icon from `ai` icon pack
     icon_pack: fas
-    link: https://scholar.google.com/citations?user=gRv7R9wAAAAJ&hl=en&authuser=1
+    link: https://scholar.google.com/citations?user=gRv7R9wAAAAJ
   - icon: github
     icon_pack: fab
     link: https://github.com/miguelrosasvillalobos

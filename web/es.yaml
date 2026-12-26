@@ -1,0 +1,61 @@
+nav: {home: Inicio, services: Servicios, cases: Casos de estudio, research: Investigación, about: Sobre mí, contact: Contacto}
+pages:
+  home: ["Consultor CFD en Chile · SPH y DEM", "Ayudo a fabricantes de equipos industriales a entender, comparar y mejorar sus diseños mediante simulación numérica basada en la física."]
+  services: ["Servicios de simulación numérica", "Como consultor independiente, trabajo directamente con fabricantes y equipos de ingeniería para comparar diseños, investigar problemas operacionales y planificar el próximo ensayo."]
+  cases: ["Casos de estudio", "Simulaciones independientes de equipos industriales. En cada estudio explico el modelo físico, las magnitudes que medí y el alcance de las conclusiones."]
+  research: ["Investigación", "Estudio los hadrones en campos magnéticos intensos y la propagación de ondas en el agua. En ambas líneas me interesa cómo se conecta un modelo físico con una magnitud observable."]
+  about: ["Sobre mí", "Soy Miguel Rosas, ingeniero civil mecánico y estudiante del Magíster en Ciencias Físicas de la Universidad del Bío-Bío en Chile."]
+  contact: ["Hablemos de tu proyecto.", "Cuéntame cómo funciona el equipo, qué has observado y qué decisión necesitas tomar. Trabajarás directamente conmigo desde la primera conversación hasta la revisión de resultados."]
+  cv: ["Currículum", "Miguel Rosas Villalobos. Ingeniería mecánica, simulación numérica e investigación en física teórica de partículas."]
+brand: Consultoría en simulación numérica
+headline: [Visualiza la física, antes de construir.]
+explore: Ver casos de estudio
+discuss: Hablemos de tu proyecto
+process: Cómo trabajo
+collab: Trabajo a distancia desde Chile en proyectos de alcance definido y colaboraciones recurrentes. Antes de comenzar, acordamos las comparaciones, las verificaciones y los entregables.
+steps:
+  - ["Entender el problema", "Identifico la decisión y el resultado que podría cambiarla."]
+  - ["Definir el modelo físico", "Elijo los fenómenos que debemos resolver y documento los supuestos."]
+  - ["Simular y comparar", "Calculo un caso base y varío el diseño en condiciones comparables."]
+  - ["Verificar e interpretar", "Reviso balances y sensibilidad numérica. Contrasto con mediciones cuando están disponibles."]
+  - ["Presentar resultados", "Revisamos los hallazgos y definimos el siguiente cambio de diseño o ensayo."]
+services:
+  - ["Evaluación de diseños", "¿Qué configuración conviene llevar a prototipo?", "Un croquis con dimensiones, rango de operación y geometrías alternativas.", "Una comparación cuantitativa de desempeño y una selección de opciones para ensayar."]
+  - ["Optimización del desempeño", "¿Dónde se pierde presión o se acumula material?", "Geometría base, propiedades del fluido o las partículas y objetivo de desempeño.", "Mapas de recirculación o desgaste y una comparación de modificaciones frente al caso base."]
+  - ["Diagnóstico operacional", "¿Por qué se atasca el equipo, se desborda o reparte mal el flujo?", "Síntomas observados, historial operacional y condiciones que desencadenan el problema.", "Causas físicas ordenadas según la evidencia y pruebas para distinguirlas en terreno."]
+  - ["Visualización científica", "¿Cómo explicar lo que ocurre dentro de un recipiente cerrado?", "Público objetivo, pregunta técnica y datos de simulación o un modelo acordado.", "Animaciones comentadas y figuras con unidades que distinguen los resultados de la ambientación."]
+  - ["Apoyo externo en simulación", "¿Tu equipo necesita apoyo para una variante del producto o durante un periodo de alta carga?", "Alcance definido, procedimiento de análisis y criterios de revisión.", "Una comparación documentada, gráficos y una reunión técnica de entrega con tu equipo."]
+methods:
+  - ["CFD", "Dinámica de fluidos computacional", "Flujos internos y multifásicos, superficies libres, transporte de especies, mezclado y transferencia de calor. También modelo sedimentación y pérdidas de carga en medios porosos."]
+  - ["SPH", "Hidrodinámica de partículas suavizadas", "Oleaje sísmico, propagación de ondas, impacto de líquidos y llenado o descarga de estanques con grandes deformaciones de la superficie libre."]
+  - ["DEM", "Método de elementos discretos", "Transporte de mineral y descarga de tolvas. El historial de contactos permite localizar el desgaste abrasivo y explicar la formación de arcos."]
+  - ["Modelación", "Modelación matemática", "Formulo ecuaciones diferenciales, desarrollo programas de cálculo especializados y automatizo estudios paramétricos y el procesamiento de resultados."]
+sectors:
+  - ["Minería y procesamiento de minerales", "Comparar revestimientos de chutes e investigar atascos en piques."]
+  - ["Acuicultura y transporte de peces vivos", "Localizar zonas de baja renovación de agua en estanques de transporte."]
+  - ["Tratamiento de aguas y aguas residuales", "Comparar la distribución de velocidad en rejas y la captura de sólidos en sedimentadores."]
+  - ["Mezclado industrial y equipos de proceso", "Evaluar distintas disposiciones de deflectores según circulación y potencia."]
+  - ["Ingeniería marítima e hidráulica", "Cuantificar la reflexión del oleaje y el flujo a través de estructuras permeables."]
+  - ["Desalación y gestión de salmueras", "Comparar la dilución en el campo cercano de distintas configuraciones de difusores."]
+  - ["Energías renovables", "Estudiar el oleaje y la respuesta de dispositivos de energía marina."]
+bio: Parto de una pregunta física. En un estanque agitado, por ejemplo, ¿una caída de potencia implica una mezcla más eficiente o el líquido simplemente gira con el impulsor? Mi trabajo consiste en construir un modelo que permita distinguir ambas explicaciones y decidir qué medir después.
+experience: Mi experiencia profesional incluye estudios de CFD para transporte de peces vivos y descargas marinas de salmuera. Como ayudante en la Universidad del Bío-Bío he impartido clases prácticas de física, estática, programación y dinámica de fluidos.
+education:
+  - ["2025–", "Magíster en Ciencias Físicas · en curso", "Universidad del Bío-Bío, Chile"]
+  - ["2026", "Estancia de investigación · abril a julio", "Universidad de Siegen, Alemania"]
+  - ["2025", "Título de Ingeniero Civil Mecánico", "Universidad del Bío-Bío, Chile"]
+  - ["2024", "Licenciatura en Ciencias de la Ingeniería · Ingeniería Mecánica", "Universidad del Bío-Bío, Chile"]
+research:
+  - ["Física teórica de partículas", "¿Cómo modifica un campo magnético intenso el acoplamiento del pión cargado a la corriente axial?", "En mi tesis de magíster con Cristian Villavicencio estudio las constantes de decaimiento del pión mediante reglas de suma de energía finita en QCD. Distingo las direcciones paralela y perpendicular al campo y relaciono los correladores hadrónicos con su expansión en productos de operadores.", "Analizo las contribuciones de los coeficientes de Wilson perturbativos y de los condensados no perturbativos. La tesis está en curso en la Universidad del Bío-Bío."]
+  - ["Estancia de investigación en Siegen", "Universidad de Siegen · abril a julio de 2026", "Trabajé con Alexander Khodjamirian en ajustes numéricos de la función espectral del charmonium usando resonancias seleccionadas e información de la expansión en productos de operadores.", "Este trabajo motivó mi interés por la física del quark charm y las correcciones de orden superior en QCD."]
+  - ["Dinámica de fluidos computacional", "¿Cómo afectan la geometría y la permeabilidad a la reflexión del oleaje?", "Uso canales numéricos de oleaje para aislar los efectos de la separación entre barreras y la geometría frontal. Mis publicaciones incluyen simulaciones de absorbedores porosos con frentes planos y en V.", "Actualmente estudio flujos con superficie libre, ondas sobre batimetrías variables y aplicaciones industriales de los métodos de partículas."]
+topics: [Solicitar una cotización, Consultar factibilidad, Solicitar una reunión, Apoyo externo en simulación, Colaboración científica]
+body: |-
+  Hola Miguel,
+
+  Me gustaría conversar sobre lo siguiente.
+
+  Nombre y organización —
+  Sector o línea de investigación —
+  Problema y decisión —
+  Plazo previsto —

@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block content %}
+{% from 'parts.html' import education with context %}
+<section class="personal"><div><h1>{{ title }}</h1><p class="lead">{{ description }}</p><p>{{ t.bio }}</p><div class="actions"><a class="button" href="{{ urls.cv }}">{{ tr('View CV','Ver CV') }} {{ arrow('up') }}</a><a class="textlink" href="{{ urls.research }}">{{ t.nav.research }} {{ arrow() }}</a></div></div><img width="320" height="320" src="/miguel.webp" alt="Miguel Rosas"></section>
+<section class="section split"><h2>{{ tr('Professional experience','Experiencia profesional') }}</h2><div><p>{{ t.experience }}</p>{{ social() }}</div></section>
+{{ education() }}
+{% endblock %}
