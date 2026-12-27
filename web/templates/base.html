@@ -22,7 +22,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
-{% if page == "home" %}<link rel="preload" as="image" href="{{ featured[0].media }}cover.webp" fetchpriority="high">
+{% if page == "home" %}<link rel="preload" as="image" href="{{ featured[0].cover_url }}" fetchpriority="high">
 {% elif item %}<link rel="preload" as="image" href="{{ item.media }}poster.webp" fetchpriority="high">
 {% endif %}
 <link rel="preload" href="/fonts/texgyreheros-bold.woff2" as="font" type="font/woff2" crossorigin>

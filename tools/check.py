@@ -1,6 +1,7 @@
 """Check the complete build (Python or Hugo) without requests to external services."""
 from pathlib import Path
 from urllib.parse import urlsplit, parse_qs
+import hashlib
 import json
 from datetime import date, datetime
 import xml.etree.ElementTree as ET
@@ -57,7 +58,14 @@ for lang, urls in routes.items():
             clips=soup.select('.stage video')
             assert len(clips)==len(folders)==len(soup.select('.reel button'))==len(soup.select('.caption a'))
             assert all(not v.has_attr('loop') for v in clips)
-            assert {v['data-src'] for v in clips}=={'/media/'+f.parent.name+'/clip.mp4' for f in folders}
+            assert {urlsplit(v['data-src']).path for v in clips}=={'/media/'+f.parent.name+'/clip.mp4' for f in folders}
+            for video, thumb in zip(clips, soup.select('.reel img'), strict=True):
+                assert video.get('poster', video.get('data-poster')) == thumb['src']
+                assert urlsplit(thumb['src']).path == urlsplit(video['data-src']).path.replace('clip.mp4','cover.webp')
+                for url in (video['data-src'], thumb['src']):
+                    target = urlsplit(url)
+                    digest = hashlib.sha256((PUBLIC/target.path[1:]).read_bytes()).hexdigest()[:12]
+                    assert target.query == 'v='+digest, url
         if key in ('home','services'):
             for code, name, _ in methods[:3]:
                 tile = soup.select_one(f'.instruments a[href="{urls[code.lower()]}"]')

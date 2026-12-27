@@ -5,7 +5,7 @@
 <div class="grid">
 {% for c in list %}
 <a href="{{ urls[c.slug] }}" class="study" data-method="{{ c.method }}">
-<div class="still"><img loading="lazy" width="{{ c.cover_size[0] }}" height="{{ c.cover_size[1] }}" src="{{ c.media }}cover.webp" alt="{{ c.alt }}"></div>
+<div class="still"><img loading="lazy" width="{{ c.cover_size[0] }}" height="{{ c.cover_size[1] }}" src="{{ c.cover_url }}" alt="{{ c.alt }}"></div>
 <div class="meta">{{ tr('Concept study','Caso conceptual') }} &nbsp; / &nbsp; {{ c.method }}</div>
 <h3>{{ c.title }} {{ arrow('up') }}</h3><p>{{ c.capability }}</p>
 </a>
@@ -46,7 +46,7 @@
 {% set covers={'mining':'thickener-feedwell', 'dem':'transfer-chute-wear', 'sph':'seismic-sloshing'} %}
 {% set slug=covers.get(name,name) %}
 {% set example=cases|selectattr('slug','equalto',slug)|first %}
-{% if example is defined %}<img {% if lazy %}loading="lazy" {% endif %}width="{{ example.cover_size[0] }}" height="{{ example.cover_size[1] }}" src="{{ example.media }}cover.webp" alt="{{ example.alt }}">
+{% if example is defined %}<img {% if lazy %}loading="lazy" {% endif %}width="{{ example.cover_size[0] }}" height="{{ example.cover_size[1] }}" src="{{ example.cover_url }}" alt="{{ example.alt }}">
 {% else %}{{ art({'aquaculture':'tank','renewal':'tank','methods':'sph'}.get(name,'cfd')) }}{% endif %}
 {% endmacro %}
 {% macro links(keys) %}

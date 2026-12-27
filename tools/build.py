@@ -60,6 +60,11 @@ for lang, urls in routes.items():
         urls[f.parent.name] = urls['cases'] + f.parent.name + '/'
 
 
+def preview_url(folder, name):
+    version = hashlib.sha256((folder/name).read_bytes()).hexdigest()[:12]
+    return f'/media/{folder.name}/{name}?v={version}'
+
+
 def load_case(path, lang):
     folder = path.parent
     info = yaml.safe_load(path.read_text())
@@ -83,6 +88,7 @@ def load_case(path, lang):
             bars.append((label, number(f'{value:.{precision}f}{unit}'), round(100 * value/maximum, 4), detail))
         plots.append((title, bars))
     return dict(**fields, **info, plots=plots, slug=folder.name, media='/media/'+folder.name+'/',
+                clip_url=preview_url(folder, 'clip.mp4'), cover_url=preview_url(folder, 'cover.webp'),
                 playback=number(str(info['speed']))+'×')
 
 
