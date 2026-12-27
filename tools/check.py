@@ -53,6 +53,11 @@ for lang, urls in routes.items():
             quote_subjects.add(subject)
         assert soup.select_one('link[rel=stylesheet]')['href']=='/'+assets['site.css']
         assert soup.select_one('script[src]')['src']=='/'+assets['site.js']
+        if key=='home':
+            clips=soup.select('.stage video')
+            assert len(clips)==len(folders)==len(soup.select('.reel button'))==len(soup.select('.caption a'))
+            assert all(not v.has_attr('loop') for v in clips)
+            assert {v['data-src'] for v in clips}=={'/media/'+f.parent.name+'/clip.mp4' for f in folders}
         if key in ('home','services'):
             for code, name, _ in methods[:3]:
                 tile = soup.select_one(f'.instruments a[href="{urls[code.lower()]}"]')

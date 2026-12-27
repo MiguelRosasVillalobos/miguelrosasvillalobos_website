@@ -1,0 +1,12 @@
+order: 10
+feature: 10
+method: DEM
+duration: PT53.68S
+speed: '0.38–1'
+date: '2026-12-27'
+upload_date: '2026-12-27'
+cover_size: [864, 596]
+charts:
+  - [torque, ' N·m', 2200, 0]
+  - [rate, ' t/h', 160, 1]
+  - [height, ' m', 1, 1]

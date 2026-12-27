@@ -77,6 +77,7 @@ if (videos.length) {
     index = (index + step + videos.length) % videos.length
     thumbs.forEach((thumb,i) => thumb.setAttribute('aria-pressed',String(index === i)))
     const current = videos[index]
+    if (current.currentTime > 0) current.currentTime = 0
     if (current.dataset.poster) current.poster = current.dataset.poster
     current.hidden = labels[index].hidden = false
     $('#count').textContent = String(index + 1).padStart(2, '0')
@@ -85,6 +86,9 @@ if (videos.length) {
   }
   videos.forEach(video => {
     video.onplay = video.onpause = state
+    video.onended = () => {
+      if (video === videos[index] && requested) move(1)
+    }
     video.ontimeupdate = () => {
       if (videos[index] === video && video.duration) {
         $('.progress i').style.transform = 'scaleX(' + video.currentTime/video.duration + ')'

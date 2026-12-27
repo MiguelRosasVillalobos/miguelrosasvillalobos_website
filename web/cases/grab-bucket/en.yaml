@@ -1,0 +1,17 @@
+title: Clamshell grab
+question: How much copper concentrate does the grab lift, and when do the shells see the highest stress?
+alt: A four-rope clamshell grab closes in copper concentrate and lifts the load inside a ship’s hold.
+capability: I use particle contact forces to estimate the payload and locate highly stressed regions in the steel shells.
+lead: 'The grab lifted {payload:.1f} t in one simulated cycle. Stress peaked near the end of closing, where the arms meet the shells.'
+context: A grab’s internal volume alone cannot tell us how much material it will lift. The resistance of the concentrate affects how far the grab sinks and how the shells close.
+model: I modelled 202,273 cohesive lumps with the discrete element method (DEM). The grab penetrates under its own weight and the winch pulls the shells closed. I transferred contact loads to a finite element model (FEA) of the steel plates. The deformed plates do not feed back into the particle simulation.
+comparison: I compared three instants in the same cycle. Each bar shows the highest value across the shells at that instant. Peak stress and peak deflection occur at different times.
+findings: 'The load reached about {fill:.0f}% of the mass that would fill the grab at the assumed bulk density. Peak von Mises stress reached {stress[0]:.0f} MPa at 5.92 s. Maximum deflection reached {deflection[1]:.1f} mm at 6.52 s, as the grab broke free.'
+decision: I would compare reinforcement layouts at the arm connections and check how the extra steel affects penetration and payload.
+limits: This conceptual design uses assumed material properties. Local stress at the joint depends on mesh resolution. The model excludes welds, fatigue and impacts against the ship.
+plots:
+  - [Maximum von Mises stress, &times [Closing (5.92 s), Breakout (6.52 s), Lifting (8.00 s)]]
+  - [Maximum shell deflection, *times]
+seo: Clamshell grab simulation for copper concentrate with DEM and FEA
+summary: I model a four-rope grab unloading copper concentrate from a ship and compare payload, shell stress and deflection during closing and lifting.
+field: ["How would I check the simulation?", "I would measure bulk density and cohesion, then compare payloads, closing times and strains near the arms over several instrumented cycles."]

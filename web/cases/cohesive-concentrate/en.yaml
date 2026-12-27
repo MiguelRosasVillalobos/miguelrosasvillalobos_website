@@ -1,0 +1,18 @@
+title: Cohesive concentrate
+question: Do similar discharge rates require the same screw torque?
+alt: Three simulated concentrate samples after a box wall opens. The more cohesive material retains a taller face.
+capability: I model cohesive concentrate discharge to compare mass flow and torque demand in a screw conveyor.
+lead: 'Both simulations delivered about 143 t/h. The less cohesive of the two materials required {gain}% more mean screw torque.'
+context: I opened one wall of three virtual boxes and measured the height of the material left standing. This distinguished three cohesion levels. I then tested the two cohesive materials in the same equipment.
+model: I used the discrete element method (DEM) to represent concentrate lumps, including attraction between lumps and adhesion to steel. The conceptual filter press discharge system includes a belt, a chute and a screw conveyor.
+comparison: I estimated the discharge rate from cumulative mass between 28 and 40 seconds and averaged screw torque over the final eight seconds. The height chart refers to the box test.
+findings: 'The more cohesive material required {torque[0]} N·m of mean torque at {rate[0]:.1f} t/h. The less cohesive material required {torque[1]} N·m at {rate[1]:.1f} t/h. Neither run showed a blockage.'
+decision: I would compare torque alongside throughput when evaluating drives. I would repeat the runs and track the mass retained in the screw and the contact forces on the flights.
+limits: The cohesion levels represent simulated behaviours without measured moisture percentages. One run per material shows the observed difference but cannot establish its cause or predict how other concentrates will behave.
+plots:
+  - [Mean screw torque, &pair [Higher cohesion, Lower cohesion]]
+  - [Discharge rate, *pair]
+  - [Standing height in the box test, [No cohesion, Intermediate cohesion, High cohesion]]
+seo: DEM simulation of cohesive concentrate in a screw conveyor
+summary: I compare screw conveyor torque and throughput at two levels of concentrate cohesion in a conceptual filter press discharge system using DEM.
+field: ["How would I check the effect of moisture?", "I would measure moisture, cohesion and adhesion to steel on material samples. I would then compare predicted flow rates and torque with independent equipment measurements."]

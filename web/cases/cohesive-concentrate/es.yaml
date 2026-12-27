@@ -1,0 +1,18 @@
+title: Concentrado cohesivo
+question: ¿Dos concentrados con caudales similares exigen el mismo torque al tornillo?
+alt: Tres cajas de concentrado simulado al abrir una pared. El material más cohesivo conserva un frente más alto.
+capability: Simulo la descarga de concentrados cohesivos para comparar el caudal transportado y el torque que exige el material al tornillo.
+lead: 'En las dos simulaciones, el tornillo descargó cerca de 143 t/h. Con el material menos cohesivo de los dos, el torque medio aumentó un {gain} %.'
+context: Primero abrí una pared de tres cajas virtuales y observé cuánto material se mantuvo en pie. La altura del frente permitió distinguir tres grados de cohesión. Después comparé los dos materiales cohesivos en el mismo equipo.
+model: Representé el concentrado como terrones mediante el método de elementos discretos (DEM). Incluí la atracción entre terrones y la adhesión al acero. El montaje conceptual de descarga de un filtro prensa incluye una correa, un chute y un tornillo transportador.
+comparison: Estimé el caudal a partir de la masa acumulada en la descarga entre los segundos 28 y 40. Para el torque del tornillo usé el promedio de los últimos ocho segundos. El gráfico de altura corresponde al ensayo de las cajas.
+findings: 'Con mayor cohesión, el torque medio fue de {torque[0]} N·m y el caudal de {rate[0]:.1f} t/h. Con menor cohesión, el torque llegó a {torque[1]} N·m y el caudal a {rate[1]:.1f} t/h. En ambas corridas la descarga continuó sin bloqueos.'
+decision: Para comparar alternativas de accionamiento, revisaría el torque junto con el caudal. Repetiría las corridas y mediría cuánto material queda en el tornillo y cómo se distribuyen las fuerzas en sus hélices.
+limits: Los niveles de cohesión representan comportamientos simulados. No corresponden a porcentajes de humedad medidos. Una corrida por material permite describir la diferencia observada, pero no establecer su causa ni generalizarla a otros concentrados.
+plots:
+  - [Torque medio del tornillo, &pair [Mayor cohesión, Menor cohesión]]
+  - [Caudal másico descargado, *pair]
+  - [Altura del frente en la caja, [Sin cohesión, Cohesión intermedia, Alta cohesión]]
+seo: Simulación DEM de concentrado cohesivo en un tornillo transportador
+summary: Comparo el torque y el caudal de un tornillo transportador en la descarga de un filtro prensa con dos niveles de cohesión del concentrado mediante DEM.
+field: ["¿Cómo comprobaría el efecto de la humedad?", "Ensayaría muestras con humedad medida y caracterizaría la cohesión y la adhesión al acero. Luego contrastaría el caudal y el torque con mediciones independientes del equipo."]

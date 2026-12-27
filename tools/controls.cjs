@@ -15,7 +15,8 @@ class El {
 }
 const list=n=>Array.from({length:n},()=>new El())
 const els={}, $=s=>els[s]??=new El()
-const groups={'.reel button':list(4),'.stage video':list(4),'.caption a':list(4),'.plot':list(3),'.study':list(4),'[data-filter]':list(3),'.language a':list(2)}
+const count=fs.readFileSync('web/public-cases.txt','utf8').trim().split(/\r?\n/).length
+const groups={'.reel button':list(count),'.stage video':list(count),'.caption a':list(count),'.plot':list(3),'.study':list(4),'[data-filter]':list(3),'.language a':list(2)}
 for(const q of ['.stage video','.caption a']) groups[q].slice(1).forEach(x=>x.hidden=true)
 groups['.study'].forEach((x,i)=>x.dataset.method=i<2?'SPH':'DEM')
 groups['[data-filter]'].forEach((x,i)=>x.dataset.filter=['','SPH','DEM'][i])
@@ -25,14 +26,31 @@ vm.runInNewContext(fs.readFileSync('web/static/site.js','utf-8'),ctx)
 assert(groups['.stage video'].every(v=>v.paused))
 $('#play').onclick()
 assert(!groups['.stage video'][0].paused)
-for(let i=0;i<4;i++){
+const clips = groups['.stage video']
+assert.doesNotMatch(fs.readFileSync('web/templates/home.html','utf8'), /\sloop(?=[\s=>])/)
+clips.forEach((clip,i)=>{
+ clip.currentTime=5
+ clip.pause()
+ clip.onended()
+ const next=(i+1)%clips.length
+ assert.equal(clips.findIndex(v=>!v.paused),next)
+ assert.equal($('#count').textContent,String(next+1).padStart(2,'0'))
+ assert.equal(groups['.reel button'][next].attrs['aria-pressed'],'true')
+ assert.equal(groups['.caption a'].findIndex(a=>!a.hidden),next)
+ clip.onended() // Ignore delayed events from a hidden clip.
+ assert.equal(clips.findIndex(v=>!v.paused),next)
+})
+assert.equal(clips[0].currentTime,0)
+console.log('OK · auto-advance and wrap after',count,'clips')
+for(let i=0;i<count;i++){
  $('#next').onclick()
  assert.equal(groups['.stage video'].filter(v=>!v.paused).length,1)
  assert.equal(groups['.caption a'].filter(v=>!v.hidden).length,1)
 }
 $('#play').onclick();$('#prev').onclick()
 assert(groups['.stage video'].every(v=>v.paused))
-assert.equal($('#count').textContent,'04')
+clips[count-1].onended()
+assert.equal($('#count').textContent,String(count).padStart(2,'0'))
 groups['.reel button'][1].onclick()
 assert.equal($('#count').textContent,'02')
 assert.equal(groups['.reel button'][1].attrs['aria-pressed'],'true')

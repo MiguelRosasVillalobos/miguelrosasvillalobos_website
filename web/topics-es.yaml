@@ -11,13 +11,13 @@ cfd:
 dem:
   path: servicios/simulacion-dem
   title: Simulación DEM para transporte de mineral
-  description: Simulo el flujo de roca en chutes, tolvas y piques con el método de elementos discretos (DEM). Comparo trayectorias, acumulación de material y zonas de desgaste.
+  description: Simulo roca y concentrados cohesivos con el método de elementos discretos (DEM). Comparo desgaste, torque de tornillos y carga útil de cucharas bivalvas.
   question: ¿Qué cambia si modificamos la geometría de descarga?
   example: Una cuchara más curva puede dirigir mejor la descarga hacia la correa y concentrar el roce en otra placa. Sigo el movimiento y los contactos de las rocas para comparar ambas consecuencias bajo la misma alimentación.
   inputs: Geometría del equipo, tonelaje por hora, velocidad de las correas y distribución de tamaños. Son útiles fotos del material, antecedentes de humedad y mapas de espesor o registros de atascos.
   delivery: Trayectorias sobre la correa receptora, balance de masa y mapas relativos de desgaste por placa. Si el objetivo es estudiar bloqueos, acordamos un criterio de atasco y comparo varias disposiciones iniciales de la carga.
   check: Evalúo la sensibilidad a la forma y fricción de las rocas. Convertir el índice de desgaste en horas de servicio requiere calibrar el modelo con mediciones del revestimiento y condiciones de operación representativas.
-  related: [transfer-chute-wear, ore-pass-hang-ups, haul-truck-berm, mining, methods]
+  related: [transfer-chute-wear, ore-pass-hang-ups, haul-truck-berm, grab-bucket, cohesive-concentrate, mining, methods]
 sph:
   path: servicios/simulacion-sph
   title: Simulación SPH de estanques y tornillos elevadores
@@ -35,9 +35,9 @@ mining:
   question: ¿Una alimentación más uniforme mejora el agua de rebose?
   example: En un espesador conceptual comparé una entrada radial con una tangencial con bandeja. El área que transportó la mitad de los sólidos pasó del 3 % al 20 % de la sección del pozo de alimentación. Sin embargo, la concentración cerca del rebose subió de 13 a 50 mg/L en los últimos cinco minutos simulados. Antes de elegir un diseño, evaluaría ambos indicadores y ensayaría la bandeja por separado.
   inputs: Para un espesador, necesito el rango de caudales, la concentración de la pulpa y los ensayos de sedimentación disponibles. Para un chute o un pique, la granulometría y un croquis de la descarga. Para cotizar basta una descripción sin datos sensibles.
-  delivery: En un espesador comparo la distribución del flujo de sólidos bajo el pozo y la concentración cerca del rebose. En un chute localizo el desgaste relativo de los revestimientos. En pretiles comparo el movimiento del camión y de la roca durante el impacto. En un pique estimo la frecuencia de atascos y su incertidumbre.
-  check: Los cuatro casos son demostraciones propias. El impacto del camión contra el pretil es conceptual y no permite definir velocidades seguras. El espesador simula 30 minutos sin rastras. Para extrapolar los resultados comprobaría la sedimentación y mediría sólidos en la canaleta. Los modelos de mineral seco requieren calibración adicional para material húmedo o cohesivo.
-  related: [thickener-feedwell, haul-truck-berm, transfer-chute-wear, ore-pass-hang-ups, cfd, dem]
+  delivery: En un espesador comparo la distribución del flujo de sólidos bajo el pozo y la concentración cerca del rebose. En un chute localizo el desgaste relativo de los revestimientos. En pretiles comparo el movimiento del camión y de la roca durante el impacto. En concentrados comparo el torque del tornillo de descarga y las cargas sobre las valvas de una cuchara. En un pique estimo la frecuencia de atascos y su incertidumbre.
+  check: Los casos son demostraciones propias con equipos conceptuales. El impacto del camión contra el pretil es conceptual y no permite definir velocidades seguras. El espesador simula 30 minutos sin rastras. Para extrapolar los resultados comprobaría la sedimentación y mediría sólidos en la canaleta. Los modelos de mineral seco requieren calibración adicional para material húmedo o cohesivo.
+  related: [thickener-feedwell, haul-truck-berm, grab-bucket, cohesive-concentrate, transfer-chute-wear, ore-pass-hang-ups, cfd, dem]
 aquaculture:
   path: industrias/acuicultura
   title: Simulación CFD para acuicultura

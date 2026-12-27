@@ -1,0 +1,11 @@
+order: 9
+feature: 9
+method: DEM
+duration: PT57.28S
+speed: '0.38–1'
+date: '2026-12-27'
+upload_date: '2026-12-27'
+cover_size: [864, 596]
+charts:
+  - [stress, ' MPa', 200, 0]
+  - [deflection, ' mm', 9, 1]

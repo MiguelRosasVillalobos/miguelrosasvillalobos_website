@@ -1,0 +1,17 @@
+title: Cuchara bivalva
+question: ¿Cuánto concentrado de cobre levanta la cuchara y en qué momento soportan las valvas el mayor esfuerzo?
+alt: Una cuchara bivalva de cuatro cables se cierra sobre el concentrado de cobre y levanta la carga en la bodega de un barco.
+capability: Uso las fuerzas de contacto entre el material y las valvas para estimar la carga útil y localizar las zonas de mayor esfuerzo en el acero.
+lead: 'La cuchara levantó {payload:.1f} t en un ciclo simulado. El esfuerzo máximo apareció al terminar el cierre, en la unión de los brazos con las valvas.'
+context: El volumen interior de la cuchara por sí solo no permite estimar cuánto material levantará. La resistencia del concentrado influye en la profundidad que alcanza la cuchara y en el cierre de las valvas.
+model: Modelé 202 273 terrones cohesivos con el método de elementos discretos (DEM). La cuchara penetra por su propio peso y el cabrestante cierra las valvas. Transferí las fuerzas de contacto a un modelo de elementos finitos (FEA) de las planchas de acero. La deformación calculada no modifica el movimiento de las partículas.
+comparison: Comparé tres instantes del mismo ciclo. Cada barra indica el mayor valor en las valvas en ese instante. El esfuerzo y la deflexión alcanzan sus máximos en momentos distintos.
+findings: 'La carga alcanzó cerca del {fill:.0f}% de la masa que cabría en la cuchara con la densidad aparente supuesta. El esfuerzo de von Mises llegó a {stress[0]:.0f} MPa a los 5.92 s. La deflexión máxima fue de {deflection[1]:.1f} mm a los 6.52 s, al despegar del lecho.'
+decision: Compararía distintas formas de reforzar la unión de los brazos con las valvas y evaluaría cómo cambia la penetración y la carga útil al añadir acero.
+limits: El diseño es conceptual y las propiedades del material son supuestas. El esfuerzo local en la unión depende de la resolución de la malla. El modelo excluye soldaduras, fatiga e impactos contra el barco.
+plots:
+  - [Esfuerzo máximo de von Mises, &times ["Cierre (5,92 s)", "Despegue (6,52 s)", "Izaje (8,00 s)"]]
+  - [Deflexión máxima de las valvas, *times]
+seo: Simulación DEM y FEA de una cuchara bivalva para concentrado de cobre
+summary: Simulo la descarga de concentrado de cobre con una cuchara de cuatro cables y evalúo la carga útil, los esfuerzos y la deflexión durante el cierre y el izaje.
+field: ["¿Cómo comprobaría la simulación?", "Mediría la densidad aparente y la cohesión del material. Luego compararía la carga útil, el tiempo de cierre y las deformaciones junto a los brazos en varios ciclos instrumentados."]

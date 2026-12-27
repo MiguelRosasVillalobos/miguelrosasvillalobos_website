@@ -6,3 +6,5 @@ intake-screen
 thickener-feedwell
 water-screw
 haul-truck-berm
+grab-bucket
+cohesive-concentrate

@@ -11,7 +11,7 @@
   <div class="showcase">
     <div class="stage">
     {% for c in featured %}
-    <video {% if not loop.first %}hidden data-{% endif %}poster="{{ c.media }}cover.webp" data-src="{{ c.media }}clip.mp4" muted playsinline loop preload="none" aria-label="{{ c.alt }}"></video>
+    <video {% if not loop.first %}hidden data-{% endif %}poster="{{ c.media }}cover.webp" data-src="{{ c.media }}clip.mp4" muted playsinline preload="none" aria-label="{{ c.alt }}"></video>
     {% endfor %}
     </div>
     <div class="tray">
