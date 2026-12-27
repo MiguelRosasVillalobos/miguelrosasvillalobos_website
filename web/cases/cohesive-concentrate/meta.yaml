@@ -4,7 +4,7 @@ method: DEM
 duration: PT53.68S
 speed: '0.38–1'
 date: '2026-12-27'
-upload_date: '2026-12-27'
+upload_date: '2026-12-27T02:22:28-03:00'
 cover_size: [864, 596]
 charts:
   - [torque, ' N·m', 2200, 0]

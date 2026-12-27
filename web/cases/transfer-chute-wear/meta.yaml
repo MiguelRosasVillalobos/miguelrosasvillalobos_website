@@ -8,5 +8,5 @@ charts:
   - [area, '%', 100, 2]
   - [rate, ' [t/h]', 4500, 0]
 date: '2026-12-23'
-upload_date: '2026-12-26'
+upload_date: '2026-12-26T13:48:39-03:00'
 cover_size: [1080, 824]

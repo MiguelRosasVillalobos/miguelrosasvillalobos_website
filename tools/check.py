@@ -2,7 +2,7 @@
 from pathlib import Path
 from urllib.parse import urlsplit, parse_qs
 import json
-from datetime import date
+from datetime import date, datetime
 import xml.etree.ElementTree as ET
 from bs4 import BeautifulSoup
 from build import PUBLIC, routes, BASE, email, folders, topics, assets, WEB
@@ -82,7 +82,9 @@ for lang, urls in routes.items():
         if soup.select_one('figure video'):
             assert graph[-1]['@type']=='VideoObject'
             info=graph[-1]
-            assert date.fromisoformat(info['uploadDate']) >= date.fromisoformat(info['dateCreated'])
+            uploaded = datetime.fromisoformat(info['uploadDate'].replace('Z', '+00:00'))
+            assert 'T' in info['uploadDate'] and uploaded.utcoffset() is not None, path
+            assert uploaded.date() >= date.fromisoformat(info['dateCreated']), path
             video=video_entries[BASE+path]
             player=soup.select_one('figure video')
             assert video.findtext('v:content_loc',namespaces=ns)==info['contentUrl']==BASE+player['src']

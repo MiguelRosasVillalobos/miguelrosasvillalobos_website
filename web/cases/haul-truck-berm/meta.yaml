@@ -4,7 +4,7 @@ method: DEM
 duration: PT46.48S
 speed: '0.4–0.5'
 date: '2026-12-26'
-upload_date: '2026-12-26'
+upload_date: '2026-12-26T22:37:13-03:00'
 cover_size: [864, 598]
 charts:
   - [mass, ' t/m', 35, 1]
