@@ -1,0 +1,17 @@
+title: Haul truck and rock berm
+question: How does a wider berm crest change the path of a haul truck?
+alt: Generic mining truck striking a rock berm head-on and pushing individual rocks aside.
+capability: I couple truck dynamics with the motion of individual rocks to compare front axle trajectories and the amount of material in each berm profile.
+lead: 'At 30 km/h the front axle crossed the bench edge with a 1 m crest. With a 4 m crest the axle came within {edge30:.1f} m of the edge. Both berms had a nominal height of 2.55 m.'
+context: Widening the crest also increases the base width and the amount of rock in the path of the truck. I compared the distance to the edge as the entire berm profile changed.
+model: I coupled a multibody model of a loaded 500 t truck with a discrete element model of dry rock. The model includes six wheels, suspension and a fixed payload. The truck approaches head-on without propulsion, braking or steering input.
+comparison: I simulated each profile at 20, 30, 40 and 50 km/h for six seconds. A run met the containment criterion if speed fell below 1 km/h and the front axle never crossed the bench edge. The video shows only contained impacts and summarises the borderline result at the end.
+findings: 'At 20 km/h both profiles met the criterion. At 30 and 40 km/h only the 4 m crest did. At 40 km/h the calculated minimum clearance was just {edge40:.0f} mm, effectively at the edge. Neither profile met the criterion at 50 km/h. The wider profile used {ratio:.2f} times as much rock per metre as the narrower one.'
+decision: I would repeat the borderline case with different rock arrangements and impact angles to quantify trajectory variability. I would also compare lateral rock displacement and suspension response.
+limits: Each run used one rock arrangement, a rigid bench and uncompacted rock without fines. Clearance refers to the front axle. The simulation cannot certify vehicle containment, establish safe speeds or determine dimensions for a real berm.
+plots:
+  - [Mean rock mass per metre of berm, &options [1 m crest, 4 m crest]]
+  - [Minimum front axle clearance at 20 km/h, *options]
+seo: DEM simulation of a mining haul truck hitting a rock berm
+summary: I compare eight head-on impacts of a loaded 500 t haul truck against two rock berm profiles using DEM and multibody dynamics to track front axle clearance.
+field: ["How would I check the model against a test?", "I would compare speed histories, the front axle trajectory and the displaced rock profile with independent measurements from an instrumented full-scale test."]

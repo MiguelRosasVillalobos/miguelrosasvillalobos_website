@@ -1,0 +1,17 @@
+title: Camión minero y pretil
+question: ¿Cómo cambia la trayectoria del camión al ensanchar la corona del pretil?
+alt: Camión minero genérico que impacta de frente un pretil de roca y desplaza las partículas hacia los costados.
+capability: Acoplo la dinámica del camión con el movimiento de las rocas para comparar la trayectoria del eje delantero y la cantidad de material que requiere cada geometría.
+lead: 'A 30 km/h, el eje delantero cruzó el borde del banco con la corona de 1 m. Con la de 4 m quedó a {edge30:.1f} m del borde en su punto más cercano. Ambos pretiles tenían una altura nominal de 2,55 m.'
+context: Al ensanchar la parte superior del pretil también aumenta su base y cambia la cantidad de roca que encuentra el camión. Quise medir cómo varía la distancia al borde cuando cambia el perfil completo.
+model: Acoplé un modelo multicuerpo de un camión de 500 t cargado con un modelo de elementos discretos de roca seca. Representé seis ruedas, la suspensión y una carga fija en la tolva. El camión entra de frente, sin tracción, frenado ni maniobra del conductor.
+comparison: Simulé cada perfil a 20, 30, 40 y 50 km/h durante seis segundos. Clasifiqué una corrida como contenida si la velocidad bajó de 1 km/h y el eje delantero nunca cruzó el borde. El video muestra solo impactos con contención y resume el caso límite al cierre.
+findings: 'A 20 km/h ambos perfiles cumplieron el criterio. A 30 y 40 km/h solo lo cumplió el de 4 m. A 40 km/h la distancia mínima calculada fue de apenas {edge40:.0f} mm, prácticamente en el borde. A 50 km/h ninguno cumplió el criterio. El perfil ancho utilizó {ratio:.2f} veces la masa de roca por metro del perfil estrecho.'
+decision: Repetiría el caso límite con distintas disposiciones de roca y ángulos de impacto para medir cuánto varía la trayectoria. También compararía el desplazamiento lateral de las rocas y la respuesta de la suspensión.
+limits: Usé una sola disposición de roca por corrida, un banco rígido y partículas sin finos ni compactación. La distancia se refiere al eje delantero. El resultado no certifica la contención del vehículo ni permite definir velocidades seguras o dimensionar un pretil real.
+plots:
+  - [Masa media de roca por metro de pretil, &options [Corona de 1 m, Corona de 4 m]]
+  - [Distancia mínima del eje al borde a 20 km/h, *options]
+seo: Simulación DEM de un camión minero contra un pretil de roca
+summary: Comparo ocho impactos frontales de un camión minero de 500 t contra dos pretiles de roca mediante DEM y dinámica multicuerpo. Analizo la distancia al borde.
+field: ["¿Cómo contrastaría el modelo con un ensayo?", "Compararía las historias de velocidad, la trayectoria del eje delantero y el perfil de roca desplazada con mediciones independientes de un ensayo instrumentado a escala real."]

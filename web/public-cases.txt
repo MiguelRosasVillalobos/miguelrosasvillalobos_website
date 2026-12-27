@@ -5,3 +5,4 @@ transfer-chute-wear
 intake-screen
 thickener-feedwell
 water-screw
+haul-truck-berm

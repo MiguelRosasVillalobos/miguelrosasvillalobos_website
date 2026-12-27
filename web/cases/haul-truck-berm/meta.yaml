@@ -1,0 +1,11 @@
+order: 8
+feature: 8
+method: DEM
+duration: PT46.48S
+speed: '0.4–0.5'
+date: '2026-12-26'
+upload_date: '2026-12-26'
+cover_size: [864, 598]
+charts:
+  - [mass, ' t/m', 35, 1]
+  - [clearance, ' m', 10, 2]
