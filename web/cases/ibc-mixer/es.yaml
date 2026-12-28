@@ -1,0 +1,23 @@
+title: Mezclador de contenedor IBC
+question: ¿Cuánto mejora la mezcla al añadir un segundo juego de paletas?
+alt: Dos contenedores transparentes muestran cómo el trazador verde asciende desde el fondo.
+capability: Comparo la uniformidad de la mezcla con el par que debe entregar el eje a igual velocidad de giro.
+lead: Al cabo de un minuto, la fracción mal mezclada pasó de unos dos tercios del volumen a una décima parte.
+context: En un líquido viscoso, las paletas pueden mover el fluido del fondo mientras la parte superior apenas recibe trazador.
+model: Simulé unos 950 L de líquido de viscosidad 5 Pa·s mediante volúmenes finitos con malla móvil. El flujo es laminar. El trazador parte del fondo con la circulación ya establecida.
+comparison: Mantuve 120 rpm y añadí un segundo juego de paletas a 58 cm del fondo. Conté como mal mezcladas las zonas de 5 cm cuya concentración difería más del 50 % de la media.
+findings: El par subió de {torque[0]} a {torque[1]} N·m. A los cinco minutos quedaba mal mezclado cerca del 10 % del volumen con un juego y del 2 % con dos.
+decision: Compararía el tiempo para alcanzar la uniformidad requerida con la capacidad de par del accionamiento.
+limits: El transporte del trazador repite la última media vuelta calculada. Una malla más gruesa cambió unos diez puntos porcentuales el resultado con un juego. Ambos líquidos tienen las mismas propiedades.
+seo: Mezcla de líquidos viscosos en un contenedor IBC mediante CFD
+summary: Comparo uno y dos juegos de paletas a 120 rpm en un IBC mediante simulación CFD de la mezcla y del par en el eje.
+field:
+- ¿Cómo comprobaría la mezcla?
+- Mediría la concentración del trazador a distintas alturas y registraría el par durante el mismo ensayo.
+plots:
+- - Volumen mal mezclado a los 60 s (aprox.)
+  - &id001
+    - Un juego
+    - Dos juegos
+- - Par en el eje
+  - *id001

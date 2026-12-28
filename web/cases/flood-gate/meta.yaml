@@ -1,0 +1,15 @@
+order: 15
+feature: 15
+method: SPH
+duration: PT59.28S
+speed: 1–1.4
+date: '2026-12-28'
+upload_date: '2026-12-28T09:53:45-03:00'
+cover_size:
+- 864
+- 578
+charts:
+- - volume
+  - ' m³'
+  - 9
+  - 4

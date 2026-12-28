@@ -1,0 +1,20 @@
+title: Compuerta abatible
+question: ¿Cuánta agua alcanza la rampa mientras se levanta la compuerta?
+alt: Una compuerta gira desde el pavimento frente a la entrada de una rampa subterránea.
+capability: Calculo el volumen que atraviesa una entrada durante el cierre y el empuje del agua sobre la hoja.
+lead: En 26 segundos entraron unos 8,4 m³ por la rampa abierta. Con la compuerta, el volumen calculado quedó por debajo de 0,01 m³.
+context: La altura final de una barrera solo describe una parte del problema. También importa cuánto tarda en levantarse frente al avance del agua.
+model: Representé el flujo mediante SPH con partículas de 4 cm. Supuse un caudal de 8 m³/s y una densidad de 1300 kg/m³. Impuse un giro de 65° en ocho segundos sobre una hoja de 5 m de ancho.
+comparison: Comparé la misma crecida con la rampa abierta y con la compuerta que comienza a levantarse al llegar el agua. El gráfico muestra las salidas numéricas sin redondearlas a metros cúbicos enteros.
+findings: Al final del intervalo, con unos 38 cm de agua en el exterior, el empuje calculado fue de 5,1 kN. Coincide aproximadamente con la estimación hidrostática para esa altura.
+decision: Exploraría distintos retrasos de activación para identificar cuándo empieza a aumentar el volumen que alcanza la rampa.
+limits: Esta prueba de concepto excluye fugas por sellos, impactos y lluvia. El movimiento está impuesto. El volumen residual depende de la resolución y no permite certificar la estanqueidad.
+seo: Simulación SPH del cierre de una compuerta contra inundaciones
+summary: Estudio el ingreso de agua por una rampa durante el cierre de una compuerta abatible y comparo el empuje calculado con una estimación hidrostática.
+field:
+- ¿Cómo contrastaría el cálculo?
+- En un ensayo controlado registraría el ángulo de la hoja, el nivel exterior y el volumen recogido detrás de la barrera en función del tiempo.
+plots:
+- - Volumen acumulado a los 26 s
+  - - Sin compuerta
+    - Con compuerta

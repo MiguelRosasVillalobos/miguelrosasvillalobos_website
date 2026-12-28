@@ -7,7 +7,7 @@ cfd:
   inputs: Un croquis con diámetros y cotas, el fluido y su temperatura, el rango de caudales y las condiciones a la salida. Si hay mediciones de presión, indica dónde y a qué caudal se tomaron.
   delivery: Una tabla por variante con los caudales de cada ramal y la caída de presión entre puntos acordados. Los cortes de velocidad permiten ubicar separaciones del flujo y orientar el siguiente cambio.
   check: Reviso el balance de masa y la sensibilidad al refinamiento de la malla en las zonas críticas. Si la resistencia de una rejilla es incierta, comparo un rango de pérdidas y señalo cuándo cambia la elección del diseño.
-  related: [slurry-pump, suction-pipe, intake-screen, thickener-feedwell, aquaculture, renewal, methods]
+  related: [ibc-mixer, slurry-pump, suction-pipe, intake-screen, thickener-feedwell, aquaculture, renewal, methods]
 dem:
   path: servicios/simulacion-dem
   title: Simulación DEM para transporte de mineral
@@ -27,7 +27,7 @@ sph:
   inputs: Dimensiones internas, nivel inicial y propiedades del líquido. Para oleaje necesito la historia de aceleración y su dirección. Para un tornillo necesito el paso, la inclinación y el rango de giro. Para llenado o descarga necesito el caudal o las condiciones hidráulicas en las conexiones.
   delivery: Series de nivel y fuerza en puntos y superficies acordados, junto con una comparación de las variantes. Para tornillos comparo caudal y volumen elevado por vuelta.
   check: Contrasto niveles en sensores vecinos y pruebo distintas separaciones entre partículas cuando una salpicadura domina el máximo. El cálculo se limita a la respuesta del fluido. El diseño estructural y la verificación normativa requieren estudios propios.
-  related: [water-screw, seismic-sloshing, agitated-tank, methods]
+  related: [flood-gate, water-screw, seismic-sloshing, agitated-tank, methods]
 mining:
   path: industrias/mineria
   title: Simulación CFD y DEM para minería en Chile

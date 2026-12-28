@@ -1,0 +1,23 @@
+title: IBC tote mixer
+question: How much does a second set of blades improve mixing?
+alt: A green tracer rises from the bottom of two transparent totes with different blade arrangements.
+capability: I compare mixing uniformity and shaft torque at the same rotational speed.
+lead: After one minute, the poorly mixed fraction fell from about two thirds of the volume to one tenth.
+context: In a viscous liquid, the blades can circulate fluid near the bottom while little tracer reaches the top.
+model: I simulated about 950 L of liquid at 5 Pa·s using finite volumes on a moving mesh. The flow is laminar. The tracer starts at the bottom after circulation develops.
+comparison: I kept the shaft at 120 rpm and added a second blade set 58 cm above the base. I counted 5 cm regions as poorly mixed when concentration differed from the mean by more than 50%.
+findings: Torque rose from {torque[0]} to {torque[1]} N·m. After five minutes about 10% of the volume remained poorly mixed with one set and 2% with two.
+decision: I would compare the time to reach the required uniformity against the torque available from the drive.
+limits: Tracer transport repeats the last simulated half turn. A coarser mesh shifted the single-set estimate by about ten percentage points. Both liquids have identical properties.
+seo: CFD simulation of viscous liquid mixing in an IBC tote
+summary: I compare one and two blade sets in an IBC tote at 120 rpm using CFD to estimate tracer distribution and shaft torque.
+field:
+- How would I check mixing?
+- I would sample tracer concentration at several heights and record shaft torque during the same test.
+plots:
+- - Poorly mixed volume at 60 s (approx.)
+  - &id001
+    - One set
+    - Two sets
+- - Shaft torque
+  - *id001

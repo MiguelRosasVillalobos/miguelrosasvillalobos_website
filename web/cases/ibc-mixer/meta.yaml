@@ -1,0 +1,19 @@
+order: 14
+feature: 14
+method: CFD
+duration: PT50.08S
+speed: 4
+date: '2026-12-28'
+upload_date: '2026-12-28T09:53:45-03:00'
+cover_size:
+- 864
+- 578
+charts:
+- - poor
+  - '%'
+  - 100
+  - 0
+- - torque
+  - ' N·m'
+  - 16
+  - 0

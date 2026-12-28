@@ -1,0 +1,20 @@
+title: Hinged flood gate
+question: How much water reaches the ramp while the gate rises?
+alt: A hinged gate rises from the pavement across the entrance to an underground ramp.
+capability: I calculate the volume entering during closure and the force of water on the gate.
+lead: Over 26 seconds the open ramp admitted about 8.4 m³. With the moving gate, calculated inflow stayed below 0.01 m³.
+context: The final height of a barrier tells only part of the story. The time it takes to rise also matters as water approaches.
+model: I modelled the flow using SPH with 4 cm particle spacing. I assumed a flow rate of 8 m³/s and a density of 1300 kg/m³. I prescribed a 65° rotation over eight seconds for a 5 m wide gate.
+comparison: I compared the same flood with an open ramp and a gate starting to rise as water arrived. The chart shows numerical output before rounding to whole cubic metres.
+findings: At the end of the interval, about 38 cm of water outside exerted a calculated force of 5.1 kN, close to the hydrostatic estimate at that depth.
+decision: I would vary the activation delay to find when the volume reaching the ramp begins to rise.
+limits: This proof of concept excludes seal leakage, impacts and rainfall. Gate motion is prescribed. Residual inflow depends on resolution and cannot establish watertightness.
+seo: SPH simulation of a hinged flood gate during closure
+summary: I model inflow down a ramp as a flood gate rises and compare the calculated water force with a hydrostatic estimate.
+field:
+- How would I check the calculation?
+- In a controlled test I would record gate angle, external water level and volume collected behind the barrier over time.
+plots:
+- - Cumulative inflow at 26 s
+  - - Open ramp
+    - With gate

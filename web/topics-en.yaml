@@ -7,7 +7,7 @@ cfd:
   inputs: A sketch with diameters and elevations, fluid properties and temperature, the flow range and outlet conditions. For pressure readings, include the measurement locations and flow rate at the time of the test.
   delivery: A table of branch flows and pressure losses between agreed locations for each design. Velocity sections show where flow separates and help identify which feature to modify next.
   check: I check mass balance and sensitivity to mesh refinement in critical regions. If the resistance of a screen is uncertain, I test a range of losses and report whether the preferred design changes.
-  related: [slurry-pump, suction-pipe, intake-screen, thickener-feedwell, aquaculture, renewal, methods]
+  related: [ibc-mixer, slurry-pump, suction-pipe, intake-screen, thickener-feedwell, aquaculture, renewal, methods]
 dem:
   path: services/dem-simulation
   title: DEM simulation for bulk material handling
@@ -27,7 +27,7 @@ sph:
   inputs: Internal dimensions, initial level and liquid properties. For sloshing I need the acceleration history and its direction. For a screw pump I need the pitch, inclination and speed range. For filling or drainage I need the flow rate or hydraulic conditions at each connection.
   delivery: Level and force histories at agreed locations and surfaces, with a comparison across designs. For screw pumps I compare flow rate and volume lifted per turn.
   check: I compare adjacent gauges and test particle spacing when a splash dominates the peak. The study covers the fluid response. Structural design and code compliance require separate assessments.
-  related: [water-screw, seismic-sloshing, agitated-tank, methods]
+  related: [flood-gate, water-screw, seismic-sloshing, agitated-tank, methods]
 mining:
   path: industries/mining
   title: CFD and DEM simulation for mining in Chile

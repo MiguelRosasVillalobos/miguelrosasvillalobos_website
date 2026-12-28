@@ -11,3 +11,5 @@ cohesive-concentrate
 slurry-pump
 trommel
 suction-pipe
+ibc-mixer
+flood-gate
