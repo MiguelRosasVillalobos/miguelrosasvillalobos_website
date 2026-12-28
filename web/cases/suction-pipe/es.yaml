@@ -1,0 +1,23 @@
+title: Tubería de succión
+question: ¿Puede la bomba aplastar la tubería si se obstruye la captación?
+alt: Corte de una tubería de HDPE que se ovaliza bajo succión y comparación con una sección reforzada con anillos.
+capability: Acoplo el flujo de agua y la deformación de la pared para estudiar cómo una obstrucción cambia la sección de paso.
+lead: La abertura vertical pasó de 41,6 a 19 cm en unos 2,4 segundos sin refuerzos. Con anillos cada 60 cm, la altura libre mínima fue de {opening[1]} cm.
+context: La presión exterior supera a la interior cuando la bomba aspira agua. Al obstruirse la entrada, la pared se deforma y cambia el espacio disponible para el flujo.
+model: Acoplé volúmenes finitos para el agua y elementos finitos para la pared en cada paso de tiempo. Modelé 6 m de tubería de HDPE con extremos fijos, diámetro exterior de 450 mm, espesor de 13,6 mm y ovalidad inicial del 3 %.
+comparison: Partí de 1000 m³/h y reduje el área abierta de la captación al 5 % en dos segundos. Repetí la obstrucción con anillos del mismo material, manteniendo el espesor de la pared.
+findings: Sin anillos, la sección seguía cerrándose al alcanzar {suction[0]:.2f} bar de succión. Con anillos, el desplazamiento de la pared fue inferior a 2 mm incluso a {suction[1]:.2f} bar. Esos máximos corresponden a instantes distintos.
+decision: Compararía el espaciamiento de los anillos y el espesor de pared según la abertura mínima que requiere la captación.
+limits: Supuse una curva de bomba y una respuesta elástica del HDPE. Omití la altura de aspiración, el aire, la cavitación y el golpe de ariete. El cálculo termina antes del contacto entre paredes y no establece una presión admisible.
+seo: Interacción fluido-estructura en una tubería de succión de HDPE
+summary: Simulo la deformación de una tubería de captación ante una obstrucción y comparo la sección de paso con y sin anillos mediante CFD y elementos finitos.
+field:
+- ¿Cómo contrastaría la deformación?
+- Compararía registros sincronizados de presión y diámetro vertical, con mediciones de ovalidad inicial y temperatura de la pared.
+plots:
+- - Altura libre mínima
+  - &id001
+    - Sin anillos
+    - Con anillos
+- - Succión máxima simulada
+  - *id001

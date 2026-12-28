@@ -7,7 +7,7 @@ cfd:
   inputs: A sketch with diameters and elevations, fluid properties and temperature, the flow range and outlet conditions. For pressure readings, include the measurement locations and flow rate at the time of the test.
   delivery: A table of branch flows and pressure losses between agreed locations for each design. Velocity sections show where flow separates and help identify which feature to modify next.
   check: I check mass balance and sensitivity to mesh refinement in critical regions. If the resistance of a screen is uncertain, I test a range of losses and report whether the preferred design changes.
-  related: [intake-screen, thickener-feedwell, aquaculture, renewal, methods]
+  related: [slurry-pump, suction-pipe, intake-screen, thickener-feedwell, aquaculture, renewal, methods]
 dem:
   path: services/dem-simulation
   title: DEM simulation for bulk material handling
@@ -17,7 +17,7 @@ dem:
   inputs: Equipment geometry, throughput, belt speeds and particle size distribution. Photos of the material, moisture records, liner thickness maps or blockage logs help define the model.
   delivery: Stream trajectories at the receiving belt, a mass balance and relative wear maps by plate. For blockages, we agree on a hang-up criterion and I run several initial arrangements of the load.
   check: I test sensitivity to rock shape and friction. Predicting service hours from a wear index requires calibration against liner measurements and representative operating conditions.
-  related: [transfer-chute-wear, ore-pass-hang-ups, haul-truck-berm, grab-bucket, cohesive-concentrate, mining, methods]
+  related: [trommel, transfer-chute-wear, ore-pass-hang-ups, haul-truck-berm, grab-bucket, cohesive-concentrate, mining, methods]
 sph:
   path: services/sph-simulation
   title: SPH simulation of tanks and water screws
@@ -37,7 +37,7 @@ mining:
   inputs: For a thickener, I need the flow range, slurry concentration and available settling tests. For a chute or ore pass, I need the particle size distribution and a sketch of the discharge. A short description without sensitive data is enough for a quote.
   delivery: For thickeners, I compare solids flux below the feedwell and concentration near the overflow. For chutes, I identify areas of high relative liner wear. For berms, I compare truck and rock motion during impact. For concentrates, I evaluate discharge screw torque and loads on clamshell grabs. For ore passes, I estimate the frequency of blockages and its uncertainty.
   check: I developed these examples as conceptual demonstrations. The truck impact model cannot establish safe speeds. The thickener model covers 30 minutes without rakes. I would check settling behaviour and sample solids in the overflow launder before extrapolating. The dry ore models need additional calibration for wet or cohesive material.
-  related: [thickener-feedwell, haul-truck-berm, grab-bucket, cohesive-concentrate, transfer-chute-wear, ore-pass-hang-ups, cfd, dem]
+  related: [slurry-pump, trommel, thickener-feedwell, haul-truck-berm, grab-bucket, cohesive-concentrate, transfer-chute-wear, ore-pass-hang-ups, cfd, dem]
 aquaculture:
   path: industries/aquaculture
   title: CFD for aquaculture and live fish transport
@@ -47,7 +47,7 @@ aquaculture:
   inputs: Tank dimensions, fill level, connection positions and angles, line flows and temperature. For tracer tests, include the measured curves, sensor locations and injection duration.
   delivery: Velocity maps and local water exchange curves for each layout. I identify useful sensor locations for a physical test and which design change to try first.
   check: My professional experience includes CFD for live fish transport. Hydraulics alone cannot predict dissolved oxygen or fish welfare. Estimating concentrations requires oxygen supply, consumption and measurements from the system.
-  related: [renewal, cfd, methods]
+  related: [suction-pipe, renewal, cfd, methods]
 methods:
   path: notes/cfd-dem-sph
   title: When should you use CFD, DEM or SPH?

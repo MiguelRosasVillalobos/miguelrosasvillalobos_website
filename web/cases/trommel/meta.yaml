@@ -1,0 +1,23 @@
+order: 12
+feature: 12
+method: DEM
+duration: PT51.08S
+speed: 0.4
+date: '2026-12-27'
+upload_date: '2026-12-27T23:11:17-03:00'
+cover_size:
+- 864
+- 578
+charts:
+- - fines
+  - '%'
+  - 6
+  - 1
+- - load
+  - ' kg'
+  - 700
+  - 0
+- - power
+  - ' kW'
+  - 4
+  - 1

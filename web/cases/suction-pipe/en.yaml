@@ -1,0 +1,23 @@
+title: Suction pipe collapse
+question: Can a pump crush its own suction pipe when the intake clogs?
+alt: Cutaway of an HDPE suction pipe flattening under external pressure alongside a ring-stiffened section.
+capability: I couple water flow and wall deformation to study how a blockage changes the opening available for flow.
+lead: Without rings, the opening narrowed from 41.6 to 19 cm in about 2.4 seconds. With rings every 60 cm, minimum clear height was {opening[1]} cm.
+context: Pressure outside a suction pipe exceeds the pressure inside. When the intake clogs, the wall moves inward and changes the flow passage.
+model: I coupled finite volumes for water with finite elements for the wall at each time step. I modelled a 6 m HDPE pipe with fixed ends, a 450 mm outside diameter, a 13.6 mm wall and 3% initial ovality.
+comparison: Starting at 1000 m³/h, I reduced the open intake area to 5% in two seconds. I repeated the blockage with rings of the same material and kept the wall thickness constant.
+findings: The bare pipe was still closing at {suction[0]:.2f} bar of suction. With rings, wall displacement stayed below 2 mm even at {suction[1]:.2f} bar. The peaks occurred at different times.
+decision: I would compare ring spacing and wall thickness against the minimum opening the intake needs.
+limits: I assumed a pump curve and elastic HDPE behaviour. The model omits static lift, air, cavitation and water hammer. The calculation stops before wall contact and does not establish a pressure rating.
+seo: Fluid–structure interaction in an HDPE suction pipe
+summary: I couple CFD and finite elements to compare the opening of a suction pipe with and without stiffening rings during an intake blockage.
+field:
+- How would I check the deformation?
+- I would compare synchronised pressure and vertical diameter measurements, recording initial ovality and wall temperature.
+plots:
+- - Minimum clear height
+  - &id001
+    - Without rings
+    - With rings
+- - Peak simulated suction
+  - *id001

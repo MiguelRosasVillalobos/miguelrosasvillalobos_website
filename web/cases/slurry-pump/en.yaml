@@ -1,0 +1,23 @@
+title: Slurry pump
+question: How much more shaft power does the same pump need when thickened tailings replace water?
+alt: Cutaway of a centrifugal pump with water and slurry paths between five rotating vanes.
+capability: I calculate impeller torque to compare the power each fluid requires at the same flow rate.
+lead: At 800 m³/h and 600 rpm, shaft power rose from {power[0]} kW with water to {power[1]} kW with thickened tailings.
+context: A pump curve measured with water leaves a question for motor selection. How much does torque change when the fluid is denser and needs a minimum stress to start flowing?
+model: I solved the three-dimensional flow using 2.7 million finite volumes. A sliding mesh lets the impeller turn one degree per step. I represented the tailings as a Bingham fluid with 65% solids by mass and an assumed yield stress of 80 Pa.
+comparison: I held geometry, flow rate and speed constant over five revolutions for each fluid. The paths in the video illustrate the final computed velocity field.
+findings: The slurry was 1.7 times denser than water. Frictional torque on the impeller increased by a factor of 5.5 and estimated efficiency dropped from {efficiency[0]}% to {efficiency[1]}%.
+decision: Before selecting a motor, I would check power demand across the expected solids concentrations, particularly as yield stress rises.
+limits: Pump head was still changing at the end of the run, so efficiency is approximate. The model treats the slurry as a continuum. Mesh sensitivity remains untested.
+seo: CFD simulation of a centrifugal pump for thickened tailings
+summary: I compare shaft power and efficiency for a centrifugal pump moving water and thickened tailings at the same flow rate and rotational speed.
+field:
+- How would I check the power estimate?
+- I would measure torque and shaft speed at a fixed flow rate and test slurry samples for density and shear stress as a function of shear rate.
+plots:
+- - Shaft power
+  - &id001
+    - Water
+    - Thickened tailings
+- - Approximate efficiency
+  - *id001

@@ -1,0 +1,19 @@
+order: 11
+feature: 11
+method: CFD
+duration: PT64.80S
+speed: 1/72
+date: '2026-12-27'
+upload_date: '2026-12-27T23:11:17-03:00'
+cover_size:
+- 864
+- 578
+charts:
+- - power
+  - ' kW'
+  - 160
+  - 0
+- - efficiency
+  - '%'
+  - 100
+  - 0

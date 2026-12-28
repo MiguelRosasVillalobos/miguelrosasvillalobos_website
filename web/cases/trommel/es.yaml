@@ -1,0 +1,25 @@
+title: Clasificación en un trómel
+question: ¿Qué se pierde al inclinar más el tambor para reducir la carga?
+alt: Rocas que atraviesan las aberturas del tambor giratorio o salen por el extremo hacia la correa de gruesos.
+capability: Cuantifico cuántos finos se van con los gruesos y cuánta roca permanece en el tambor al variar la inclinación.
+lead: Al pasar de 4° a 8°, la masa dentro del tambor bajó de {load[0]} a {load[1]} kg. La proporción de finos en la descarga de gruesos subió de {fines[0]} % a {fines[1]} %.
+context: Una roca de 42 mm cabe por una abertura de 50 mm. Para atravesarla debe encontrar el hueco con la orientación adecuada antes de salir del tambor.
+model: Simulé por elementos discretos unas 213 000 rocas por inclinación. Cada roca combina cuatro esferas. El modelo reproduce las aberturas cuadradas de la criba y el contacto de las rocas con sus bordes.
+comparison: Alimenté el tambor con 220 t/h a 14 rpm. Comparé los últimos 45 segundos de cada corrida de 90 segundos, una vez estabilizada la carga.
+findings: La recuperación de los fragmentos de 42 mm cayó del 98 % al 79 %. A 8°, el tambor requirió menos potencia para mover la roca, pero unas 6 t/h de finos salieron con los gruesos.
+decision: Si el límite lo fija la pureza de los gruesos, probaría inclinaciones intermedias y mediría cuánto se reduce la carga sin superar el contenido de finos aceptable.
+limits: Simulé una corrida por ángulo con fricción supuesta. La potencia solo incluye el trabajo sobre la roca. Faltan las pérdidas en rodamientos y transmisión.
+seo: Simulación DEM de clasificación de roca en un trómel
+summary: Comparo dos inclinaciones de un trómel a 220 t/h y evalúo la pérdida de finos, la carga del tambor y la potencia para mover la roca.
+field:
+- ¿Cómo comprobaría la separación?
+- Tomaría muestras simultáneas de alimentación y de ambas descargas. Las pesaría por fracción de tamaño y cerraría el balance de masa antes de comparar recuperaciones.
+plots:
+- - Finos en la descarga de gruesos
+  - &id001
+    - 4°
+    - 8°
+- - Masa de roca en el tambor
+  - *id001
+- - Potencia para mover la roca
+  - *id001

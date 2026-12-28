@@ -1,0 +1,19 @@
+order: 13
+feature: 13
+method: CFD
+duration: PT55.08S
+speed: 0.34–0.50
+date: '2026-12-27'
+upload_date: '2026-12-27T23:11:17-03:00'
+cover_size:
+- 864
+- 578
+charts:
+- - opening
+  - ' cm'
+  - 45
+  - 1
+- - suction
+  - ' bar'
+  - 1
+  - 2

@@ -1,0 +1,23 @@
+title: Bomba de relaves
+question: ¿Cuánta potencia adicional necesita la misma bomba al pasar de agua a relave espesado?
+alt: Corte de una bomba centrífuga con trayectorias de agua y relave entre los cinco álabes del impulsor.
+capability: Calculo el par sobre el impulsor para comparar la potencia que exige cada fluido a igual caudal.
+lead: A 800 m³/h y 600 rpm, la potencia en el eje pasó de {power[0]} kW con agua a {power[1]} kW con relave espesado.
+context: Una curva medida con agua deja abierta una pregunta al seleccionar el motor. ¿Cuánto cambia el par cuando la pulpa es más densa y requiere un esfuerzo mínimo para empezar a fluir?
+model: Resolví el flujo tridimensional por volúmenes finitos en 2,7 millones de celdas. Una malla deslizante permite que el impulsor gire un grado por paso. Representé el relave con un fluido de Bingham con 65 % de sólidos en masa y un esfuerzo de fluencia supuesto de 80 Pa.
+comparison: Mantuve la geometría, el caudal y las revoluciones por minuto durante cinco vueltas con cada fluido. Las trayectorias del video ilustran el último campo de velocidad calculado.
+findings: El relave era 1,7 veces más denso que el agua. El par por fricción sobre el impulsor se multiplicó por 5,5 y el rendimiento estimado bajó de {efficiency[0]} % a {efficiency[1]} %.
+decision: Antes de seleccionar un motor evaluaría la potencia en el rango de concentraciones previsto, especialmente cuando aumenta el esfuerzo de fluencia.
+limits: La altura de impulsión aún variaba al terminar el cálculo. El rendimiento es aproximado. El modelo trata la pulpa como un continuo y falta comprobar la sensibilidad a la malla.
+seo: Simulación CFD de una bomba centrífuga para relaves espesados
+summary: Comparo potencia en el eje y rendimiento de una bomba centrífuga con agua y relave espesado a igual caudal y velocidad de giro.
+field:
+- ¿Cómo contrastaría la potencia calculada?
+- Mediría el par y la velocidad del eje a caudal fijo. Con muestras de la pulpa determinaría la densidad y la curva de esfuerzo frente a la tasa de corte.
+plots:
+- - Potencia en el eje
+  - &id001
+    - Agua
+    - Relave espesado
+- - Rendimiento aproximado
+  - *id001

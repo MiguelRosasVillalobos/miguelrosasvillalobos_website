@@ -8,3 +8,6 @@ water-screw
 haul-truck-berm
 grab-bucket
 cohesive-concentrate
+slurry-pump
+trommel
+suction-pipe

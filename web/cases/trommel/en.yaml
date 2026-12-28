@@ -1,0 +1,25 @@
+title: Trommel screening
+question: What does a steeper drum cost in separation quality as it reduces the load?
+alt: Rock passing through a rotating screen or leaving the end of the drum onto the coarse conveyor.
+capability: I track fines leaving with the coarse product and measure how much rock stays in the drum at each angle.
+lead: Increasing the slope from 4° to 8° reduced the load from {load[0]} to {load[1]} kg. The share of fines in the coarse product rose from {fines[0]}% to {fines[1]}%.
+context: A 42 mm rock fits through a 50 mm opening. It still has to reach an opening at the right orientation before it leaves the drum.
+model: I simulated about 213,000 rocks per slope using discrete elements. Each rock combines four spheres. The model resolves the square openings and contacts with their edges.
+comparison: I fed the drum at 220 t/h and kept it turning at 14 rpm. I compared the last 45 seconds of each 90-second run after the load settled.
+findings: Recovery of 42 mm fragments fell from 98% to 79%. At 8° the drum needed less power to move the rock, but about 6 t/h of fines left with the coarse product.
+decision: If coarse product purity sets the limit, I would test intermediate slopes to find how far the load can fall while keeping fines within specification.
+limits: I ran one simulation per angle with assumed friction. Power covers the work on the rock alone and excludes bearing and drivetrain losses.
+seo: DEM simulation of rock separation in a trommel screen
+summary: I compare two drum slopes at 220 t/h and measure misplaced fines, drum load and power needed to move the rock.
+field:
+- How would I check separation?
+- I would sample the feed and both products at the same time, weigh each size fraction and close the mass balance before comparing recoveries.
+plots:
+- - Fines in the coarse product
+  - &id001
+    - 4°
+    - 8°
+- - Rock mass in the drum
+  - *id001
+- - Power to move the rock
+  - *id001

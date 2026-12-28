@@ -7,7 +7,7 @@ cfd:
   inputs: Un croquis con diámetros y cotas, el fluido y su temperatura, el rango de caudales y las condiciones a la salida. Si hay mediciones de presión, indica dónde y a qué caudal se tomaron.
   delivery: Una tabla por variante con los caudales de cada ramal y la caída de presión entre puntos acordados. Los cortes de velocidad permiten ubicar separaciones del flujo y orientar el siguiente cambio.
   check: Reviso el balance de masa y la sensibilidad al refinamiento de la malla en las zonas críticas. Si la resistencia de una rejilla es incierta, comparo un rango de pérdidas y señalo cuándo cambia la elección del diseño.
-  related: [intake-screen, thickener-feedwell, aquaculture, renewal, methods]
+  related: [slurry-pump, suction-pipe, intake-screen, thickener-feedwell, aquaculture, renewal, methods]
 dem:
   path: servicios/simulacion-dem
   title: Simulación DEM para transporte de mineral
@@ -17,7 +17,7 @@ dem:
   inputs: Geometría del equipo, tonelaje por hora, velocidad de las correas y distribución de tamaños. Son útiles fotos del material, antecedentes de humedad y mapas de espesor o registros de atascos.
   delivery: Trayectorias sobre la correa receptora, balance de masa y mapas relativos de desgaste por placa. Si el objetivo es estudiar bloqueos, acordamos un criterio de atasco y comparo varias disposiciones iniciales de la carga.
   check: Evalúo la sensibilidad a la forma y fricción de las rocas. Convertir el índice de desgaste en horas de servicio requiere calibrar el modelo con mediciones del revestimiento y condiciones de operación representativas.
-  related: [transfer-chute-wear, ore-pass-hang-ups, haul-truck-berm, grab-bucket, cohesive-concentrate, mining, methods]
+  related: [trommel, transfer-chute-wear, ore-pass-hang-ups, haul-truck-berm, grab-bucket, cohesive-concentrate, mining, methods]
 sph:
   path: servicios/simulacion-sph
   title: Simulación SPH de estanques y tornillos elevadores
@@ -37,7 +37,7 @@ mining:
   inputs: Para un espesador, necesito el rango de caudales, la concentración de la pulpa y los ensayos de sedimentación disponibles. Para un chute o un pique, la granulometría y un croquis de la descarga. Para cotizar basta una descripción sin datos sensibles.
   delivery: En un espesador comparo la distribución del flujo de sólidos bajo el pozo y la concentración cerca del rebose. En un chute localizo el desgaste relativo de los revestimientos. En pretiles comparo el movimiento del camión y de la roca durante el impacto. En concentrados comparo el torque del tornillo de descarga y las cargas sobre las valvas de una cuchara. En un pique estimo la frecuencia de atascos y su incertidumbre.
   check: Los casos son demostraciones propias con equipos conceptuales. El impacto del camión contra el pretil es conceptual y no permite definir velocidades seguras. El espesador simula 30 minutos sin rastras. Para extrapolar los resultados comprobaría la sedimentación y mediría sólidos en la canaleta. Los modelos de mineral seco requieren calibración adicional para material húmedo o cohesivo.
-  related: [thickener-feedwell, haul-truck-berm, grab-bucket, cohesive-concentrate, transfer-chute-wear, ore-pass-hang-ups, cfd, dem]
+  related: [slurry-pump, trommel, thickener-feedwell, haul-truck-berm, grab-bucket, cohesive-concentrate, transfer-chute-wear, ore-pass-hang-ups, cfd, dem]
 aquaculture:
   path: industrias/acuicultura
   title: Simulación CFD para acuicultura
@@ -47,7 +47,7 @@ aquaculture:
   inputs: Dimensiones, nivel de llenado, posición y orientación de las conexiones, caudal por línea y temperatura. Si existe un ensayo de trazador, son útiles las curvas medidas, las posiciones de los sensores y la duración de la inyección.
   delivery: Mapas de velocidad y curvas de renovación por zona para cada configuración. Identifico dónde medir en un ensayo físico y qué variación de diseño conviene contrastar primero.
   check: Mi experiencia profesional incluye CFD para transporte de peces vivos. El análisis hidráulico por sí solo no predice oxígeno disuelto ni bienestar animal. Para estimar concentraciones habría que incorporar fuentes, consumo y mediciones del sistema.
-  related: [renewal, cfd, methods]
+  related: [suction-pipe, renewal, cfd, methods]
 methods:
   path: notas/cfd-dem-sph
   title: ¿Cuándo usar CFD, DEM o SPH?
