@@ -1,0 +1,25 @@
+title: Lithium adsorption column
+question: How much bed capacity remains when lithium breaks through?
+alt: Two columns show the lithium adsorption front advancing through the bed.
+capability: I compare how outlet layout affects adsorbent utilisation and pressure drop.
+lead: Four collection rings increased bed utilisation from 60% to 82% at the same flow rate.
+context: A central outlet concentrates flow near the axis, leaving unused capacity near the wall.
+model: I solved flow and lithium uptake in a 2.5 m bed using finite volumes. The video revolves the axisymmetric solution around the column axis.
+comparison: I compared two collectors at 71 m³/h until outlet concentration reached 5% of inlet concentration.
+findings: Loading lasted 44 minutes with rings versus 32 with a central outlet. Pressure drop fell from 1.8 to 0.9 bar.
+decision: I would weigh the longer loading period against the complexity of a distributed collector.
+limits: Bed properties are assumed. The calculation excludes cracks, clogging and washing.
+seo: CFD simulation of a direct lithium extraction column
+summary: I compare two brine collectors to estimate bed utilisation, loading time and pressure drop in direct lithium extraction.
+field:
+- How would I check lithium uptake?
+- I would measure outlet concentration throughout the cycle and differential pressure at constant flow.
+plots:
+- - Bed utilisation
+  - &id001
+    - Central outlet
+    - Four rings
+- - Loading time
+  - *id001
+- - Pressure drop
+  - *id001

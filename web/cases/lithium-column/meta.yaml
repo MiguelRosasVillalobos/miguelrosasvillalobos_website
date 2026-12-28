@@ -1,0 +1,23 @@
+order: 17
+feature: 17
+method: CFD
+duration: PT55.28S
+speed: 135
+date: '2026-12-28'
+upload_date: '2026-12-28T14:45:48-03:00'
+cover_size:
+- 864
+- 578
+charts:
+- - bed
+  - '%'
+  - 100
+  - 0
+- - time
+  - ' min'
+  - 50
+  - 0
+- - pressure
+  - ' bar'
+  - 2
+  - 1

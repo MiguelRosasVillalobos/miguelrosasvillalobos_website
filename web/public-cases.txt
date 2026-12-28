@@ -13,3 +13,8 @@ trommel
 suction-pipe
 ibc-mixer
 flood-gate
+ore-stockpile
+lithium-column
+bucket
+orange-peel
+disc-conveyor

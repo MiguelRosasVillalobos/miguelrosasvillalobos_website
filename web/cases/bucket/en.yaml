@@ -1,0 +1,25 @@
+title: Mining bucket
+question: Does a V-shaped lip reduce digging resistance?
+alt: A five-tooth bucket digs into fragmented rock.
+capability: I distinguish the effect of bucket geometry from variation between rock piles.
+lead: The V-shaped lip reduced peak pull by 100 kN in the first pile and increased it by 20 kN in the second.
+context: Rock arrangement changes the contacts that oppose tooth penetration.
+model: I modelled about 61,500 rocks as rigid groups of spheres. The 14 m³ bucket can rise when resistance becomes excessive.
+comparison: I tested both lips on two piles with the same angular sequence. Peak pull is the highest half-second average of horizontal force.
+findings: All four digs lifted between 19.5 and 20.1 t. The difference in pull reversed between piles.
+decision: I would repeat the digs with more rock arrangements before choosing a lip.
+limits: Two piles cannot establish a systematic advantage. I excluded breakage, wear, moisture and clay.
+seo: DEM simulation of straight and V-shaped mining bucket lips
+summary: I compare peak pull and excavator bucket payload across two arrangements of fragmented rock.
+field:
+- How would I check pull?
+- I would synchronise bucket position with hydraulic pressures and payload measurements for each pass.
+plots:
+- - Peak pull
+  - &id001
+    - 1 · Straight
+    - 1 · V-shaped
+    - 2 · Straight
+    - 2 · V-shaped
+- - Payload per pass
+  - *id001

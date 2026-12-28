@@ -1,0 +1,19 @@
+order: 16
+feature: 16
+method: DEM
+duration: PT64.88S
+speed: 1–6
+date: '2026-12-28'
+upload_date: '2026-12-28T14:45:48-03:00'
+cover_size:
+- 864
+- 578
+charts:
+- - coarse
+  - '%'
+  - 50
+  - 0
+- - mass
+  - ' t'
+  - 75
+  - 0

@@ -1,0 +1,23 @@
+title: Tubular disc conveyor
+question: What changes when a conveyor starts full of pellets?
+alt: Cable-mounted discs move pellets through an inclined tube.
+capability: I separate starting and running pull at two fill levels.
+lead: Doubling the material increased starting pull from 163 to 394 N over a 3 m section.
+context: Resistance changes with fill level and contacts between pellets, discs and the tube wall.
+model: I simulated up to 200,000 pellets in a 150 mm bore tube inclined at 60°. The cable reached 0.5 m/s in half a second.
+comparison: I summed pellet forces on the discs and friction against the cable in the central section.
+findings: With a full tube, peak starting pull exceeded the running pull of 351 N by 12%.
+decision: I would compare different acceleration ramps and fill levels after a stop.
+limits: Forces cover material in the measured section only. The model excludes mechanism weight and drag, bends and the return assembly.
+seo: DEM simulation of a tubular disc conveyor carrying pellets
+summary: I compare starting and running cable pull in an inclined pellet conveyor at two fill levels.
+field:
+- How would I isolate pellet resistance?
+- I would compare cable tension with the tube empty and loaded under identical acceleration.
+plots:
+- - Starting pull
+  - &id001
+    - Half full
+    - Full
+- - Running pull
+  - *id001

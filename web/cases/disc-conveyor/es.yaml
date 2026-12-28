@@ -1,0 +1,23 @@
+title: Transportador de discos
+question: ¿Qué cambia al arrancar con el tubo lleno de pellets?
+alt: Discos unidos por un cable desplazan pellets en un tubo inclinado.
+capability: Separo el esfuerzo de arranque del tiro en marcha para dos niveles de llenado.
+lead: Al duplicar el material, el tiro de arranque en 3 m de tubo pasó de 163 a 394 N.
+context: La carga que resiste el movimiento cambia con el llenado y el contacto entre pellets, discos y pared.
+model: Simulé hasta 200 000 pellets en un tubo de 150 mm de diámetro interior inclinado 60°. El cable aceleró hasta 0,5 m/s en medio segundo.
+comparison: Sumé el empuje sobre los discos y el roce de los pellets con el cable en el tramo central.
+findings: Con el tubo lleno, el máximo al arrancar superó en un 12 % el tiro en marcha de 351 N.
+decision: Compararía distintas rampas de arranque y niveles de llenado tras una parada.
+limits: Las fuerzas corresponden al material en el tramo estudiado. Faltan el peso y roce del mecanismo, las curvas y el retorno.
+seo: Simulación DEM de un transportador tubular de discos
+summary: Comparo el tiro de arranque y en marcha al transportar pellets en un tubo inclinado con dos niveles de llenado.
+field:
+- ¿Cómo aislaría el aporte de los pellets?
+- Compararía la tensión con el tubo vacío y cargado usando la misma aceleración.
+plots:
+- - Tiro al arrancar
+  - &id001
+    - Medio lleno
+    - Lleno
+- - Tiro en marcha
+  - *id001

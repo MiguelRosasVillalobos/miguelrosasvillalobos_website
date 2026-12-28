@@ -1,0 +1,23 @@
+title: Ore stockpile
+question: How does opening the side feeders change the particle size distribution?
+alt: A conveyor builds a stockpile above three outlets.
+capability: I estimate how segregation during stacking affects crusher feed.
+lead: For the same 69 t withdrawn, the coarse fraction rose from 30% to 38% when all three feeders opened.
+context: Large rocks roll to the toe of the pile. They accounted for 89% of local mass there and 30% in the centre.
+model: I simulated 85,000 rocks from 10 to 35 cm in a 1.2 m thick slice. The two largest sizes made up 40% of initial mass.
+comparison: I compared centre draw with simultaneous discharge through three 1.4 m slots.
+findings: The mean hides a change over time. The coarse fraction at the outer feeders fell from 55% to 31%.
+decision: I would test feeder sequences that offset this variation upstream of the crusher.
+limits: A second pile reproduced the averages. The narrow slice and accelerated discharge limit extrapolation to a full cone.
+seo: DEM simulation of ore stockpile segregation
+summary: I compare coarse rock fractions in crusher feed when one or three feeders draw from a simulated stockpile.
+field:
+- How would I check segregation?
+- I would sieve samples from each feeder at equal intervals of withdrawn mass.
+plots:
+- - Coarse fraction in discharge
+  - &id001
+    - Centre only
+    - All three
+- - Mass withdrawn
+  - *id001

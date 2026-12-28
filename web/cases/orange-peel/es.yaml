@@ -1,0 +1,23 @@
+title: Garra para chatarra
+question: ¿Una carga similar exige siempre el mismo tiro de cierre?
+alt: Seis gajos penetran la chatarra y levantan piezas entrelazadas.
+capability: Calculo el tiro necesario para mantener cerrada la garra después del izaje.
+lead: En cuatro descensos la carga varió apenas 0,2 t, pero el tiro de sostenimiento pasó de 34 a 72 kN entre los extremos.
+context: La forma en que las piezas se traban modifica el esfuerzo sobre cada gajo.
+model: Modelé 29 920 piezas rígidas de ocho formas y una garra de seis gajos cuyo cierre responde a los contactos.
+comparison: Cada gráfico muestra los extremos de una magnitud en cuatro ensayos. Los mínimos de carga y tiro pueden corresponder a ensayos distintos.
+findings: La garra retuvo entre 3,6 y 3,8 t. El tiro para equilibrar la garra suspendida y quieta varió por un factor superior a dos.
+decision: Evaluaría varias configuraciones de chatarra al estudiar el sistema de cierre.
+limits: Las piezas rígidas pueden trabarse más que las reales. Excluí flexión, balanceo y desgaste.
+seo: Simulación DEM de una garra de seis gajos para chatarra
+summary: Estudio la carga retenida y el tiro de cierre de una garra para chatarra en cuatro ciclos simulados.
+field:
+- ¿Cómo contrastaría el esfuerzo?
+- Registraría simultáneamente el tiro de los cables y la carga suspendida en reposo.
+plots:
+- - Carga retenida
+  - &id001
+    - Mínimo
+    - Máximo
+- - Tiro de sostenimiento
+  - *id001

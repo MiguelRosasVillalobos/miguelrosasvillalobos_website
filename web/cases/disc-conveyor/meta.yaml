@@ -1,0 +1,19 @@
+order: 20
+feature: 20
+method: DEM
+duration: PT52.28S
+speed: 0.4
+date: '2026-12-28'
+upload_date: '2026-12-28T14:45:48-03:00'
+cover_size:
+- 864
+- 578
+charts:
+- - peak
+  - ' N'
+  - 400
+  - 0
+- - steady
+  - ' N'
+  - 400
+  - 0

@@ -1,0 +1,23 @@
+title: Acopio de mineral
+question: ¿Cómo cambia la granulometría al abrir los alimentadores laterales?
+alt: Una correa forma una pila sobre tres puntos de extracción.
+capability: Estimo cómo la segregación durante el apilamiento afecta la alimentación al chancado.
+lead: Para las mismas 69 t extraídas, la fracción de gruesos pasó del 30 % al 38 % al abrir los tres alimentadores.
+context: Las rocas grandes ruedan hacia el pie de la pila. Allí representaron el 89 % de la masa local, frente al 30 % en el centro.
+model: Simulé 85 000 rocas de 10 a 35 cm en una sección de 1,2 m de espesor. Los dos tamaños mayores forman el 40 % de la masa inicial.
+comparison: Comparé la extracción central con la descarga simultánea por tres ranuras de 1,4 m.
+findings: La media oculta un cambio durante la descarga. En los laterales la proporción de gruesos bajó del 55 % al 31 %.
+decision: Ensayaría secuencias de apertura que compensen esa variación antes de alimentar el chancador.
+limits: Una segunda pila reprodujo los promedios. La sección simulada y la descarga acelerada limitan la extrapolación al cono completo.
+seo: Simulación DEM de segregación en un acopio de mineral
+summary: Comparo la fracción de gruesos en la descarga de un acopio con uno y tres alimentadores mediante elementos discretos.
+field:
+- ¿Cómo verificaría la segregación?
+- Tamizaría muestras de cada alimentador a intervalos iguales de masa extraída.
+plots:
+- - Gruesos en la descarga
+  - &id001
+    - Solo central
+    - Los tres
+- - Masa extraída
+  - *id001

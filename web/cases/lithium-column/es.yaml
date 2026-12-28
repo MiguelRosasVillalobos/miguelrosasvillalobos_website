@@ -1,0 +1,25 @@
+title: Columna de litio
+question: ¿Cuánto lecho queda sin utilizar cuando el litio empieza a salir?
+alt: Dos columnas muestran el avance del frente de captura de litio en el lecho.
+capability: Comparo cómo la distribución de las salidas afecta el aprovechamiento del adsorbente y la caída de presión.
+lead: Con cuatro anillos colectores, la utilización del lecho subió del 60 % al 82 % a igual caudal.
+context: Una salida central concentra el flujo cerca del eje y deja capacidad disponible junto a la pared.
+model: Resolví por volúmenes finitos el flujo y la captura de litio en un lecho de 2,5 m de altura. El video muestra una revolución del modelo axisimétrico.
+comparison: Comparé dos colectores a 71 m³/h hasta que la concentración de salida alcanzó el 5 % de la entrada.
+findings: La carga duró 44 minutos con anillos frente a 32 con salida central. La caída de presión bajó de 1,8 a 0,9 bar.
+decision: Evaluaría si el tiempo adicional de carga compensa la complejidad del colector distribuido.
+limits: Las propiedades del lecho son supuestas. El cálculo excluye grietas, taponamiento y lavado.
+seo: Simulación CFD de una columna de extracción directa de litio
+summary: Comparo dos colectores de salmuera para estimar el uso del lecho, el tiempo de carga y la caída de presión en extracción directa de litio.
+field:
+- ¿Cómo validaría la captura?
+- Mediría la concentración de salida durante el ciclo y la presión diferencial a caudal constante.
+plots:
+- - Uso del lecho
+  - &id001
+    - Salida central
+    - Cuatro anillos
+- - Tiempo de carga
+  - *id001
+- - Caída de presión
+  - *id001

@@ -1,0 +1,23 @@
+title: Orange peel grab
+question: Does a similar payload always require the same closing pull?
+alt: Six tines penetrate scrap and lift interlocking pieces.
+capability: I calculate the pull required to keep the grab closed after lifting.
+lead: Across four drops, payload varied by just 0.2 t while holding pull ranged from 34 to 72 kN.
+context: The way pieces interlock changes the force on each tine.
+model: I modelled 29,920 rigid pieces in eight shapes and a six-tine grab whose closure responds to contacts.
+comparison: Each chart shows the extremes of one quantity across four trials. Minimum load and minimum pull may come from different trials.
+findings: The grab retained 3.6 to 3.8 t. The pull needed to hold it stationary in suspension varied by more than a factor of two.
+decision: I would test several scrap arrangements when evaluating the closing mechanism.
+limits: Rigid pieces may interlock more strongly than real scrap. I excluded bending, swing and wear.
+seo: DEM simulation of a six-tine orange peel scrap grab
+summary: I study retained payload and closing rope pull across four simulated scrap handling cycles.
+field:
+- How would I check the force?
+- I would record rope tension and suspended payload simultaneously at rest.
+plots:
+- - Retained load
+  - &id001
+    - Minimum
+    - Maximum
+- - Holding pull
+  - *id001

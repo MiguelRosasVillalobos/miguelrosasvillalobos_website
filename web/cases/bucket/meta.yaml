@@ -1,0 +1,19 @@
+order: 18
+feature: 18
+method: DEM
+duration: PT54.08S
+speed: 0.7
+date: '2026-12-28'
+upload_date: '2026-12-28T14:45:48-03:00'
+cover_size:
+- 864
+- 578
+charts:
+- - pull
+  - ' kN'
+  - 900
+  - 0
+- - load
+  - ' t'
+  - 22
+  - 1

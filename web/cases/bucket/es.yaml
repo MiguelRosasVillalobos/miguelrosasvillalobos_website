@@ -1,0 +1,25 @@
+title: Balde minero
+question: ¿Un labio en V reduce la resistencia al excavar?
+alt: Un balde de cinco dientes penetra una pila de roca fragmentada.
+capability: Distingo el efecto de la geometría del balde de la variación entre pilas.
+lead: En la primera pila el labio en V redujo el tiro máximo en 100 kN. En la segunda lo aumentó en 20 kN.
+context: La disposición de las rocas cambia los contactos que resisten el avance de los dientes.
+model: Representé unas 61 500 rocas mediante grupos rígidos de esferas. El balde de 14 m³ puede elevarse al encontrar resistencia excesiva.
+comparison: Comparé ambos labios en dos pilas con la misma secuencia angular. El tiro máximo corresponde a la fuerza horizontal promediada en ventanas de medio segundo.
+findings: Los cuatro ensayos levantaron entre 19,5 y 20,1 t. La diferencia de tiro cambió de signo entre pilas.
+decision: Repetiría las excavaciones con más distribuciones de roca antes de elegir un labio.
+limits: Dos pilas no bastan para establecer una ventaja sistemática. Excluí rotura, desgaste, humedad y arcilla.
+seo: Simulación DEM de un balde minero con labio recto y en V
+summary: Analizo el tiro máximo y la carga útil de un balde de excavadora en dos pilas de roca fragmentada.
+field:
+- ¿Cómo comprobaría el tiro?
+- Sincronizaría la posición del balde con presiones hidráulicas y pesajes por pasada.
+plots:
+- - Tiro máximo
+  - &id001
+    - 1 · Recto
+    - 1 · En V
+    - 2 · Recto
+    - 2 · En V
+- - Carga por pasada
+  - *id001
