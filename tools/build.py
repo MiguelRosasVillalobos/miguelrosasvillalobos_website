@@ -51,6 +51,7 @@ routes = {
     'es': dict(home='', services='servicios/', cases='casos/', research='investigacion/', about='sobre-mi/', contact='contacto/', cv='cv/')
 }
 folders = [WEB/'cases'/slug/'meta.yaml' for slug in (WEB/'public-cases.txt').read_text().splitlines()]
+chapters = yaml.safe_load((WEB/"chapters.yaml").read_text())
 topics = {lang:yaml.safe_load((WEB/f'topics-{lang}.yaml').read_text()) for lang in routes}
 for lang, urls in routes.items():
     urls.update({key:topic['path']+'/' for key, topic in topics[lang].items()})
@@ -87,7 +88,9 @@ def load_case(path, lang):
                 detail = f"{data['hang'][i]}/{data['n'][i]} · {data['lo'][i]:.0f}–{data['hi'][i]:.0f}%"
             bars.append((label, number(f'{value:.{precision}f}{unit}'), round(100 * value/maximum, 4), detail))
         plots.append((title, bars))
-    return dict(**fields, **info, plots=plots, slug=folder.name, media='/media/'+folder.name+'/',
+    scenes = [(0, fields['title'])] + [(t, es if lang == 'es' else en)
+                                      for t, es, en in chapters[folder.name]]
+    return dict(chapters=scenes, **fields, **info, plots=plots, slug=folder.name, media='/media/'+folder.name+'/',
                 clip_url=preview_url(folder, 'clip.mp4'), cover_url=preview_url(folder, 'cover.webp'),
                 playback=number(str(info['speed']))+'×')
 
@@ -110,7 +113,11 @@ def schema(key, item, t, url, topic):
                    'datePublished':p['year'], 'isPartOf':{'@type':'CreativeWork','name':p['venue']},
                    'author':[{'@type':'Person','name':a} for a in p['authors']]} for p in papers]
     if item:
-        graph.append({'@type':'VideoObject','name':item['seo'], 'description':item['summary'],
+        graph.append({'@type':'WebPage','@id':url,'url':url,'name':item['seo'],
+                      'mainEntity':{'@id':url+'#video'}})
+        graph.append({'@type':'VideoObject','@id':url+'#video',
+                      'hasPart':[{'@type':'Clip','name':label,'startOffset':t,
+                                  'url':f'{url}?t={t}'} for t,label in item['chapters']],'name':item['seo'], 'description':item['summary'],
                       'uploadDate':item['upload_date'], 'mainEntityOfPage':url,
                       'thumbnailUrl':BASE+item['media']+'poster.webp','duration':item['duration'],
                       'contentUrl':BASE+item['media']+'video.mp4', 'inLanguage':'en',
@@ -155,8 +162,9 @@ def render(lang, preview, sitemap):
             video = ET.SubElement(entry, 'video:video')
             info = metadata['@graph'][-1]
             for tag, field in [('thumbnail_loc','thumbnailUrl'),('title','name'),
-                               ('description','description'),('content_loc','contentUrl')]:
+                               ('description','description'),('content_loc','contentUrl'),('publication_date','uploadDate')]:
                 ET.SubElement(video, 'video:'+tag).text = info[field]
+            ET.SubElement(video, 'video:duration').text = str(round(float(info['duration'][2:-1])))
         html = env.get_template(template+'.html').render(
             lang=lang, t=t, tr=tr, urls=urls, page=page, active=active,
             assets=assets, key=key, topic=topic, labels=labels, seo_title=item['seo'] if item else title,

@@ -80,4 +80,35 @@ async function testEmailCopy() {
   assert.equal($('.email-options [role=status]').textContent,'Select manually')
   console.log('OK · copy address and manual selection fallback')
 }
+
+// Exercise a direct chapter URL before metadata arrives and an in-page seek.
+const film = $('#video')
+const markers = list(3)
+markers.forEach((a,i) => {
+  a.dataset.second=String(i*12)
+  a.href='?t='+a.dataset.second
+  a.removeAttribute=n=>delete a.attrs[n]
+})
+groups['.chapters a']=markers
+const handlers={}
+Object.assign(film,{readyState:0,duration:40,load(){},scrollIntoView(){},
+  addEventListener(n,fn){handlers[n]=fn},onplay(){}})
+const locationMock={search:'?t=12'}
+vm.runInNewContext(fs.readFileSync('web/static/site.js','utf8'),{
+  ...ctx,location:locationMock,URLSearchParams,
+  history:{pushState(a,b,url){locationMock.search=url}},
+  window:Object.assign(ctx.window,{addEventListener(n,fn){handlers[n]=fn}})
+})
+film.readyState=1
+film.onloadedmetadata()
+assert.equal(film.currentTime,12)
+markers[2].onclick({preventDefault(){}})
+handlers.timeupdate()
+assert.equal(film.currentTime,24)
+assert.equal(film.paused,false)
+assert.equal(markers[2].attrs['aria-current'],'time')
+locationMock.search='?t=99'
+handlers.popstate()
+assert.equal(film.currentTime,0)
+console.log('OK · chapter URLs, seek, playback and invalid offsets')
 testEmailCopy().catch(error=>{console.error(error);process.exitCode=1})

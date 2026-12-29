@@ -99,7 +99,19 @@ for lang, urls in routes.items():
             assert video.findtext('v:thumbnail_loc',namespaces=ns)==info['thumbnailUrl']==BASE+player['poster']
             assert video.findtext('v:title',namespaces=ns)==info['name']
             assert video.findtext('v:description',namespaces=ns)==info['description']
-            assert soup.select_one('figure video')['preload']=='none'
+            assert player['preload']=='metadata' and len(soup.select('video'))==1
+            assert graph[-2]['mainEntity']['@id']==info['@id']==BASE+path+'#video'
+            assert video.findtext('v:publication_date',namespaces=ns)==info['uploadDate']
+            duration=float(info['duration'][2:-1])
+            assert int(video.findtext('v:duration',namespaces=ns))==round(duration)
+            previous=-1
+            assert len(info['hasPart'])>=3
+            for link,clip in zip(soup.select('.chapters a'), info['hasPart'], strict=True):
+                second=int(link['data-second'])
+                assert previous<second<duration and clip['startOffset']==second
+                assert clip['url']==BASE+path+link['href']==BASE+path+'?t='+str(second)
+                assert link.get_text().endswith(clip['name'])
+                previous=second
             assert soup.select_one('.measure strong')
         assert '/home/' not in markup and 'resume.pdf' not in markup
         assert all(urlsplit(a['href']).path==email for a in soup.select('a[href^="mailto:"]'))

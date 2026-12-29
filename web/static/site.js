@@ -124,3 +124,45 @@ if (copyEmail) {
     }
   }
 }
+
+// Chapter URLs work on first load, on selection and with browser history.
+const chapters = document.querySelectorAll('.chapters a')
+if (chapters?.length) {
+  const film = $('#video')
+  const jump = play => {
+    const raw = new URLSearchParams(location.search).get('t')
+    const second = /^\d+$/.test(raw) ? Number(raw) : 0
+    film.currentTime = second < film.duration ? second : 0
+    if (play) {
+      film.scrollIntoView({block:'nearest'})
+      film.play().catch(() => film.focus())
+    }
+  }
+  const seek = play => {
+    if (film.readyState) jump(play)
+    else {
+      film.onloadedmetadata = () => { film.onloadedmetadata = null; jump(play) }
+      film.load()
+    }
+  }
+  if (new URLSearchParams(location.search).has('t')) seek(false)
+  let lastSearch = location.search
+  window.addEventListener('popstate', () => {
+    if (location.search !== lastSearch) seek(false)
+    lastSearch = location.search
+  })
+  for (const chapter of chapters) chapter.onclick = event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+    if (location.href !== chapter.href) history.pushState(null, '', chapter.href)
+    lastSearch = location.search
+    seek(true)
+  }
+  film.addEventListener('timeupdate', () => {
+    const active = [...chapters].filter(a => Number(a.dataset.second) <= film.currentTime).pop()
+    for (const a of chapters) {
+      if (a === active) a.setAttribute('aria-current','time')
+      else a.removeAttribute('aria-current')
+    }
+  })
+}

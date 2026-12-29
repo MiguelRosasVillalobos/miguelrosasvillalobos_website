@@ -1,0 +1,90 @@
+# Seconds from the start of each full film, Spanish and English scene descriptions.
+agitated-tank:
+  - [12, El modelo sigue 740 000 partículas, The model tracks 740 000 particles]
+  - [20, Sin deflectores la superficie baja 4 cm, The surface drops 4 cm without baffles]
+  - [28, Cuatro placas reducen el giro del líquido, Four baffles reduce liquid rotation]
+ore-pass-hang-ups:
+  - [12, Cambia la abertura de la parrilla, The grid opening changes]
+  - [21, Un pique se vacía y el otro se atasca, One pass empties and the other jams]
+  - [29, Las rocas forman un arco, Rocks lock into an arch]
+  - [36, Se comparan 20 ensayos por variante, Each design is tested 20 times]
+seismic-sloshing:
+  - [12, "El modelo sigue 3,1 millones de partículas", The model tracks 3.1 million particles]
+  - [20, La ola sube 78 cm sobre el nivel inicial, The wave rises 78 cm above rest level]
+  - [29, El anillo amortigua el oleaje residual, The ring damps residual waves]
+transfer-chute-wear:
+  - [12, Se simula el contacto de 6700 rocas, The model tracks contact between 6700 rocks]
+  - [20, El mineral impacta a 7 m/s, Ore strikes the chute at 7 m/s]
+  - [28, La cuchara concentra el 73 % del desgaste, The spoon accounts for 73% of wear]
+intake-screen:
+  - [20, "La velocidad local alcanza 0,24 m/s", Local velocity reaches 0.24 m/s]
+  - [28, Un tubo perforado reparte la succión, A perforated pipe distributes suction]
+  - [36, Cambia la distribución de orificios, The hole pattern changes]
+thickener-feedwell:
+  - [20, Los sólidos caen en un chorro estrecho, Solids fall in a narrow stream]
+  - [28, La alimentación lateral dispersa los sólidos, Side feeding spreads the solids]
+  - [36, El rebose arrastra más sólidos, More solids leave in the overflow]
+water-screw:
+  - [12, El modelo sigue el agua entre las espiras, The model tracks water between flights]
+  - [20, A 35 rpm se elevan 63 m³/h, The screw lifts 63 m³/h at 35 rpm]
+  - [28, A 70 rpm se elevan 107 m³/h, The screw lifts 107 m³/h at 70 rpm]
+haul-truck-berm:
+  - [12, El camión interactúa con 8000 rocas, The truck interacts with 8000 rocks]
+  - [20, Se prueba una corona de 1 m a 20 km/h, A 1 m crest is tested at 20 km/h]
+  - [28, Se amplía la corona a 4 m, The crest widens to 4 m]
+grab-bucket:
+  - [12, La cuchara penetra por su propio peso, The grab sinks under its own weight]
+  - [20, "La cuchara levanta 14,9 t", The grab lifts 14.9 t]
+  - [28, Las fuerzas se transfieren al acero, Contact loads transfer to the steel]
+  - [36, El esfuerzo culmina al cerrar, Stress peaks as the grab closes]
+cohesive-concentrate:
+  - [12, Se muestra el interior del equipo, The cutaway reveals the equipment]
+  - [20, El concentrado húmedo cae en terrones, Wet concentrate falls in lumps]
+  - [37, Con menor cohesión aumenta el par, Lower cohesion increases torque]
+slurry-pump:
+  - [12, El corte revela los cinco álabes, A cutaway reveals five vanes]
+  - [20, El agua entra por el centro, Water enters through the centre]
+  - [36, El relave sustituye al agua, Tailings replace water]
+  - [44, La potencia en el eje casi se duplica, Shaft power nearly doubles]
+trommel:
+  - [12, Las rocas pasan por la criba, Rocks pass through the screen]
+  - [21, A 8° escapan más finos con los gruesos, More fines leave with coarse rock at 8°]
+  - [28, La carga del tambor cae casi a la mitad, Drum load nearly halves]
+suction-pipe:
+  - [12, La tubería conduce 1000 m³/h, The pipe carries 1000 m³/h]
+  - [20, Se obstruye la entrada, The intake clogs]
+  - [28, La abertura se reduce a 19 cm, The opening narrows to 19 cm]
+  - [36, Los anillos mantienen la sección circular, Rings keep the pipe round]
+ibc-mixer:
+  - [12, El trazador parte del fondo, Tracer starts at the bottom]
+  - [20, Un juego de paletas deja franjas, One blade set leaves streaks]
+  - [28, Dos juegos distribuyen mejor el trazador, Two sets spread the tracer more evenly]
+flood-gate:
+  - [12, El agua alcanza la entrada, Water reaches the entrance]
+  - [20, La hoja se levanta frente al flujo, The gate rises against the flow]
+  - [28, Se muestra la bolsa de aire, The air bag comes into view]
+  - [36, El agua entra por la rampa sin barrera, Water flows down the unprotected ramp]
+ore-stockpile:
+  - [12, Las rocas grandes ruedan al pie, Large rocks roll to the toe]
+  - [20, Descarga solo el alimentador central, Only the centre feeder runs]
+  - [36, Descargan los tres alimentadores, All three feeders run]
+  - [44, Se comparan las fracciones de gruesos, Coarse fractions are compared]
+lithium-column:
+  - [12, La salmuera desciende por el lecho, Brine flows down through the bed]
+  - [20, La salida central concentra el flujo, A central outlet draws flow inward]
+  - [36, Se amplía la malla de cálculo, A close view reveals the mesh]
+  - [44, Se compara el uso del lecho, Bed utilisation is compared]
+bucket:
+  - [12, El labio recto entra en la pila, The straight lip enters the pile]
+  - [20, La resistencia cambia durante el avance, Resistance changes during digging]
+  - [28, Se repite la pasada con el labio en V, A V-shaped lip repeats the dig]
+  - [36, Otra pila cambia la comparación, A second pile changes the comparison]
+orange-peel:
+  - [12, Los gajos penetran la chatarra, Tines sink into the scrap]
+  - [20, El material resiste el cierre, Scrap resists closure]
+  - [28, Los cables sostienen la carga, Ropes hold the load]
+  - [36, Se compara el tiro en cuatro descensos, Four drops reveal differences in pull]
+disc-conveyor:
+  - [12, El cable arranca con el tubo a medio llenar, The cable starts with the tube half full]
+  - [20, Se repite el arranque a plena carga, The conveyor starts again at full load]
+  - [28, Se compara el tiro al arrancar y en marcha, Starting and running pull are compared]

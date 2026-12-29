@@ -114,11 +114,6 @@ footer{padding:2.2em 0;border-top:var(--rule);gap:24px;font-size:var(--small);fl
 .contactbox,.cv .section:last-child{border-bottom:0}
 .cvhead h1{font-size:clamp(36px,4.5vw,72px);margin:.25em 0 .5em}
 .breadcrumb{padding-block:1.5em;font-size:var(--small)}
-.casehead{grid-template-columns:1.16fr 1fr;align-items:center;padding-block:var(--gap)}
-.casehead h1{font-size:clamp(48px,5.3vw,92px)}
-.casehead h2{font-size:clamp(24px,2.4vw,40px);margin-top:1em;letter-spacing:-.035em;line-height:1.16}
-.casehead .lead{font-size:clamp(19px,1.55vw,26px)}
-.casehead .textlink{margin-top:2em}
 figure{width:min(100%,54vh);justify-self:center}
 figure video{width:100%;aspect-ratio:4/5}
 figcaption{border-top:var(--rule);padding-top:10px;font-size:14px}
@@ -179,9 +174,6 @@ small,.chart label{color:var(--dark);font-size:var(--small)}
  .about .personal{padding-bottom:10px}
  .paper{grid-template-columns:1fr;gap:.55em;padding:1.4em 0}
  .record{grid-template-columns:1fr;gap:.45em}
- .casehead{padding-top:45px}
- .casehead h1{font-size:clamp(40px,10vw,60px)}
- .casehead .textlink{margin-top:1em}
  .measure{font-size:16px}
  .chart{min-width:0}
  figure{width:min(100%,450px)}
@@ -469,3 +461,24 @@ footer{border-top:0}
 }
 
 .narrative img{height:auto}
+
+/* Watch the simulation before the engineering notes. */
+.breadcrumb{padding-block:10px}
+.casehead{grid-template-columns:1fr 1fr;padding-block:10px 32px;align-items:start}
+.casehead figure{width:min(100%,max(310px,calc(80svh - 178px)))}
+.casehead video{background:var(--mist);object-fit:contain}
+.casehead figcaption{border:0;gap:6px;flex-wrap:wrap}
+.film-info{align-self:center;min-width:0}
+.casehead h1{font-size:clamp(34px,4vw,70px);line-height:1.04}
+.film-question{font-size:clamp(18px,1.55vw,25px);margin-top:14px;line-height:1.3}
+.casehead h2{font-size:var(--small);letter-spacing:.07em;text-transform:uppercase;margin:24px 0 10px}
+.chapters{margin:0;padding:0;list-style:none;border-bottom:var(--rule)}
+.chapters a{display:flex;align-items:center;gap:14px;padding:9px 4px;border-top:var(--rule);font-size:clamp(15px,1.17vw,19px);line-height:1.35;min-height:44px}
+.chapters span{font:700 14px monospace;color:var(--olive)}
+.chapters a:hover,.chapters [aria-current]{background:var(--mist)}
+.casehead .textlink{margin-top:18px}
+@media(max-width:760px){
+ .casehead{grid-template-columns:minmax(0,1fr);gap:18px}
+ .casehead figure{width:min(100%,480px,max(230px,calc(80svh - 160px)))}
+ .breadcrumb{font-size:12px}
+}

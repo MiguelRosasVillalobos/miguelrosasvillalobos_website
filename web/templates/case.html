@@ -2,11 +2,21 @@
 {% block content %}
 <div class="breadcrumb"><a href="{{ urls.cases }}">{{ arrow('back') }} {{ t.nav.cases }}</a><span>{{ tr('Concept study','Caso conceptual') }} · {{ item.method }}</span></div>
 <section class="casehead">
-<div><h1>{{ title }}</h1><h2>{{ item.question }}</h2><p class="lead">{{ item.lead }}</p><a class="textlink" href="#results">{{ tr('Compare results','Comparar resultados') }} {{ arrow('down') }}</a></div>
-<figure><video controls playsinline preload="none" poster="{{ item.media }}poster.webp" src="{{ item.media }}video.mp4" aria-label="{{ item.alt }}"></video>
+<figure><video controls playsinline id="video" width="864" height="1080" preload="metadata" poster="{{ item.media }}poster.webp" src="{{ item.media }}video.mp4" aria-label="{{ item.alt }}"></video>
 <figcaption>{{ tr('Simulation in English','Simulación en inglés') }} · {{ item.playback }} <a href="{{ item.media }}video.mp4">MP4 {{ arrow('up') }}</a></figcaption></figure>
+<div class="film-info">
+<h1>{{ title }}</h1>
+<p class="film-question">{{ item.question }}</p>
+<h2>{{ tr('Video chapters','Capítulos del video') }}</h2>
+<ol class="chapters">
+{% for t,label in item.chapters %}
+<li><a href="?t={{ t }}" data-second="{{ t }}"><span>{{ '%02d:%02d'|format(t//60,t%60) }}</span>{{ label }}</a></li>
+{% endfor %}
+</ol>
+<a class="textlink" href="#results">{{ tr('Compare results','Comparar resultados') }} {{ arrow('down') }}</a>
+</div>
 </section>
-<section class="section narrative"><div><img loading="lazy" width="{{ item.cover_size[0] }}" height="{{ item.cover_size[1] }}" src="{{ item.cover_url }}" alt="{{ item.alt }}"><h2>{{ tr('Engineering question','Problema de ingeniería') }}</h2></div><div><p class="lead">{{ item.capability }}</p><p>{{ tr("I developed this demonstration using a conceptual model of common industrial equipment. It does not represent a client project or an actual operation.", "Desarrollé esta demostración con un modelo conceptual de un equipo habitual en la industria. No corresponde a un encargo de cliente ni a una operación real.") }}</p><p>{{ item.context }}</p><h3>{{ tr('Physical model','Modelo físico') }} · {{ item.method }}</h3><p>{{ item.model }}</p><h3>{{ tr('Comparison','Comparación') }}</h3><p>{{ item.comparison }}</p></div></section>
+<section class="section narrative"><div><img loading="lazy" width="{{ item.cover_size[0] }}" height="{{ item.cover_size[1] }}" src="{{ item.cover_url }}" alt="{{ item.alt }}"><h2>{{ tr('Engineering question','Problema de ingeniería') }}</h2></div><div><p class="lead">{{ item.lead }}</p><p>{{ item.capability }}</p><p>{{ tr("I developed this demonstration using a conceptual model of common industrial equipment. It does not represent a client project or an actual operation.", "Desarrollé esta demostración con un modelo conceptual de un equipo habitual en la industria. No corresponde a un encargo de cliente ni a una operación real.") }}</p><p>{{ item.context }}</p><h3>{{ tr('Physical model','Modelo físico') }} · {{ item.method }}</h3><p>{{ item.model }}</p><h3>{{ tr('Comparison','Comparación') }}</h3><p>{{ item.comparison }}</p></div></section>
 <section class="section split" id="results">
 <div><h2>{{ tr('Simulation results','Resultados simulados') }}</h2><p>{{ item.findings }}</p></div>
 <div class="chart">
