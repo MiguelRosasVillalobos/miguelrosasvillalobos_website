@@ -28,6 +28,6 @@
 </section>
 {{ directory() }}
 <section class="section gallery"><div class="heading"><h2>{{ t.nav.cases }}</h2><a class="textlink" href="{{ urls.cases }}">{{ tr('View all','Ver todos') }} {{ arrow() }}</a></div>{{ grid(featured[:2]) }}</section>
-<section class="section personal"><img loading="lazy" width="320" height="320" src="/miguel.webp" alt="Miguel Rosas"><div><span class="eyebrow">{{ t.nav.about }}</span><h2>Miguel Rosas</h2><p class="lead">{{ t.pages.about[1] }}</p>
+<section class="section personal"><img loading="lazy" width="320" height="320" src="/{{ assets['miguel.webp'] }}" alt="Miguel Rosas"><div><span class="eyebrow">{{ t.nav.about }}</span><h2>Miguel Rosas</h2><p class="lead">{{ t.pages.about[1] }}</p>
 <div class="actions"><a class="textlink" href="{{ urls.about }}">{{ tr('My background','Mi trayectoria') }} {{ arrow() }}</a><a class="textlink" href="{{ urls.research }}#publications">{{ tr('Publications','Publicaciones') }} {{ arrow('up') }}</a></div></div></section>
 {% endblock %}

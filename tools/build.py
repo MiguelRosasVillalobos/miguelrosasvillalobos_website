@@ -25,7 +25,7 @@ def asset_name(name):
     return f'{source.stem}-{version}{source.suffix}'
 
 
-assets = {name:asset_name(name) for name in ('site.css', 'site.js')}
+assets = {name:asset_name(name) for name in ('site.css', 'site.js', 'miguel.webp')}
 
 
 def front(path):
@@ -37,7 +37,7 @@ profile = front(ROOT/'content/authors/admin/_index.md')
 names = {'graduation-cap':'Google Scholar', 'github':'GitHub', 'orcid':'ORCID', 'linkedin':'LinkedIn'}
 profiles = {names[p['icon']]:p['link'] for p in profile['social'] if p['icon'] in names}
 person = {'@type':'Person', '@id':BASE+'/#miguel', 'name':profile['title'], 'url':BASE+'/',
-          'image':BASE+'/miguel.webp', 'sameAs':list(profiles.values())}
+          'image':BASE+'/'+assets['miguel.webp'], 'sameAs':list(profiles.values())}
 papers = []
 for path in (ROOT/'content/publication').glob('*/index.md'):
     p = front(path)

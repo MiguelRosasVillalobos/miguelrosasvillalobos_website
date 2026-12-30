@@ -78,7 +78,7 @@ details p{padding-bottom:1.4em}
 .study h3{display:flex;justify-content:space-between;font-size:clamp(26px,2.4vw,44px)}
 .study p{margin-top:.5em}
 .personal{align-items:center}
-.personal img{justify-self:center;width:min(100%,370px);mix-blend-mode:multiply;filter:grayscale(1);aspect-ratio:1;object-fit:cover;clip-path:inset(10% 6% 18%)}
+.personal img{justify-self:center;width:min(100%,370px);aspect-ratio:1;object-fit:cover;clip-path:inset(10% 6% 18%)}
 .paper,.record{display:grid;grid-template-columns:15% auto;gap:1em}
 .paper{padding:2em 0;border-top:var(--rule)}
 .record+.record{border-top:var(--rule);padding-top:1.6em;margin-top:1.6em}
@@ -279,7 +279,7 @@ html:not(.js) .reel{display:none}
 .study p{max-width:42ch}
 .personal{background:var(--mist);border-radius:26px;padding:clamp(28px,5vw,92px);gap:var(--gap);margin-bottom:var(--space)}
 .about .personal{margin:5vh 0 0}
-.personal img{width:75%;max-width:360px;border-radius:50%;clip-path:none;mix-blend-mode:multiply;background:#fff}
+.personal img{width:75%;max-width:360px;border-radius:50%;clip-path:none;background:#fff}
 .personal .eyebrow{margin-bottom:1em}
 .invite{padding-block:calc(.8 * var(--space))}
 .invite .button{background:#d9e8c4;color:var(--ink)}
