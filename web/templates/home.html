@@ -23,7 +23,7 @@
     </div>
   </div>
   <div class="reel" role="group" aria-label="{{ tr('Choose simulation','Elegir simulación') }}">
-  {% for c in featured %}<button aria-pressed="{{ 'true' if loop.first else 'false' }}" aria-label="{{ c.title }}" title="{{ c.title }}"><img width="{{ c.cover_size[0] }}" height="{{ c.cover_size[1] }}" src="{{ c.cover_url }}" alt=""></button>{% endfor %}
+  {% for c in featured %}<button aria-pressed="{{ 'true' if loop.first else 'false' }}" aria-label="{{ c.title }}" title="{{ c.title }}"><img width="{{ c.cover_size[0] }}" height="{{ c.cover_size[1] }}" src="{{ c.thumb_url }}" decoding="async" fetchpriority="low" alt=""></button>{% endfor %}
   </div>
 </section>
 {{ directory() }}

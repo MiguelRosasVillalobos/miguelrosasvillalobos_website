@@ -13,6 +13,6 @@ plots:
   - [Área que transporta la mitad de los sólidos, &options [Radial, Tangencial con bandeja]]
   - [Sólidos cerca del rebose, *options]
   - [Velocidad descendente relativa (P99), *options]
-seo: Simulación CFD del pozo de alimentación de un espesador de relaves
+seo: Simulación CFD del feedwell de un espesador de relaves
 summary: Comparo dos diseños del pozo de alimentación de un espesador de relaves mediante CFD. Evalúo la distribución de sólidos y su concentración cerca del rebose.
 field: ["¿Cómo comprobaría la calidad del agua recuperada?", Tomaría muestras en varios puntos de la canaleta de rebose y mediría los sólidos suspendidos durante el arranque y una vez estabilizada la alimentación.]

@@ -60,9 +60,11 @@ for lang, urls in routes.items():
             assert all(not v.has_attr('loop') for v in clips)
             assert {urlsplit(v['data-src']).path for v in clips}=={'/media/'+f.parent.name+'/clip.mp4' for f in folders}
             for video, thumb in zip(clips, soup.select('.reel img'), strict=True):
-                assert video.get('poster', video.get('data-poster')) == thumb['src']
-                assert urlsplit(thumb['src']).path == urlsplit(video['data-src']).path.replace('clip.mp4','cover.webp')
-                for url in (video['data-src'], thumb['src']):
+                poster = video.get('poster', video.get('data-poster'))
+                clip_path = urlsplit(video['data-src']).path
+                assert urlsplit(poster).path == clip_path.replace('clip.mp4','cover.webp')
+                assert urlsplit(thumb['src']).path == clip_path.replace('clip.mp4','thumb.webp')
+                for url in (video['data-src'], thumb['src'], poster):
                     target = urlsplit(url)
                     digest = hashlib.sha256((PUBLIC/target.path[1:]).read_bytes()).hexdigest()[:12]
                     assert target.query == 'v='+digest, url
@@ -104,14 +106,23 @@ for lang, urls in routes.items():
             assert video.findtext('v:publication_date',namespaces=ns)==info['uploadDate']
             duration=float(info['duration'][2:-1])
             assert int(video.findtext('v:duration',namespaces=ns))==round(duration)
+            assert soup.select_one('meta[property="og:video"]')['content']==info['contentUrl']
+            assert player['title']==info['name']
+            related = [a['href'] for a in soup.select('.related-videos a')]
+            assert len(set(related))==len(related)>=2 and path not in related, path
+            assert all(h in urls.values() and BASE+h in video_entries for h in related), path
             previous=-1
+            expected_start=0
             assert len(info['hasPart'])>=3
             for link,clip in zip(soup.select('.chapters a'), info['hasPart'], strict=True):
                 second=int(link['data-second'])
                 assert previous<second<duration and clip['startOffset']==second
                 assert clip['url']==BASE+path+link['href']==BASE+path+'?t='+str(second)
                 assert link.get_text().endswith(clip['name'])
+                assert second==expected_start and second<clip['endOffset']<=duration, path
+                expected_start=clip['endOffset']
                 previous=second
+            assert expected_start==int(duration), path
             assert soup.select_one('.measure strong')
         assert '/home/' not in markup and 'resume.pdf' not in markup
         assert all(urlsplit(a['href']).path==email for a in soup.select('a[href^="mailto:"]'))

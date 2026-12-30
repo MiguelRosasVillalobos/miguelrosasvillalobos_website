@@ -13,7 +13,7 @@ plots:
   - [Rotational energy fraction, *pair]
   - [Vortex depth, *pair]
   - [Power number, *pair]
-seo: SPH simulation of a mixing tank with baffles
+seo: Agitated tank with and without baffles – SPH simulation
 summary: 'A mixing tank with and without baffles at 360 rpm. Impeller power rose from {power[0]:.0f} to {power[1]:.0f} W. How did water circulation change?'
 field: [How to check mixing time, "I would inject a tracer pulse at the same point in both tanks and measure concentration at two heights and near the wall. I would compare the time until all probes stay within an agreed band around the final value. A shallower vortex alone cannot establish a shorter mixing time."]
 capability: I compare impeller power and bulk rotation to choose which baffle layout to test.

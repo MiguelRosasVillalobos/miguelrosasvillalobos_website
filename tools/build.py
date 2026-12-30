@@ -6,6 +6,7 @@ import hashlib
 import json
 import re
 import shutil
+import subprocess
 import xml.etree.ElementTree as ET
 import yaml
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
@@ -91,8 +92,27 @@ def load_case(path, lang):
     scenes = [(0, fields['title'])] + [(t, es if lang == 'es' else en)
                                       for t, es, en in chapters[folder.name]]
     return dict(chapters=scenes, **fields, **info, plots=plots, slug=folder.name, media='/media/'+folder.name+'/',
+                thumb_url=preview_url(GENERATED/'static'/'media'/folder.name, 'thumb.webp'),
                 clip_url=preview_url(folder, 'clip.mp4'), cover_url=preview_url(folder, 'cover.webp'),
                 playback=number(str(info['speed']))+'×')
+
+
+# Link only public demonstrations with comparable equipment or flow mechanisms.
+video_groups = [
+    ('agitated-tank','ibc-mixer','seismic-sloshing'),
+    ('ore-pass-hang-ups','ore-stockpile','transfer-chute-wear','trommel'),
+    ('intake-screen','suction-pipe','water-screw','flood-gate'),
+    ('thickener-feedwell','slurry-pump','lithium-column'),
+    ('haul-truck-berm','bucket','grab-bucket','orange-peel'),
+    ('cohesive-concentrate','disc-conveyor','transfer-chute-wear'),
+]
+
+
+def clips(item, url):
+    scenes = item['chapters']
+    ends = [t for t,_ in scenes[1:]] + [int(float(item['duration'][2:-1]))]
+    return [{'@type':'Clip', 'name':label, 'startOffset':t, 'endOffset':end,
+             'url':f'{url}?t={t}'} for (t,label),end in zip(scenes, ends, strict=True)]
 
 
 def schema(key, item, t, url, topic):
@@ -116,8 +136,7 @@ def schema(key, item, t, url, topic):
         graph.append({'@type':'WebPage','@id':url,'url':url,'name':item['seo'],
                       'mainEntity':{'@id':url+'#video'}})
         graph.append({'@type':'VideoObject','@id':url+'#video',
-                      'hasPart':[{'@type':'Clip','name':label,'startOffset':t,
-                                  'url':f'{url}?t={t}'} for t,label in item['chapters']],'name':item['seo'], 'description':item['summary'],
+                      'hasPart':clips(item,url), 'name':item['seo'], 'description':item['summary'],
                       'uploadDate':item['upload_date'], 'mainEntityOfPage':url,
                       'thumbnailUrl':BASE+item['media']+'poster.webp','duration':item['duration'],
                       'contentUrl':BASE+item['media']+'video.mp4', 'inLanguage':'en',
@@ -168,6 +187,8 @@ def render(lang, preview, sitemap):
         html = env.get_template(template+'.html').render(
             lang=lang, t=t, tr=tr, urls=urls, page=page, active=active,
             assets=assets, key=key, topic=topic, labels=labels, seo_title=item['seo'] if item else title,
+            related_videos=list(dict.fromkeys(slug for group in video_groups if key in group
+                                              for slug in group if slug != key and slug in urls))[:3],
             item=item, cases=cases, featured=sorted(cases,key=lambda c:c['feature']),
             papers=papers, email=email, profiles=profiles, mail=mail, title=title,
             description=description, base=BASE, alternate=alternate, canonical=BASE+path,
@@ -196,6 +217,14 @@ def build(preview=True):
             target=static/'media'/f.parent.name/filename
             target.parent.mkdir(parents=True,exist_ok=True)
             shutil.copyfile(f.parent/filename, target)
+        # The selector displays covers at ~60 CSS pixels, including high-DPI screens.
+        convert = shutil.which('magick') or shutil.which('convert')
+        thumb = target.parent/'thumb.webp'
+        if convert:
+            subprocess.run([convert, str(f.parent/'cover.webp'), '-thumbnail', '192x192>',
+                            '-strip', '-quality', '78', str(thumb)], check=True)
+        else:
+            shutil.copyfile(f.parent/'cover.webp', thumb)
     sitemap = ET.Element('urlset', {'xmlns':'http://www.sitemaps.org/schemas/sitemap/0.9',
                                     'xmlns:video':'http://www.google.com/schemas/sitemap-video/1.1'})
     for lang in routes:

@@ -13,6 +13,6 @@ plots:
   - [Area carrying half the solids flux, &options [Radial, Tangential with shelf]]
   - [Solids near the overflow, *options]
   - [Relative downward velocity (P99), *options]
-seo: CFD simulation of a tailings thickener feedwell
+seo: Thickener feedwell performance in CFD simulations
 summary: I compare radial and tangential feedwell designs in a CFD model of a tailings thickener to assess solids distribution and concentration near the overflow.
 field: ["How would I check recovered water quality?", I would sample suspended solids at several points along the overflow launder during startup and again once the feed stabilises.]
