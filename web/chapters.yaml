@@ -88,3 +88,31 @@ disc-conveyor:
   - [12, El cable arranca con el tubo a medio llenar, The cable starts with the tube half full]
   - [20, Se repite el arranque a plena carga, The conveyor starts again at full load]
   - [28, Se compara el tiro al arrancar y en marcha, Starting and running pull are compared]
+ball-mill:
+- - 5
+  - Levantadores gastados
+  - Worn lifters
+- - 10
+  - Comparación de impactos
+  - Impact comparison
+bucket-elevator:
+- - 5
+  - Retorno del grano
+  - Grain falling back
+- - 10
+  - Dos alturas de descarga
+  - Two outlet heights
+grain-auger:
+- - 5
+  - Caudal a 30°
+  - Flow at 30°
+- - 10
+  - Comparación entre 14° y 43°
+  - Comparing 14° and 43°
+bin-dumper:
+- - 5
+  - Energía de los impactos
+  - Impact energy
+- - 10
+  - Dos alturas de caída
+  - Two drop heights

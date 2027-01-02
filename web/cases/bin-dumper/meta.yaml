@@ -1,0 +1,15 @@
+order: 24
+feature: 24
+method: DEM
+duration: PT15S
+speed: 1
+date: '2026-12-31'
+upload_date: '2027-01-01T22:09:44-03:00'
+cover_size:
+- 864
+- 656
+charts:
+- - hits
+  - ''
+  - 550
+  - 0

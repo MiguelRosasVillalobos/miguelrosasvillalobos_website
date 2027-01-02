@@ -1,0 +1,20 @@
+title: Apple bin dumper
+question: What changes when the belt moves closer to the apple discharge?
+alt: Apples falling from a tipping bin onto a conveyor belt.
+capability: I locate impacts between apples and against the belt during tipping.
+lead: Reducing the drop from 40 to 15 cm cut impacts above 0.048 J by 73%.
+context: One apple can experience several impacts during discharge.
+model: I modelled a bin holding 275 kg of apples rotating 128° about its edge.
+comparison: I compared two heights with a fixed 10-second tipping time and counted events per 100 apples.
+findings: The final count fell from 509 to 137. The video ends one impact before the second tally is complete.
+decision: I would test a shorter drop before extending the tipping cycle.
+limits: Energy is a comparison criterion. Impact counts cannot predict the percentage of bruised apples.
+seo: DEM simulation of apple impacts during bin tipping
+summary: Compare apple impacts at two drop heights in a DEM model of a fruit bin dumper unloading onto a conveyor.
+field:
+- How would I assess actual bruising?
+- I would inspect matched batches of the same variety and ripeness before and after tipping.
+plots:
+- - Impacts per 100 apples
+  - - 40 cm
+    - 15 cm

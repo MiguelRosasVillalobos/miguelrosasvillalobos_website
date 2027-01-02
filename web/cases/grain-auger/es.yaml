@@ -1,0 +1,24 @@
+title: Tornillo inclinado para grano
+question: ¿Cuánta capacidad pierde el tornillo al aumentar la inclinación?
+alt: Corte del tubo con maíz desplazándose entre las espiras.
+capability: Calculo cómo la inclinación afecta el llenado y el caudal de transporte.
+lead: Al subir de 14° a 43°, el caudal de maíz bajó un 28 % a iguales revoluciones.
+context: La capacidad depende tanto del volumen ocupado como de la velocidad axial del grano.
+model: Modelé 200 000 granos en un tramo de 2.6 m con hélice de 150 mm y paso de 160 mm.
+comparison: Comparé tres inclinaciones a 555 rpm y promedié los últimos 2.5 s de cada corrida.
+findings: El caudal cayó de 33.7 a 24.3 t/h. A 30° el tubo operó con un 48 % de llenado.
+decision: Para una altura de entrega fija, compararía el espacio disponible con la capacidad requerida.
+limits: Solo simulé una sección del equipo. La alimentación y las propiedades del maíz condicionan el caudal absoluto.
+seo: Capacidad de un tornillo transportador inclinado con DEM
+summary: Simulación DEM de transporte de maíz a 14°, 30° y 43°. Comparo caudal y llenado de un tornillo sinfín a 555 rpm.
+field:
+- ¿Cómo verificaría el caudal?
+- Pesaría el maíz descargado durante un intervalo estable con igual humedad y nivel de alimentación.
+plots:
+- - Caudal de maíz
+  - &id001
+    - 14°
+    - 30°
+    - 43°
+- - Llenado del tubo
+  - *id001

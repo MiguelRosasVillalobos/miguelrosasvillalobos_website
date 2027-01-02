@@ -18,7 +18,7 @@ fi
 
 # Optional second argument selects one case by number or all five with "textures".
 refresh() {
- [[ ${selection} == textures || ${selection} == "$1" ]] || return 0
+ [[ ( ${selection} == textures && 10#$1 -lt 30 ) || ${selection} == "$1" ]] || return 0
  local d=web/cases/$2 src="$root/$3/media/$4"
  ffmpeg -y -loglevel error -i "${src}_$5_4x5.mp4" -vf scale=864:1080 -map_metadata -1 -an -c:v libx264 -pix_fmt yuv420p -movflags +faststart -crf 25 -preset medium "$d/video.mp4"
  ffmpeg -y -loglevel error -ss "$6" -i "${src}_$5_4x5.mp4" -t "$7" -vf "$8" -map_metadata -1 -an -c:v libx264 -pix_fmt yuv420p -movflags +faststart -crf 23 -preset medium "$d/clip.mp4"
@@ -31,3 +31,9 @@ refresh 07 haul-truck-berm 07_haul_berm truck_berm v2 1.7 5.5 crop=1080:748:0:30
 refresh 09 thickener-feedwell 09_thickener_feedwell thickener_feedwell v3 16 6.8 crop=1080:748:0:320,scale=864:-2 2
 refresh 13 water-screw 13_screw_pump water_screw v2 8.2 5.8 crop=1080:748:0:312,scale=864:-2 4
 refresh 14 intake-screen 14_intake_screen intake_screen v2 23.5 5 crop=1080:748:0:330,scale=864:-2 1
+
+# Public DEM shorts. Keep overlay text outside the landscape preview.
+refresh 34 ball-mill 34_ball_mill ball_mill v1 0.3 4.6 crop=1080:820:0:260,scale=864:656 2
+refresh 38 bucket-elevator 38_bucket_elevator bucket_elevator v1 0.3 4.6 crop=1080:820:0:260,scale=864:656 2
+refresh 39 grain-auger 39_inclined_screw grain_auger v1 0.3 4.6 crop=1080:820:0:260,scale=864:656 2
+refresh 44 bin-dumper 44_bin_dumper bin_dumper v1 5.6 4.1 crop=1080:820:0:260,scale=864:656 2

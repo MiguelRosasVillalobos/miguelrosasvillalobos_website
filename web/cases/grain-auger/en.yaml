@@ -1,0 +1,24 @@
+title: Inclined grain auger
+question: How much capacity does the auger lose as its slope increases?
+alt: Cutaway showing corn moving between the screw flights.
+capability: I calculate how inclination affects filling and throughput.
+lead: Raising the auger from 14° to 43° reduced corn throughput by 28% at constant speed.
+context: Capacity depends on both the occupied volume and the axial speed of the grain.
+model: I modelled 200,000 kernels in a 2.6 m section with a 150 mm screw and 160 mm pitch.
+comparison: I compared three slopes at 555 rpm and averaged the final 2.5 seconds of each run.
+findings: Throughput fell from 33.7 to 24.3 t/h. At 30° the tube ran 48% full.
+decision: For a fixed discharge height I would compare available floor space with required throughput.
+limits: I simulated only part of the machine. Feed conditions and corn properties affect absolute throughput.
+seo: Inclined grain auger capacity at three angles using DEM
+summary: Compare corn flow and tube fill in a DEM simulation of a grain auger operating at 14°, 30° and 43° at 555 rpm.
+field:
+- How would I verify throughput?
+- I would weigh corn discharged during steady operation at consistent moisture and inlet level.
+plots:
+- - Corn throughput
+  - &id001
+    - 14°
+    - 30°
+    - 43°
+- - Tube fill
+  - *id001

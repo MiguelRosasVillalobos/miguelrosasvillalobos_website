@@ -1,0 +1,19 @@
+order: 23
+feature: 23
+method: DEM
+duration: PT15S
+speed: 0.2
+date: '2026-12-31'
+upload_date: '2027-01-01T22:09:44-03:00'
+cover_size:
+- 864
+- 656
+charts:
+- - flow
+  - ' t/h'
+  - 36
+  - 1
+- - fill
+  - ' %'
+  - 55
+  - 0

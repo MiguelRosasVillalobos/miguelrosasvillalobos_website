@@ -1,0 +1,23 @@
+title: Ball mill
+question: How does lifter wear change ball trajectories?
+alt: Mill cross section showing balls in flight and cascading down the charge.
+capability: I compare lifter profiles using power draw and impacts on the liner.
+lead: Worn lifters reduced power draw per metre by 11% at the same rotational speed.
+context: A ball in flight can strike the charge or the exposed liner.
+model: I simulated a one-metre periodic slice of a 3.6 m diameter mill with 24 lifters.
+comparison: At 72% of critical speed I compared 100 mm lifters at 70° with 30 mm lifters at 35°.
+findings: Peak ball speed fell from 7.4 to 4.1 m/s. With worn lifters I recorded no liner impacts above 20 J.
+decision: I would test intermediate profiles to direct falling balls towards the charge.
+limits: The model contains only balls. Without ore or slurry it cannot predict grinding throughput.
+seo: Ball mill lifter wear and power draw in a DEM simulation
+summary: Compare new and worn ball mill lifters in a DEM simulation of power draw, ball speed and liner impacts.
+field:
+- How would I check power draw?
+- I would compare shaft torque at the same speed and ball load after accounting for mechanical losses.
+plots:
+- - Power per metre
+  - &id001
+    - New
+    - Worn
+- - Peak ball speed
+  - *id001

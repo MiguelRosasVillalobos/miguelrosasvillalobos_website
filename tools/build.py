@@ -99,6 +99,8 @@ def load_case(path, lang):
 
 # Link only public demonstrations with comparable equipment or flow mechanisms.
 video_groups = [
+    ('ball-mill','trommel','transfer-chute-wear'),
+    ('bucket-elevator','grain-auger','bin-dumper','disc-conveyor'),
     ('agitated-tank','ibc-mixer','seismic-sloshing'),
     ('ore-pass-hang-ups','ore-stockpile','transfer-chute-wear','trommel'),
     ('intake-screen','suction-pipe','water-screw','flood-gate'),

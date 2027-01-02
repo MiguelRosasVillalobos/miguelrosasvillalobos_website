@@ -17,7 +17,7 @@ dem:
   inputs: Geometría del equipo, tonelaje por hora, velocidad de las correas y distribución de tamaños. Son útiles fotos del material, antecedentes de humedad y mapas de espesor o registros de atascos.
   delivery: Trayectorias sobre la correa receptora, balance de masa y mapas relativos de desgaste por placa. Si el objetivo es estudiar bloqueos, acordamos un criterio de atasco y comparo varias disposiciones iniciales de la carga.
   check: Evalúo la sensibilidad a la forma y fricción de las rocas. Convertir el índice de desgaste en horas de servicio requiere calibrar el modelo con mediciones del revestimiento y condiciones de operación representativas.
-  related: [disc-conveyor, orange-peel, bucket, ore-stockpile, trommel, transfer-chute-wear, ore-pass-hang-ups, haul-truck-berm, grab-bucket, cohesive-concentrate, mining, methods]
+  related: [ball-mill, bucket-elevator, grain-auger, bin-dumper, disc-conveyor, orange-peel, bucket, ore-stockpile, trommel, transfer-chute-wear, ore-pass-hang-ups, haul-truck-berm, grab-bucket, cohesive-concentrate, mining, methods]
 sph:
   path: servicios/simulacion-sph
   title: Simulación SPH de estanques y tornillos elevadores
@@ -37,7 +37,7 @@ mining:
   inputs: Para un espesador, necesito el rango de caudales, la concentración de la pulpa y los ensayos de sedimentación disponibles. Para un chute o un pique, la granulometría y un croquis de la descarga. Para cotizar basta una descripción sin datos sensibles.
   delivery: En un espesador comparo la distribución del flujo de sólidos bajo el pozo y la concentración cerca del rebose. En un chute localizo el desgaste relativo de los revestimientos. En pretiles comparo el movimiento del camión y de la roca durante el impacto. En concentrados comparo el torque del tornillo de descarga y las cargas sobre las valvas de una cuchara. En un pique estimo la frecuencia de atascos y su incertidumbre.
   check: Los casos son demostraciones propias con equipos conceptuales. El impacto del camión contra el pretil es conceptual y no permite definir velocidades seguras. El espesador simula 30 minutos sin rastras. Para extrapolar los resultados comprobaría la sedimentación y mediría sólidos en la canaleta. Los modelos de mineral seco requieren calibración adicional para material húmedo o cohesivo.
-  related: [ore-stockpile, lithium-column, bucket, slurry-pump, trommel, thickener-feedwell, haul-truck-berm, grab-bucket, cohesive-concentrate, transfer-chute-wear, ore-pass-hang-ups, cfd, dem]
+  related: [ball-mill, ore-stockpile, lithium-column, bucket, slurry-pump, trommel, thickener-feedwell, haul-truck-berm, grab-bucket, cohesive-concentrate, transfer-chute-wear, ore-pass-hang-ups, cfd, dem]
 aquaculture:
   path: industrias/acuicultura
   title: Simulación CFD para acuicultura

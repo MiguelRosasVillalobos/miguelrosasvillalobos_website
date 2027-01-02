@@ -18,3 +18,7 @@ lithium-column
 bucket
 orange-peel
 disc-conveyor
+ball-mill
+bucket-elevator
+grain-auger
+bin-dumper

@@ -1,0 +1,23 @@
+title: Molino de bolas
+question: ¿Cómo cambia la trayectoria de las bolas al desgastarse los levantadores?
+alt: Sección del molino con bolas en vuelo y en cascada.
+capability: Comparo perfiles de levantadores mediante la potencia y los impactos sobre el revestimiento.
+lead: Con levantadores gastados, la potencia por metro bajó un 11 % a igual velocidad de giro.
+context: Una bola que sale despedida puede golpear la carga o el revestimiento expuesto.
+model: Simulé una sección periódica de un metro de un molino de 3.6 m de diámetro con 24 levantadores.
+comparison: Al 72 % de la velocidad crítica comparé perfiles de 100 mm y 70° con perfiles de 30 mm y 35°.
+findings: La velocidad máxima bajó de 7.4 a 4.1 m/s. Con el perfil gastado no registré impactos sobre el revestimiento superiores a 20 J.
+decision: Evaluaría perfiles intermedios para dirigir la caída hacia la carga.
+limits: El modelo solo contiene bolas. Sin mineral ni pulpa no se puede estimar la producción de molienda.
+seo: Simulación DEM de desgaste de levantadores en molinos de bolas
+summary: Comparación DEM de levantadores nuevos y gastados en un molino de bolas. Examino potencia, velocidad e impactos en el revestimiento.
+field:
+- ¿Cómo contrastaría la potencia?
+- Compararía el torque del eje a igual velocidad y carga de bolas, descontando las pérdidas mecánicas.
+plots:
+- - Potencia por metro
+  - &id001
+    - Nuevos
+    - Gastados
+- - Velocidad máxima de bola
+  - *id001

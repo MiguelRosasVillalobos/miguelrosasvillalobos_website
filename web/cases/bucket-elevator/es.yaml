@@ -1,0 +1,24 @@
+title: Elevador de capachos
+question: ¿Por qué parte del maíz vuelve a caer después de subir?
+alt: Granos de maíz al pasar sobre la polea de cabeza del elevador.
+capability: Sigo cada grano para separar la descarga útil del retorno.
+lead: Al bajar el borde de descarga 45 cm, el caudal entregado subió de 85 a 101 t/h.
+context: Si la trayectoria pasa por debajo del borde, el maíz vuelve por la rama descendente.
+model: Simulé granos de 8.2 mm en capachos que pasan por una polea de 24 pulgadas.
+comparison: Mantuve la correa a 2.43 m/s y cambié la altura del borde respecto del eje.
+findings: El retorno pasó del 15.3 % al 6.1 % y luego al 0.0 % en las tres posiciones ensayadas.
+decision: Revisaría la trayectoria de salida antes de aumentar la velocidad de la correa.
+limits: El modelo sigue un paso por la cabeza con llenado inicial prescrito. El circuito completo puede cambiar el caudal.
+seo: Simulación DEM de retorno de grano en elevadores de capachos
+summary: Simulación de la descarga de maíz en un elevador de capachos. Comparo tres alturas de salida a velocidad constante.
+field:
+- ¿Cómo mediría el retorno?
+- Compararía la masa descargada con la que vuelve durante el mismo número de pasos de capacho.
+plots:
+- - Grano que retorna
+  - &id001
+    - Al eje
+    - 15 cm bajo el eje
+    - 45 cm bajo el eje
+- - Caudal entregado
+  - *id001

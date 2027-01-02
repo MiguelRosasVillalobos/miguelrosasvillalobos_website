@@ -1,0 +1,20 @@
+title: Volteador de bins de fruta
+question: ¿Qué cambia al acercar la correa a la descarga de manzanas?
+alt: Manzanas cayendo desde un bin basculante sobre una correa.
+capability: Localizo los impactos entre frutas y contra la correa durante el volteo.
+lead: Al reducir la caída de 40 a 15 cm, los impactos por encima de 0.048 J disminuyeron un 73 %.
+context: Una misma manzana puede recibir varios impactos durante la descarga.
+model: Modelé un bin de 275 kg de manzanas que gira 128° sobre su borde.
+comparison: Comparé dos alturas con el mismo tiempo de volteo de 10 s. Conté eventos por cada 100 frutas.
+findings: El recuento final bajó de 509 a 137. El video termina un impacto antes del cierre de la segunda corrida.
+decision: Ensayaría una menor caída antes de alargar el ciclo de descarga.
+limits: La energía sirve para comparar impactos. El conteo no predice el porcentaje de fruta machucada.
+seo: Simulación DEM de impactos en la descarga de manzanas
+summary: Comparo dos alturas de caída en un volteador de bins mediante DEM y cuento los impactos de las manzanas durante la descarga.
+field:
+- ¿Cómo evaluaría el daño real?
+- Compararía lotes de igual variedad y madurez con inspecciones antes y después del volteo.
+plots:
+- - Impactos por 100 manzanas
+  - - 40 cm
+    - 15 cm

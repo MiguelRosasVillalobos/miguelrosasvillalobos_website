@@ -39,5 +39,5 @@
 {{ links(related_videos) }}</section>
 {% endif %}
 <section class="section reading"><h2>{{ tr('Related services','Servicios relacionados') }}</h2>
-{{ links(['dem','methods'] if item.slug in ['orange-peel','disc-conveyor'] else ['dem','mining'] if item.method == 'DEM' else ['cfd','mining','methods'] if item.slug in ['thickener-feedwell','slurry-pump','lithium-column'] else ['cfd','aquaculture','methods'] if item.slug == 'suction-pipe' else ['cfd','methods'] if item.method == 'CFD' else ['sph','cfd']) }}</section>
+{{ links(['dem','methods'] if item.slug in ['orange-peel','disc-conveyor','bucket-elevator','grain-auger','bin-dumper'] else ['dem','mining'] if item.method == 'DEM' else ['cfd','mining','methods'] if item.slug in ['thickener-feedwell','slurry-pump','lithium-column'] else ['cfd','aquaculture','methods'] if item.slug == 'suction-pipe' else ['cfd','methods'] if item.method == 'CFD' else ['sph','cfd']) }}</section>
 {% endblock %}
